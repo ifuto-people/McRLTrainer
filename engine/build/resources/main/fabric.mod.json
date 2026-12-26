@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "envmod",
-  "version": "unspecified",
+  "version": "0.1.0",
   "name": "EnvMod",
   "description": "Local-only self-play PvP training environment for Minecraft 1.21.1. Vanilla combat, virtual players, lockstep tick gate.",
   "authors": [

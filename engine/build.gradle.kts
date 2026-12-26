@@ -36,9 +36,10 @@ tasks.test {
 }
 
 tasks.processResources {
-    inputs.property("version", project.version)
+    val modVersion = providers.gradleProperty("mod_version").getOrElse("0.0.0")
+    inputs.property("version", modVersion)
     filesMatching("fabric.mod.json") {
-        expand("version" to project.version)
+        expand(mapOf("version" to modVersion))
     }
 }
 
