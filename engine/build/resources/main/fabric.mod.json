@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "envmod",
+  "version": "unspecified",
+  "name": "EnvMod",
+  "description": "Local-only self-play PvP training environment for Minecraft 1.21.1. Vanilla combat, virtual players, lockstep tick gate.",
+  "authors": [
+    "mcrl"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "server": [
+      "dev.mcrl.envmod.bootstrap.EnvModServerEntrypoint"
+    ]
+  },
+  "mixins": [
+    "envmod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21"
+  }
+}
