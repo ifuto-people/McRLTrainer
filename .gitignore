@@ -1,0 +1,13 @@
+.gradle/
+build/
+run/
+.tools/
+dist/
+target/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+runs/*
+!runs/.gitkeep
+*.log
