@@ -14,6 +14,10 @@ repositories {
     mavenCentral()
 }
 
+loom {
+    accessWidenerPath.set(file("src/main/resources/envmod.accesswidener"))
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:${project.property("minecraft_version")}")
     mappings("net.fabricmc:yarn:${project.property("yarn_mappings")}:v2")

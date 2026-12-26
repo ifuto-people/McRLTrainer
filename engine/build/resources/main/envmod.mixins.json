@@ -3,6 +3,8 @@
   "package": "dev.mcrl.envmod.mixin",
   "compatibilityLevel": "JAVA_21",
   "server": [
+    "CommandManagerMixin",
+    "MinecraftServerTickMixin"
   ],
   "injectors": {
     "defaultRequire": 1

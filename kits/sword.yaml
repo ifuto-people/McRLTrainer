@@ -1,0 +1,51 @@
+# Sword kit — M1 initial kit
+# 定義: ユーザー指示 (2026-12-27)
+#   防具: ダイヤモンドフル装備（各部位にダメージ軽減III / Protection III）
+#   剣:   エンチャントなし
+# 剣の材質の明示がなかったためダイヤモンドの剣を採用（フルダイヤ装備に整合）。
+# 変更が必要ならこのファイルの sword の item を編集する。
+
+id: sword
+enabled: true
+
+items:
+  armor:
+    helmet:
+      item: minecraft:diamond_helmet
+      enchantments:
+        minecraft:protection: 3
+    chestplate:
+      item: minecraft:diamond_chestplate
+      enchantments:
+        minecraft:protection: 3
+    leggings:
+      item: minecraft:diamond_leggings
+      enchantments:
+        minecraft:protection: 3
+    boots:
+      item: minecraft:diamond_boots
+      enchantments:
+        minecraft:protection: 3
+  hotbar:
+    0:
+      item: minecraft:diamond_sword
+      enchantments: {}
+  offhand: null
+
+regen:
+  natural: true          # vanilla natural regeneration
+  gapple: false
+
+arena_types:
+  - flat
+  - hill
+  - pillars
+  - walls
+
+special_rules: []        # pure vanilla sword PvP — no special rules
+
+observation:
+  enemy_hp_direct: true  # spec §0.6 initial default for sword
+
+reward:
+  scale: 0.01            # k_kit = 0.01 / HP
