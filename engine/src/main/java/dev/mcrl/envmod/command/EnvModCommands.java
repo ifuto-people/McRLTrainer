@@ -29,7 +29,26 @@ public final class EnvModCommands {
                 .then(CommandManager.argument("ticks", IntegerArgumentType.integer(1, 24000))
                     .executes(context -> runDemo(
                         context.getSource(),
+                        IntegerArgumentType.getInteger(context, "ticks")))))
+            .then(CommandManager.literal("benchmark")
+                .then(CommandManager.argument("ticks", IntegerArgumentType.integer(1, 200000))
+                    .executes(context -> runBenchmark(
+                        context.getSource(),
                         IntegerArgumentType.getInteger(context, "ticks"))))));
+    }
+
+    private static int runBenchmark(ServerCommandSource source, int ticks) {
+        long start = System.nanoTime();
+        dev.mcrl.envmod.tick.TickGate.startBenchmark(ticks, () -> {
+            double realSeconds = (System.nanoTime() - start) / 1_000_000_000.0;
+            double virtualTps = ticks / realSeconds;
+            String verdict = virtualTps > 120.0 ? "PASS(>120 TPS)" : "FAIL(<=120 TPS)";
+            EnvModServerEntrypoint.LOGGER.info(
+                "[EnvMod] benchmark: {} virtual ticks in {} real seconds -> {} virtual TPS | target>120: {}",
+                ticks, String.format(java.util.Locale.ROOT, "%.3f", realSeconds),
+                String.format(java.util.Locale.ROOT, "%.1f", virtualTps), verdict);
+        });
+        return 1;
     }
 
     private static int runDemo(ServerCommandSource source, int ticks) {
