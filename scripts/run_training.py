@@ -67,7 +67,14 @@ def main() -> None:
 
             # 1. Start rollout
             print(f"\n=== Update {update}/{num_updates} ===")
-            rcon.command(f"envmod ai {ticks_per_rollout}")
+            try:
+                rcon.command(f"envmod ai {ticks_per_rollout}")
+            except Exception as e:
+                print(f"RCON error: {e}, reconnecting...")
+                rcon.close()
+                time.sleep(5)
+                rcon = RconClient("127.0.0.1", 25575, "envmod")
+                rcon.command(f"envmod ai {ticks_per_rollout}")
 
             # 2. Wait for completion (ticks / TPS + margin)
             wait = max(ticks_per_rollout / 20.0 + 10, 15)
