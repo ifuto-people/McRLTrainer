@@ -4,8 +4,10 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import dev.mcrl.envmod.bootstrap.EnvModServerEntrypoint;
 import dev.mcrl.envmod.env.ArenaEnv;
+import dev.mcrl.envmod.env.CombatTechniqueTracker;
 import dev.mcrl.envmod.env.ObsBuilder;
 import dev.mcrl.envmod.env.ReplayRecorder;
+import dev.mcrl.envmod.env.TransitionWriter;
 import dev.mcrl.envmod.human.MotorLayer;
 import dev.mcrl.envmod.infer.OnnxPolicy;
 import dev.mcrl.envmod.kit.SwordKit;
@@ -13,36 +15,33 @@ import dev.mcrl.envmod.player.VirtualPlayer;
 import dev.mcrl.envmod.tick.TickGate;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.entity.player.PlayerEntity;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * {@code /envmod ai <ticks>}: ニューラルネットワーク（ONNX Runtime CPU推論）が行動を決定。
- * Arena: 60×60 flat, 対辺の中天に p1/p2（Sword kit spec）。
- * if文のスクリプトは一切ない。観測450 → ONNX → 行動サンプリング → Motor Layer → バニラ入力。
+ * {@code /envmod ai <ticks> [arenas]}: parallel sword duels under the unthrottled tick gate.
  */
 public final class AiDuelCommand {
 
-    /** Sword arena: 60×60 flat. Training starts close (5 blocks) for reward signal. */
     private static final int ARENA_SIZE = 60;
-    private static final int GROUND_Y = 4;
-    /** Initial spawn distance: 5 blocks (just outside sword reach 3.0) for early reward signal. */
     private static final double SPAWN_DISTANCE = 5.0;
-
-    // Player 1: center offset -2.5 on Z axis
-    private static final double P1_X = 0.5;
-    private static final double P1_Z = -SPAWN_DISTANCE / 2.0 + 0.5; // -2.0
-    private static final float P1_YAW = 0.0f;
-
-    // Player 2: center offset +2.5 on Z axis
-    private static final double P2_X = 0.5;
-    private static final double P2_Z = SPAWN_DISTANCE / 2.0 + 0.5; // +3.0
-    private static final float P2_YAW = 180.0f; // facing -Z (toward P1)
+    private static final int DEFAULT_ARENAS = 4;
+    private static final int ARENA_STRIDE = 80;
+    private static volatile boolean batchRunning;
 
     private AiDuelCommand() {
     }
@@ -54,249 +53,545 @@ public final class AiDuelCommand {
                 .then(CommandManager.argument("ticks", IntegerArgumentType.integer(20, 24000))
                     .executes(context -> runAiDuel(
                         context.getSource(),
-                        IntegerArgumentType.getInteger(context, "ticks"))))));
+                        IntegerArgumentType.getInteger(context, "ticks"),
+                        DEFAULT_ARENAS))
+                    .then(CommandManager.argument("arenas", IntegerArgumentType.integer(1, 8))
+                        .executes(context -> runAiDuel(
+                            context.getSource(),
+                            IntegerArgumentType.getInteger(context, "ticks"),
+                            IntegerArgumentType.getInteger(context, "arenas")))))));
     }
 
-    private static int runAiDuel(ServerCommandSource source, int maxTicks) {
+    static int runImitate(ServerCommandSource source, int maxTicks, int arenas) {
+        return runBatch(source, maxTicks, arenas, true);
+    }
+
+    private static int runAiDuel(ServerCommandSource source, int maxTicks, int arenas) {
+        return runBatch(source, maxTicks, arenas, false);
+    }
+
+    private static int runBatch(ServerCommandSource source, int maxTicks, int arenas, boolean imitate) {
         ServerWorld world = source.getServer().getOverworld();
         if (world == null) {
             source.sendError(Text.literal("overworld missing"));
             return 0;
         }
-
-        // ── ONNX policy (neural network) ──
-        OnnxPolicy policy;
-        try {
-            Path policyPath = Path.of("policy_random.onnx");
-            if (!java.nio.file.Files.exists(policyPath)) {
-                policyPath = Path.of("..", "runs", "m0", "policy_random.onnx");
-            }
-            policy = new OnnxPolicy(policyPath);
-        } catch (Exception error) {
-            source.sendError(Text.literal("ONNX load failed: " + error.getMessage()));
+        if (batchRunning) {
+            source.sendError(Text.literal("AI batch already running"));
             return 0;
         }
 
-        // ── Arena: 60×60 flat, p1/p2 at midpoints of opposite sides ──
-        double p1Y = GROUND_Y + 1.0; // standing on grass at y=GROUND_Y
-        VirtualPlayer p1 = VirtualPlayer.create(source.getServer(), world, "AgentAI");
-        VirtualPlayer p2 = VirtualPlayer.create(source.getServer(), world, "HumanBot");
-        SwordKit.equip(p1.player());
-        SwordKit.equip(p2.player());
+        Path policyPath = Path.of("policy_current.onnx");
+        if (!imitate && !Files.exists(policyPath)) {
+            policyPath = Path.of("policy_random.onnx");
+        }
+        if (!imitate && !Files.exists(policyPath)) {
+            policyPath = Path.of("..", "runs", "m0", "policy_random.onnx");
+        }
+        if (!imitate && !Files.exists(policyPath)) {
+            source.sendError(Text.literal("ONNX load failed: policy_current.onnx missing"));
+            return 0;
+        }
 
-        p1.player().refreshPositionAndAngles(P1_X, p1Y, P1_Z, P1_YAW, 0.0f);
-        p2.player().refreshPositionAndAngles(P2_X, p1Y, P2_Z, P2_YAW, 0.0f);
-        p1.handler().requestTeleport(P1_X, p1Y, P1_Z, P1_YAW, 0.0f);
-        p2.handler().requestTeleport(P2_X, p1Y, P2_Z, P2_YAW, 0.0f);
-        p1.handler().syncWithPlayerPosition();
-        p2.handler().syncWithPlayerPosition();
-        p1.player().joinInvulnerabilityTicks = 0;
-        p2.player().joinInvulnerabilityTicks = 0;
-        p1.player().random = net.minecraft.util.math.random.Random.create(0xA11CE);
-        p2.player().random = net.minecraft.util.math.random.Random.create(0xB0B5E);
+        clearVirtualPlayers(source);
+        world.getGameRules().get(net.minecraft.world.GameRules.NATURAL_REGENERATION)
+            .set(false, source.getServer());
+        Path runDir = Path.of("run");
+        try {
+            Files.createDirectories(runDir);
+            Files.deleteIfExists(runDir.resolve("rollout_done.txt"));
+            Files.writeString(runDir.resolve("env_transitions.jsonl"), "", StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+            Files.writeString(runDir.resolve("selfplay_results.jsonl"), "", StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+        } catch (Exception ignored) {
+        }
 
-        // Snapshot the full 60×60 arena
-        int half = ARENA_SIZE / 2;
-        var snapshot = dev.mcrl.envmod.platform.ArenaSnapshot.capture(
-            world,
-            new BlockPos(-half, 0, -half),
-            new BlockPos(half, 16, half));
-        long battleNumber = dev.mcrl.envmod.env.BattleCounter.increment();
-        ArenaEnv env = new ArenaEnv(world, ArenaEnv.ArenaType.FLAT, snapshot,
-            new BlockPos((int) P1_X, GROUND_Y, (int) P1_Z),
-            new BlockPos((int) P2_X, GROUND_Y, (int) P2_Z),
-            p1, p2);
-        EnvModServerEntrypoint.LOGGER.info("[EnvMod] battle #{} started", battleNumber);
+        List<Fight> fights = new ArrayList<>();
+        MatchPlan plan = imitate ? MatchPlan.imitate(arenas) : MatchPlan.load(arenas);
+        double spawnDistance = readSpawnDistance();
+        EnvModServerEntrypoint.LOGGER.info("[EnvMod] AI batch spawn_distance={} imitate={}", spawnDistance, imitate);
+        try {
+            for (int i = 0; i < arenas; i++) {
+                double gap = imitate ? 2.0 + (i % 4) * 1.4 : spawnDistance;
+                fights.add(Fight.open(source, world, policyPath, maxTicks, i, plan.arena(i), gap, imitate));
+            }
+        } catch (Exception error) {
+            source.sendError(Text.literal("AI batch start failed: " + error.getMessage()));
+            for (Fight fight : fights) {
+                fight.closePolicy();
+            }
+            return 0;
+        }
 
-        // ── Obs builder + motor + replay + transition writer ──
-        ObsBuilder obsBuilder = new ObsBuilder(110.0, 70.0);
-        MotorLayer motor = new MotorLayer();
-        dev.mcrl.envmod.env.TransitionWriter writer =
-            new dev.mcrl.envmod.env.TransitionWriter(java.nio.file.Path.of("run"));
-        writer.startRollout();
-        dev.mcrl.envmod.env.CombatTechniqueTracker techniqueTracker =
-            new dev.mcrl.envmod.env.CombatTechniqueTracker(writer);
-        float[] lastHp = {(float) p1.player().getHealth(), (float) p2.player().getHealth()};
-        double[] prevDist = {0.0};
-        // Distance shaping auto-anneal: once the AI deals damage, the distance reward
-        // decays to zero (prevents "chase forever" reward hacking, spec §8.4).
-        float[] distRewardScale = {0.005f};
-        boolean[] hasDealtDamage = {false};
-        ReplayRecorder replay = new ReplayRecorder(
-            System.currentTimeMillis() % 100000, "sword", "flat");
-        replay.addPlayer(p1);
-        replay.addPlayer(p2);
-
-        long[] tickCount = {0};
-        java.util.Random botInputs = new java.util.Random(42);
-
-        EnvModServerEntrypoint.LOGGER.info(
-            "[EnvMod] AI duel start: ticks={} arena=60x60 p1=({}, {}) p2=({}, {}) policy=ONNX",
-            maxTicks, P1_X, P1_Z, P2_X, P2_Z);
-
+        batchRunning = true;
+        long started = System.nanoTime();
+        int[] remaining = {fights.size()};
         TickGate.setPerTickTask(() -> {
-            Vec3d p1Pos = p1.player().getPos();
-            Vec3d p2Pos = p2.player().getPos();
-            double distSq = p1Pos.squaredDistanceTo(p2Pos);
-
-            // ── AgentAI: NEURAL NETWORK (no if/else, no scripts) ──
-            // 1. Face target (aim correction)
-            faceTowards(p1.player(), p2.player());
-
-            // 2. Build 450-float observation
-            obsBuilder.reset();
-            obsBuilder.buildSelf(p1.player());
-            obsBuilder.buildEnemy(p1.player(), p2.player(), true);
-            obsBuilder.buildTerrain(p1.player(), world);
-            obsBuilder.buildGame(tickCount[0], maxTicks, 0); // kit_id 0 = sword
-            obsBuilder.buildCrosshair(p1.player());
-
-            // 3. ONNX inference — the neural network decides the action
-            OnnxPolicy.PolicyOutput output = policy.infer(obsBuilder.obs(), 0, false);
-            int[] actions = output.categoricalActions();
-
-            // 4. Apply actions through Motor Layer → vanilla input packets
-            int moveX = actions.length > 0 ? actions[0] - 1 : 0;
-            int moveZ = actions.length > 1 ? actions[1] - 1 : 0;
-            boolean jump = actions.length > 2 && actions[2] == 1;
-            boolean lmb = actions.length > 3 && actions[3] == 1;
-
-            motor.applyMouse(p1.player(), output.deltaYaw() * 30.0, output.deltaPitch() * 17.5);
-
-            // Movement: virtual player (no client) — velocity toward look direction
-            Vec3d look = p1.player().getRotationVec(1.0f);
-            double moveSpeed = 0.08;
-            double vx = (look.x * moveZ - look.z * moveX) * moveSpeed;
-            double vz = (look.z * moveZ + look.x * moveX) * moveSpeed;
-            if (jump && p1.player().isOnGround()) {
-                p1.player().setVelocity(p1.player().getVelocity().x, 0.42, p1.player().getVelocity().z);
+            for (Fight fight : fights) {
+                if (!fight.done) {
+                    fight.tick();
+                    if (fight.done) {
+                        remaining[0]--;
+                    }
+                }
             }
-            p1.player().move(net.minecraft.entity.MovementType.SELF,
-                new Vec3d(vx, p1.player().getVelocity().y, vz));
-
-            // Attack through vanilla packet path (spec §0.2-8)
-            if (lmb && distSq < 9.0) {
-                p1.attack(p2.player(), false);
-            }
-            if (actions.length > 5 && actions[5] > 0 && actions[5] <= 9) {
-                p1.player().getInventory().selectedSlot = actions[5] - 1;
-            }
-
-            // ── HumanBot: scripted baseline (M1 testing only, replaced in M2/M3) ──
-            faceTowards(p2.player(), p1.player());
-            if (distSq > 2.0 * 2.0) {
-                Vec3d dir = p1Pos.subtract(p2Pos).normalize().multiply(0.08);
-                p2.player().move(net.minecraft.entity.MovementType.SELF, dir);
-            } else {
-                p2.player().move(net.minecraft.entity.MovementType.SELF, Vec3d.ZERO);
-            }
-            if (distSq < 9.0 && botInputs.nextInt(16) == 0) {
-                p2.attack(p1.player(), false);
-            }
-
-            // ── reward: damage shaping (§8.3) + distance shaping (early learning) ──
-            float p1Hp = (float) p1.player().getHealth();
-            float p2Hp = (float) p2.player().getHealth();
-            float damageDealt = Math.max(0, lastHp[1] - p2Hp);
-            float damageTaken = Math.max(0, lastHp[0] - p1Hp);
-            float reward = 0.01f * (damageDealt - damageTaken);
-            // Distance shaping: reward for getting closer (potential-based, annealed out in M2+)
-            double dist = Math.sqrt(distSq);
-            // Distance shaping: reward for getting closer, auto-anneals when damage starts
-            if (hasDealtDamage[0]) {
-                distRewardScale[0] = Math.max(0.0f, distRewardScale[0] * 0.98f);
-            }
-            if (distRewardScale[0] > 0.0001f) {
-                reward += distRewardScale[0] * (float) (prevDist[0] - dist);
-            }
-            prevDist[0] = dist;
-            lastHp[0] = p1Hp;
-            lastHp[1] = p2Hp;
-
-            // ── milestone tracking (dashboard: "初めての技を覚えた") ──
-            if (dist < 20.0) {
-                writer.milestone("approach", "初めて敵に近づいた！");
-            }
-            boolean attackLanded = lmb && distSq < 9.0;
-            if (attackLanded) {
-                writer.milestone("attack", "初めて攻撃した！");
-            }
-            if (damageDealt > 0.0f) {
-                hasDealtDamage[0] = true;
-                writer.milestone("damage", "初めてダメージを与えた！");
-            }
-            if (damageTaken > 0.0f) {
-                writer.milestone("hurt", "初めてダメージを受けた");
-            }
-
-            // ── combat technique detection (W-Tap, S-Tap, Crit, Combo, etc.) ──
-            boolean enemyTookDmg = false;
-            boolean aiAttackLanded = lmb && distSq < 9.0;
-            if (aiAttackLanded) {
-                float hpBefore = p2Hp;
-                p2Hp = (float) p2.player().getHealth();
-                enemyTookDmg = hpBefore > p2Hp;
-            }
-            techniqueTracker.onUpdate(tickCount[0], p1.player(),
-                moveZ > 0 ? 1.0f : 0.0f,
-                moveX,
-                lmb, aiAttackLanded,
-                damageTaken > 0.0f, enemyTookDmg,
-                Math.sqrt(distSq));
-            if (p2Hp <= 0.0f) {
-                writer.milestone("kill", "初めてキルを取った！！");
-                reward = 1.0f;
-            }
-            if (p1Hp <= 0.0f) {
-                reward = -1.0f;
-            }
-
-            // ── write transition for PPO ──
-            writer.writeTransition(obsBuilder.obs(), 0, actions,
-                output.deltaYaw(), output.deltaPitch(), reward,
-                p1Hp <= 0.0f || p2Hp <= 0.0f, tickCount[0]);
-
-            // ── capture replay + log ──
-            replay.capture(tickCount[0], env.players(), new String[]{"ai", "bot"});
-            tickCount[0]++;
-
-            if (tickCount[0] % 200 == 0) {
-                EnvModServerEntrypoint.LOGGER.info(
-                    "[EnvMod] AI duel t={} p1 hp={} p2 hp={} dist={:.2f} value={:.4f}",
-                    tickCount[0],
-                    String.format(java.util.Locale.ROOT, "%.1f", p1.player().getHealth()),
-                    String.format(java.util.Locale.ROOT, "%.1f", p2.player().getHealth()),
-                    String.format(java.util.Locale.ROOT, "%.2f", Math.sqrt(distSq)),
-                    output.value());
-            }
-
-            boolean done = tickCount[0] >= maxTicks
-                || p1.player().getHealth() <= 0.0f || p2.player().getHealth() <= 0.0f;
-            if (done) {
+            if (remaining[0] <= 0) {
                 TickGate.setPerTickTask(null);
                 TickGate.setUnthrottled(false);
-                Path replayPath = replay.save(Path.of("."));
-                String winner = p1.player().getHealth() <= 0.0f ? "p2"
-                    : p2.player().getHealth() <= 0.0f ? "p1" : "timeout";
+                mergeTransitions(runDir, fights);
+                double seconds = (System.nanoTime() - started) / 1_000_000_000.0;
+                try {
+                    Files.writeString(runDir.resolve("rollout_done.txt"),
+                        fights.size() + " " + String.format(java.util.Locale.ROOT, "%.3f", seconds),
+                        StandardCharsets.UTF_8);
+                } catch (Exception ignored) {
+                }
                 EnvModServerEntrypoint.LOGGER.info(
-                    "[EnvMod] AI duel done: t={} winner={} p1 hp={} p2 hp={} replay={} frames={}",
-                    tickCount[0], winner,
-                    String.format(java.util.Locale.ROOT, "%.1f", p1.player().getHealth()),
-                    String.format(java.util.Locale.ROOT, "%.1f", p2.player().getHealth()),
-                    replayPath != null ? replayPath.getFileName() : "FAILED",
-                    replay.frameCount());
-                policy.close();
+                    "[EnvMod] AI batch done: arenas={} ticks={} real={}s",
+                    fights.size(), maxTicks, String.format(java.util.Locale.ROOT, "%.2f", seconds));
+                for (Fight fight : fights) {
+                    fight.closePolicy();
+                }
+                batchRunning = false;
             }
         });
         TickGate.setUnthrottled(true);
+        EnvModServerEntrypoint.LOGGER.info(
+            "[EnvMod] AI batch start: arenas={} ticks={} imitate={} sword=locked", arenas, maxTicks, imitate);
         return 1;
     }
 
-    private static void faceTowards(PlayerEntity self, PlayerEntity target) {
-        Vec3d diff = target.getEyePos().subtract(self.getEyePos());
-        float yaw = (float) Math.toDegrees(Math.atan2(-diff.x, diff.z));
-        float pitch = (float) Math.toDegrees(-Math.atan2(diff.y, Math.sqrt(diff.x * diff.x + diff.z * diff.z)));
-        self.setYaw(yaw);
-        self.setPitch(Math.max(-90.0f, Math.min(90.0f, pitch)));
+    private static void clearVirtualPlayers(ServerCommandSource source) {
+        List<ServerPlayerEntity> players = List.copyOf(source.getServer().getPlayerManager().getPlayerList());
+        for (ServerPlayerEntity player : players) {
+            String name = player.getName().getString();
+            if (name.startsWith("AgentAI") || name.startsWith("HumanBot") || name.startsWith("Opponent")) {
+                source.getServer().getNetworkIo().getConnections().remove(player.networkHandler.connection);
+                source.getServer().getPlayerManager().remove(player);
+            }
+        }
+        // A killed virtual player is saved at 0 HP. The next join reloads that data unless it is reset here.
+        for (ServerPlayerEntity player : List.copyOf(source.getServer().getPlayerManager().getPlayerList())) {
+            String name = player.getName().getString();
+            if (name.startsWith("AgentAI") || name.startsWith("HumanBot") || name.startsWith("Opponent")) {
+                revive(player);
+            }
+        }
+    }
+
+    private static void mergeTransitions(Path runDir, List<Fight> fights) {
+        StringBuilder merged = new StringBuilder();
+        for (Fight fight : fights) {
+            try {
+                if (Files.isRegularFile(fight.writer.outputPath())) {
+                    merged.append(Files.readString(fight.writer.outputPath(), StandardCharsets.UTF_8));
+                }
+                if (fight.opponentWriter != null && Files.isRegularFile(fight.opponentWriter.outputPath())) {
+                    merged.append(Files.readString(fight.opponentWriter.outputPath(), StandardCharsets.UTF_8));
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        try {
+            Files.writeString(runDir.resolve("env_transitions.jsonl"), merged.toString(), StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * Curriculum spawn gap. Combat stays mouse + left click; only the starting distance changes.
+     * Missing file keeps the default 5-block duel spawn.
+     */
+    private static double readSpawnDistance() {
+        try {
+            Path path = Path.of("run", "curriculum.json");
+            if (!Files.isRegularFile(path)) {
+                return SPAWN_DISTANCE;
+            }
+            JsonObject json = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject();
+            if (!json.has("spawn_distance")) {
+                return SPAWN_DISTANCE;
+            }
+            double distance = json.get("spawn_distance").getAsDouble();
+            if (distance >= 1.5 && distance <= 8.0) {
+                return distance;
+            }
+        } catch (Exception ignored) {
+        }
+        return SPAWN_DISTANCE;
+    }
+
+    private static double readRewardAlpha() {
+        try {
+            Path path = Path.of("run", "reward_state.json");
+            if (!Files.isRegularFile(path)) {
+                return 1.0;
+            }
+            String json = Files.readString(path);
+            int key = json.indexOf("\"alpha\"");
+            if (key < 0) {
+                return 1.0;
+            }
+            int colon = json.indexOf(':', key);
+            int end = colon + 1;
+            while (end < json.length() && " \t".indexOf(json.charAt(end)) >= 0) {
+                end++;
+            }
+            int stop = end;
+            while (stop < json.length() && "0123456789.+-eE".indexOf(json.charAt(stop)) >= 0) {
+                stop++;
+            }
+            return Double.parseDouble(json.substring(end, stop));
+        } catch (Exception ignored) {
+            return 1.0;
+        }
+    }
+
+    private static void revive(ServerPlayerEntity player) {
+        player.setHealth(player.getMaxHealth());
+        player.deathTime = 0;
+        player.hurtTime = 0;
+        player.extinguish();
+        player.clearStatusEffects();
+        player.setVelocity(Vec3d.ZERO);
+        player.fallDistance = 0.0f;
+        player.getInventory().selectedSlot = 0;
+        // Virtual players do not advance the vanilla attack timer, so start each fight fully charged.
+        ((dev.mcrl.envmod.mixin.LivingEntityAttackCooldownAccessor) player).envmod$setLastAttackedTicks(40);
+    }
+
+    private static final class MatchPlan {
+        final List<ArenaMatch> arenas;
+
+        private MatchPlan(List<ArenaMatch> arenas) {
+            this.arenas = arenas;
+        }
+
+        ArenaMatch arena(int index) {
+            return this.arenas.get(index);
+        }
+
+        static MatchPlan imitate(int arenas) {
+            List<ArenaMatch> matches = new ArrayList<>();
+            for (int i = 0; i < arenas; i++) {
+                matches.add(new ArenaMatch("quantum", "quantum", 1, true));
+            }
+            return new MatchPlan(matches);
+        }
+
+        static MatchPlan load(int arenas) {
+            List<ArenaMatch> matches = new ArrayList<>();
+            Path path = Path.of("run", "selfplay_match.json");
+            JsonArray planned = null;
+            if (Files.isRegularFile(path)) {
+                try {
+                    JsonObject root = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+                    planned = root.getAsJsonArray("arenas");
+                } catch (Exception ignored) {
+                    planned = null;
+                }
+            }
+            for (int i = 0; i < arenas; i++) {
+                String opponentPath = "policy_random.onnx";
+                String opponentId = "current";
+                int learnerSide = 1;
+                boolean opponentTrainable = true;
+                if (planned != null && i < planned.size()) {
+                    JsonObject item = planned.get(i).getAsJsonObject();
+                    if (item.has("opponent_path")) {
+                        opponentPath = item.get("opponent_path").getAsString();
+                    }
+                    if (item.has("opponent_id")) {
+                        opponentId = item.get("opponent_id").getAsString();
+                    }
+                    if (item.has("learner_side")) {
+                        learnerSide = item.get("learner_side").getAsInt();
+                    }
+                    if (item.has("opponent_trainable")) {
+                        opponentTrainable = item.get("opponent_trainable").getAsBoolean();
+                    }
+                }
+                matches.add(new ArenaMatch(opponentPath, opponentId, learnerSide, opponentTrainable));
+            }
+            return new MatchPlan(matches);
+        }
+    }
+
+    private record ArenaMatch(String opponentPath, String opponentId, int learnerSide, boolean opponentTrainable) {
+    }
+
+    private static final class Fight {
+        final VirtualPlayer p1;
+        final VirtualPlayer p2;
+        final ArenaEnv env;
+        final OnnxPolicy policy;
+        final OnnxPolicy opponentPolicy;
+        final dev.mcrl.envmod.kit.QuantumSwordTeacher learnerTeacher;
+        final dev.mcrl.envmod.kit.QuantumSwordTeacher opponentTeacher;
+        final ObsBuilder obsBuilder = new ObsBuilder(110.0, 70.0);
+        final ObsBuilder opponentObsBuilder = new ObsBuilder(110.0, 70.0);
+        final MotorLayer motor = new MotorLayer();
+        final MotorLayer opponentMotor = new MotorLayer();
+        final TransitionWriter writer;
+        final TransitionWriter opponentWriter;
+        final CombatTechniqueTracker techniqueTracker;
+        final ReplayRecorder replay;
+        final int maxTicks;
+        final double rewardAlpha;
+        final double originX;
+        final int learnerSide;
+        final String opponentId;
+        final boolean opponentTrainable;
+        long tickCount;
+        boolean done;
+        boolean hasDealtDamage;
+        boolean learnerClickHit;
+
+        private Fight(VirtualPlayer p1, VirtualPlayer p2, ArenaEnv env, OnnxPolicy policy, OnnxPolicy opponentPolicy,
+                      dev.mcrl.envmod.kit.QuantumSwordTeacher learnerTeacher,
+                      dev.mcrl.envmod.kit.QuantumSwordTeacher opponentTeacher,
+                      TransitionWriter writer, TransitionWriter opponentWriter, ReplayRecorder replay,
+                      int maxTicks, double originX, ArenaMatch match) {
+            this.p1 = p1;
+            this.p2 = p2;
+            this.env = env;
+            this.policy = policy;
+            this.opponentPolicy = opponentPolicy;
+            this.learnerTeacher = learnerTeacher;
+            this.opponentTeacher = opponentTeacher;
+            this.writer = writer;
+            this.opponentWriter = opponentWriter;
+            this.techniqueTracker = new CombatTechniqueTracker(writer);
+            this.replay = replay;
+            this.maxTicks = maxTicks;
+            this.rewardAlpha = readRewardAlpha();
+            this.originX = originX;
+            this.learnerSide = match.learnerSide();
+            this.opponentId = match.opponentId();
+            this.opponentTrainable = match.opponentTrainable();
+        }
+
+        static Fight open(ServerCommandSource source, ServerWorld world, Path policyPath,
+                          int maxTicks, int index, ArenaMatch match, double spawnDistance, boolean imitate) throws Exception {
+            double originX = index * ARENA_STRIDE;
+            double p1X = originX + 0.5;
+            double p2X = originX + 0.5;
+            double p1Z = -spawnDistance / 2.0 + 0.5;
+            double p2Z = spawnDistance / 2.0 + 0.5;
+            // 1.21 flat worlds start at y=-64. getTopY is the standing height, one above the surface block.
+            world.getChunk((int) Math.floor(p1X) >> 4, (int) Math.floor(p1Z) >> 4);
+            double y = world.getTopY(net.minecraft.world.Heightmap.Type.MOTION_BLOCKING_NO_LEAVES,
+                (int) Math.floor(p1X), (int) Math.floor(p1Z));
+            int groundY = (int) y - 1;
+            VirtualPlayer p1 = VirtualPlayer.create(source.getServer(), world, "AgentAI" + index);
+            VirtualPlayer p2 = VirtualPlayer.create(source.getServer(), world, "Opponent" + index);
+            SwordKit.equip(p1.player());
+            SwordKit.equip(p2.player());
+            revive(p1.player());
+            revive(p2.player());
+            p1.player().refreshPositionAndAngles(p1X, y, p1Z, 0.0f, 0.0f);
+            p2.player().refreshPositionAndAngles(p2X, y, p2Z, 180.0f, 0.0f);
+            p1.player().setHeadYaw(0.0f);
+            p2.player().setHeadYaw(180.0f);
+            p1.player().prevHeadYaw = 0.0f;
+            p2.player().prevHeadYaw = 180.0f;
+            p1.player().setBodyYaw(0.0f);
+            p2.player().setBodyYaw(180.0f);
+            p1.handler().requestTeleport(p1X, y, p1Z, 0.0f, 0.0f);
+            p2.handler().requestTeleport(p2X, y, p2Z, 180.0f, 0.0f);
+            p1.handler().syncWithPlayerPosition();
+            p2.handler().syncWithPlayerPosition();
+            p1.player().joinInvulnerabilityTicks = 0;
+            p2.player().joinInvulnerabilityTicks = 0;
+            p1.player().random = net.minecraft.util.math.random.Random.create(0xA11CE + index);
+            p2.player().random = net.minecraft.util.math.random.Random.create(0xB0B5E + index);
+
+            int half = ARENA_SIZE / 2;
+            int minX = (int) originX - half;
+            int maxX = (int) originX + half;
+            var snapshot = dev.mcrl.envmod.platform.ArenaSnapshot.capture(
+                world, new BlockPos(minX, 0, -half), new BlockPos(maxX, 16, half));
+            long battleNumber = dev.mcrl.envmod.env.BattleCounter.increment();
+            ArenaEnv env = new ArenaEnv(world, ArenaEnv.ArenaType.FLAT, snapshot,
+                new BlockPos((int) p1X, groundY, (int) p1Z),
+                new BlockPos((int) p2X, groundY, (int) p2Z),
+                p1, p2);
+            EnvModServerEntrypoint.LOGGER.info("[EnvMod] battle #{} started arena={}", battleNumber, index);
+
+            boolean learnerTeacher = imitate;
+            boolean opponentTeacher = imitate || "quantum".equals(match.opponentId());
+            OnnxPolicy policy = null;
+            OnnxPolicy opponentPolicy = null;
+            if (!learnerTeacher) {
+                policy = new OnnxPolicy(policyPath);
+                policy.resetHidden();
+            }
+            if (!opponentTeacher) {
+                Path opponentPath = Path.of(match.opponentPath());
+                if (!Files.isRegularFile(opponentPath)) {
+                    opponentPath = policyPath;
+                }
+                opponentPolicy = new OnnxPolicy(opponentPath);
+                opponentPolicy.resetHidden();
+            }
+            TransitionWriter writer = new TransitionWriter(Path.of("run"), "env_transitions_" + index + ".jsonl");
+            writer.startRollout();
+            TransitionWriter opponentWriter = null;
+            if (match.opponentTrainable()) {
+                opponentWriter = new TransitionWriter(Path.of("run"), "env_transitions_" + index + "_b.jsonl");
+                opponentWriter.startRollout();
+            }
+            ReplayRecorder replay = new ReplayRecorder(System.currentTimeMillis() % 100000 + index, "sword", "flat");
+            replay.addPlayer(p1);
+            replay.addPlayer(p2);
+            EnvModServerEntrypoint.LOGGER.info(
+                "[EnvMod] AI duel start: ticks={} arena={} originX={} selfplay opponent={} learnerSide={}",
+                maxTicks, index, originX, match.opponentId(), match.learnerSide());
+            return new Fight(p1, p2, env, policy, opponentPolicy,
+                learnerTeacher ? new dev.mcrl.envmod.kit.QuantumSwordTeacher() : null,
+                opponentTeacher ? new dev.mcrl.envmod.kit.QuantumSwordTeacher() : null,
+                writer, opponentWriter, replay,
+                maxTicks, originX, match);
+        }
+
+        void tick() {
+            VirtualPlayer learner = this.learnerSide == 1 ? this.p1 : this.p2;
+            VirtualPlayer opponent = this.learnerSide == 1 ? this.p2 : this.p1;
+            float learnerHp = learner.player().getHealth();
+            float opponentHp = opponent.player().getHealth();
+
+            float[] learnerObs = observe(this.obsBuilder, learner.player(), opponent.player());
+            OnnxPolicy.PolicyOutput learnerOut = this.learnerTeacher != null
+                ? this.learnerTeacher.act(learner.player(), opponent.player())
+                : this.policy.infer(learnerObs, 0, false);
+            float[] opponentObs = observe(this.opponentObsBuilder, opponent.player(), learner.player());
+            OnnxPolicy.PolicyOutput opponentOut = this.opponentTeacher != null
+                ? this.opponentTeacher.act(opponent.player(), learner.player())
+                : this.opponentPolicy.infer(opponentObs, 0, false);
+
+            var p1Cooldown = (dev.mcrl.envmod.mixin.LivingEntityAttackCooldownAccessor) this.p1.player();
+            var p2Cooldown = (dev.mcrl.envmod.mixin.LivingEntityAttackCooldownAccessor) this.p2.player();
+            p1Cooldown.envmod$setLastAttackedTicks(p1Cooldown.envmod$getLastAttackedTicks() + 1);
+            p2Cooldown.envmod$setLastAttackedTicks(p2Cooldown.envmod$getLastAttackedTicks() + 1);
+
+            // Both policies act from the same pre-tick state. Swing order alternates so neither side always hits first.
+            if ((this.tickCount & 1L) == 0L) {
+                this.learnerClickHit = dev.mcrl.envmod.kit.CombatActions.apply(
+                    learner, opponent, learnerOut, this.motor, this.tickCount);
+                dev.mcrl.envmod.kit.CombatActions.apply(opponent, learner, opponentOut, this.opponentMotor, this.tickCount);
+            } else {
+                dev.mcrl.envmod.kit.CombatActions.apply(opponent, learner, opponentOut, this.opponentMotor, this.tickCount);
+                this.learnerClickHit = dev.mcrl.envmod.kit.CombatActions.apply(
+                    learner, opponent, learnerOut, this.motor, this.tickCount);
+            }
+            this.p1.player().getInventory().selectedSlot = 0;
+            this.p2.player().getInventory().selectedSlot = 0;
+
+            float learnerHp2 = learner.player().getHealth();
+            float opponentHp2 = opponent.player().getHealth();
+            float dealt = Math.max(0.0f, opponentHp - opponentHp2);
+            float taken = Math.max(0.0f, learnerHp - learnerHp2);
+            double dist = Math.sqrt(learner.player().getPos().squaredDistanceTo(opponent.player().getPos()));
+            boolean dead = learnerHp2 <= 0.0f || opponentHp2 <= 0.0f;
+            boolean timeout = this.tickCount + 1 >= this.maxTicks;
+            boolean episodeDone = dead || timeout;
+            var learnerReward = dev.mcrl.envmod.env.SwordReward.step(
+                learnerHp, opponentHp, learnerHp2, opponentHp2, dealt, taken, episodeDone, this.rewardAlpha);
+            var opponentReward = dev.mcrl.envmod.env.SwordReward.step(
+                opponentHp, learnerHp, opponentHp2, learnerHp2, taken, dealt, episodeDone, this.rewardAlpha);
+
+            int[] learnerActions = learnerOut.categoricalActions();
+            int moveX = dev.mcrl.envmod.kit.CombatActions.moveX(learnerActions);
+            int moveZ = dev.mcrl.envmod.kit.CombatActions.moveZ(learnerActions);
+            boolean lmb = learnerActions.length > 3 && learnerActions[3] == 1;
+            if (dist < 20.0) {
+                this.writer.milestone("approach", "初めて敵に近づいた！");
+            }
+            if (this.learnerClickHit) {
+                this.writer.milestone("attack", "初めて攻撃した！");
+            }
+            if (dealt > 0.0f) {
+                this.hasDealtDamage = true;
+                this.writer.milestone("damage", "初めてダメージを与えた！");
+            }
+            if (taken > 0.0f) {
+                this.writer.milestone("hurt", "初めてダメージを受けた");
+            }
+            this.techniqueTracker.onUpdate(this.tickCount, learner.player(),
+                moveZ > 0 ? 1.0f : 0.0f, moveX, lmb, dealt > 0.0f,
+                taken > 0.0f, dealt > 0.0f, dist);
+            if (opponentHp2 <= 0.0f) {
+                this.writer.milestone("kill", "初めてキルを取った！！");
+            }
+
+            this.writer.writeTransition(learnerObs, 0, learnerActions,
+                learnerOut.deltaYaw(), learnerOut.deltaPitch(), learnerReward.total(),
+                episodeDone, false, this.tickCount,
+                learnerReward.term(), learnerReward.pbrs(), learnerReward.explore(), dealt, taken, true);
+            if (this.opponentWriter != null) {
+                this.opponentWriter.writeTransition(opponentObs, 0, opponentOut.categoricalActions(),
+                    opponentOut.deltaYaw(), opponentOut.deltaPitch(), opponentReward.total(),
+                    episodeDone, false, this.tickCount,
+                    opponentReward.term(), opponentReward.pbrs(), opponentReward.explore(), taken, dealt, true);
+            }
+            this.replay.capture(this.tickCount, this.env.players(), new String[]{"learner", "opponent"});
+            this.tickCount++;
+
+            if (this.tickCount % 200 == 0) {
+                EnvModServerEntrypoint.LOGGER.info(
+                    "[EnvMod] AI duel t={} originX={} learner hp={} opponent hp={} dist={}",
+                    this.tickCount, this.originX,
+                    String.format(java.util.Locale.ROOT, "%.1f", learner.player().getHealth()),
+                    String.format(java.util.Locale.ROOT, "%.1f", opponent.player().getHealth()),
+                    String.format(java.util.Locale.ROOT, "%.2f", dist));
+            }
+
+            if (this.tickCount >= this.maxTicks
+                || learner.player().getHealth() <= 0.0f || opponent.player().getHealth() <= 0.0f) {
+                this.done = true;
+                Path replayPath = this.replay.save(Path.of("."));
+                String winner = learner.player().getHealth() <= 0.0f ? "opponent"
+                    : opponent.player().getHealth() <= 0.0f ? "learner" : "timeout";
+                writeResult(winner);
+                EnvModServerEntrypoint.LOGGER.info(
+                    "[EnvMod] AI duel done: t={} winner={} opponent={} learner hp={} opponent hp={} replay={} frames={}",
+                    this.tickCount, winner, this.opponentId,
+                    String.format(java.util.Locale.ROOT, "%.1f", learner.player().getHealth()),
+                    String.format(java.util.Locale.ROOT, "%.1f", opponent.player().getHealth()),
+                    replayPath != null ? replayPath.getFileName() : "FAILED",
+                    this.replay.frameCount());
+            }
+        }
+
+        private float[] observe(ObsBuilder builder, ServerPlayerEntity self, ServerPlayerEntity enemy) {
+            builder.reset();
+            builder.buildSelf(self);
+            builder.buildEnemy(self, enemy, true);
+            builder.buildTerrain(self, this.env.world());
+            builder.buildGame(this.tickCount, this.maxTicks, 0);
+            builder.buildCrosshair(self);
+            return builder.obs().clone();
+        }
+
+        private void writeResult(String winner) {
+            String line = "{\"opponent_id\":\"" + this.opponentId + "\",\"winner\":\"" + winner
+                + "\",\"learner_side\":" + this.learnerSide + "}\n";
+            try {
+                Files.writeString(Path.of("run", "selfplay_results.jsonl"), line, StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            } catch (Exception ignored) {
+            }
+        }
+
+        void closePolicy() {
+            if (this.policy != null) {
+                this.policy.close();
+            }
+            if (this.opponentPolicy != null) {
+                this.opponentPolicy.close();
+            }
+        }
     }
 }

@@ -3,5 +3,6 @@ accessible field net/minecraft/network/ClientConnection channel Lio/netty/channe
 accessible field net/minecraft/network/ClientConnection address Ljava/net/SocketAddress;
 accessible field net/minecraft/network/ClientConnection packetListener Lnet/minecraft/network/listener/PacketListener;
 accessible field net/minecraft/server/network/ServerPlayerEntity joinInvulnerabilityTicks I
+accessible field net/minecraft/server/network/ServerCommonNetworkHandler connection Lnet/minecraft/network/ClientConnection;
 accessible field net/minecraft/entity/Entity random Lnet/minecraft/util/math/random/Random;
 mutable field net/minecraft/entity/Entity random Lnet/minecraft/util/math/random/Random;

@@ -93,7 +93,7 @@ class GruActorCritic(nn.Module):
 
         logits = {name: head(gru_out) for name, head in self.heads.items()}
         cont_mean = self.continuous_mean(gru_out)
-        cont_log_std = self.continuous_log_std.expand(batch_size, seq_len, -1)
+        cont_log_std = self.continuous_log_std.clamp(min=-3.0).expand(batch_size, seq_len, -1)
         value = self.critic(gru_out)  # [batch, seq, 1]
 
         return {
@@ -150,20 +150,49 @@ class GruActorCritic(nn.Module):
         return actions, out["hidden_out"], total_log_prob, torch.tensor(value)
 
 
+ONNX_OUTPUT_NAMES = ["hidden_out", "value", "cont_mean", "cont_log_std"] + [
+    f"logits_{name}" for name in CATEGORICAL_HEADS
+]
+
+
+class _OnnxTuple(nn.Module):
+    """Return the Java inference contract as a tuple. Dict outputs keep insertion order."""
+
+    def __init__(self, model: GruActorCritic) -> None:
+        super().__init__()
+        self.model = model
+
+    def forward(
+        self,
+        obs: torch.Tensor,
+        kit_id: torch.Tensor,
+        hidden_in: torch.Tensor,
+    ) -> tuple[torch.Tensor, ...]:
+        out = self.model(obs, kit_id, hidden_in)
+        return (
+            out["hidden_out"],
+            out["value"],
+            out["cont_mean"],
+            out["cont_log_std"],
+            *[out["logits"][name] for name in CATEGORICAL_HEADS],
+        )
+
+
 def export_onnx(model: GruActorCritic, path: str, opset: int = 17) -> None:
-    """Export to ONNX opset 17 with normalization folded in (spec §9.5)."""
+    """Export to ONNX opset 17. Output order matches OnnxPolicy (spec §9.5)."""
     obs = torch.randn(1, 1, OBS_DIM)
     kit_id = torch.zeros(1, dtype=torch.int64)
     hidden = torch.zeros(1, 1, GRU_HIDDEN)
+    wrapped = _OnnxTuple(model)
+    wrapped.eval()
 
     torch.onnx.export(
-        model,
+        wrapped,
         (obs, kit_id, hidden),
         path,
         opset_version=opset,
         input_names=["obs", "kit_id", "hidden_in"],
-        output_names=["hidden_out", "value", "cont_mean", "cont_log_std"]
-            + [f"logits_{name}" for name in CATEGORICAL_HEADS],
+        output_names=ONNX_OUTPUT_NAMES,
         dynamic_axes={
             "obs": {1: "seq"},
             "hidden_in": {1: "batch"},
@@ -171,4 +200,74 @@ def export_onnx(model: GruActorCritic, path: str, opset: int = 17) -> None:
             "value": {1: "seq"},
         },
         do_constant_folding=True,
+        dynamo=False,
     )
+
+
+def load_onnx_weights(model: GruActorCritic, path: str) -> None:
+    """Restore actor-critic weights from an exported policy, including older graphs."""
+    import numpy as np
+    import onnx
+    from onnx import numpy_helper
+
+    onnx_model = onnx.load(path, load_external_data=True)
+    weights = {init.name: numpy_helper.to_array(init) for init in onnx_model.graph.initializer}
+    state = {key: value.detach().clone() for key, value in model.state_dict().items()}
+
+    for key, tensor in list(state.items()):
+        array = weights.get(key)
+        if array is not None and tuple(array.shape) == tuple(tensor.shape):
+            state[key] = torch.from_numpy(np.array(array, dtype=np.float32, copy=True))
+
+    transposed = {
+        "encoder.0.weight": "val_7",
+        "heads.move_x.weight": "val_64",
+        "heads.move_z.weight": "val_66",
+        "heads.jump.weight": "val_68",
+        "heads.lmb.weight": "val_70",
+        "heads.rmb.weight": "val_72",
+        "heads.hotbar.weight": "val_74",
+        "heads.f.weight": "val_76",
+        "heads.e.weight": "val_78",
+        "heads.inv_op.weight": "val_80",
+        "heads.inv_src.weight": "val_82",
+        "heads.inv_tgt.weight": "val_84",
+        "continuous_mean.weight": "val_86",
+        "critic.weight": "val_93",
+    }
+    for key, src in transposed.items():
+        if key in weights and tuple(weights[key].shape) == tuple(state[key].shape):
+            continue
+        array = weights.get(src)
+        if array is None:
+            array = weights.get(key)
+        if array is None:
+            raise KeyError(f"ONNX weight missing for {key}")
+        array = np.array(array, dtype=np.float32, copy=True)
+        if tuple(array.shape) == tuple(reversed(tuple(state[key].shape))):
+            array = array.T.copy()
+        if tuple(array.shape) != tuple(state[key].shape):
+            raise ValueError(f"ONNX weight shape mismatch for {key}: {array.shape}")
+        state[key] = torch.from_numpy(array)
+
+    if "continuous_mean.bias" not in weights:
+        state["continuous_mean.bias"] = torch.zeros_like(state["continuous_mean.bias"])
+
+    hidden = GRU_HIDDEN
+    bias = weights.get("val_48")
+    if bias is not None and "gru.bias_ih_l0" not in weights:
+        packed = np.array(bias, dtype=np.float32).reshape(2, 3 * hidden)
+        state["gru.bias_ih_l0"] = torch.from_numpy(_onnx_gru_bias_to_torch(packed[0], hidden))
+        state["gru.bias_hh_l0"] = torch.from_numpy(_onnx_gru_bias_to_torch(packed[1], hidden))
+
+    missing = [key for key, tensor in model.state_dict().items()
+               if key not in state or tuple(state[key].shape) != tuple(tensor.shape)]
+    if missing:
+        raise KeyError(f"ONNX restore incomplete: {missing}")
+    model.load_state_dict(state)
+
+
+def _onnx_gru_bias_to_torch(block: "np.ndarray", hidden: int) -> "np.ndarray":
+    import numpy as np
+    update, reset, new = block[0:hidden], block[hidden:2 * hidden], block[2 * hidden:3 * hidden]
+    return np.concatenate([reset, update, new]).astype(np.float32)

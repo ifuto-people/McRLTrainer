@@ -11,6 +11,7 @@ import net.fabricmc.api.ModInitializer;
  */
 public final class TickGate {
     private static volatile boolean unthrottled;
+    private static volatile boolean closeWhenCounted;
     private static long startNanos;
     private static long targetTicks;
     private static long countedTicks;
@@ -26,6 +27,9 @@ public final class TickGate {
 
     public static void setUnthrottled(boolean value) {
         unthrottled = value;
+        if (value) {
+            closeWhenCounted = false;
+        }
     }
 
     public static void setPerTickTask(Runnable task) {
@@ -38,6 +42,7 @@ public final class TickGate {
         countedTicks = 0;
         startNanos = System.nanoTime();
         TickGate.onDone = onDone;
+        closeWhenCounted = true;
         unthrottled = true;
         dev.mcrl.envmod.bootstrap.EnvModServerEntrypoint.LOGGER.info(
             "[EnvMod] benchmark window opened: target={} ticks (unthrottled)", ticks);
@@ -49,7 +54,7 @@ public final class TickGate {
         if (task != null) {
             task.run();
         }
-        if (!unthrottled) {
+        if (!unthrottled || !closeWhenCounted) {
             return;
         }
         countedTicks++;
@@ -59,6 +64,7 @@ public final class TickGate {
         }
         if (countedTicks >= targetTicks) {
             unthrottled = false;
+            closeWhenCounted = false;
             long elapsedNanos = System.nanoTime() - startNanos;
             double seconds = elapsedNanos / 1_000_000_000.0;
             double tps = countedTicks / seconds;

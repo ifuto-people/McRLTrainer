@@ -24,6 +24,11 @@ public final class ObsBuilder {
     private final float[] obs = new float[ObsLayout.SIZE];
     private final double fovHorizontalCos;
     private final double fovVerticalCos;
+    private boolean seenEnemy;
+    private float lastDx;
+    private float lastDy;
+    private float lastDz;
+    private int lastAge;
 
     public ObsBuilder(double fovHorizontalDeg, double fovVerticalDeg) {
         this.fovHorizontalCos = Math.cos(Math.toRadians(fovHorizontalDeg / 2.0));
@@ -109,31 +114,57 @@ public final class ObsBuilder {
         } else {
             set(ObsLayout.ENEMY_HP_DIRECT, 0.0f); // masked
         }
+        remember(self, enemy, true);
     }
 
     private boolean inFov(PlayerEntity self, Vec3d toTarget) {
         // horizontal: compare in XZ plane
-        Vec3d look = self.getRotationVec(1.0f);
+        // LivingEntity.getRotationVec(1.0F) follows headYaw. Body yaw is what observations record.
+        Vec3d look = self.getRotationVector(self.getPitch(), self.getYaw());
         double horizDot = toTarget.x * look.x + toTarget.z * look.z;
         double horizLen = Math.sqrt(toTarget.x * toTarget.x + toTarget.z * toTarget.z)
             * Math.sqrt(look.x * look.x + look.z * look.z);
         if (horizLen < 1.0E-6 || horizDot / horizLen < this.fovHorizontalCos) {
             return false;
         }
-        // vertical: compare Y components
-        double vertDot = toTarget.y * look.y;
-        double vertLen = Math.abs(toTarget.y) * Math.abs(look.y);
-        if (vertLen < 1.0E-6 || vertDot / vertLen < this.fovVerticalCos) {
-            return false;
-        }
-        return true;
+        // Vertical FOV is the pitch difference. A level look has look.y == 0, which must stay visible.
+        double lookHoriz = Math.sqrt(look.x * look.x + look.z * look.z);
+        double targetHoriz = Math.sqrt(toTarget.x * toTarget.x + toTarget.z * toTarget.z);
+        double lookPitch = Math.atan2(look.y, lookHoriz);
+        double targetPitch = Math.atan2(toTarget.y, targetHoriz);
+        double pitchLimit = Math.acos(Math.max(-1.0, Math.min(1.0, this.fovVerticalCos)));
+        return Math.abs(lookPitch - targetPitch) <= pitchLimit;
     }
 
     private void writeEnemyMissing(PlayerEntity self, LivingEntity enemy) {
         // spec §5.4: current state zero-filled, visible flag=0, last-seen relative pos + log1p(age)
         set(ObsLayout.ENEMY_VISIBLE, 0.0f);
-        // last-seen: caller maintains; M1 keeps the last known offset fields as-is (decay in M2)
         set(ObsLayout.ENEMY_HP_DIRECT, 0.0f);
+        remember(self, enemy, false);
+    }
+
+    private void remember(PlayerEntity self, LivingEntity enemy, boolean visible) {
+        if (visible) {
+            this.seenEnemy = true;
+            this.lastDx = (float) (enemy.getX() - self.getX());
+            this.lastDy = (float) (enemy.getY() - self.getY());
+            this.lastDz = (float) (enemy.getZ() - self.getZ());
+            this.lastAge = 0;
+        } else if (this.seenEnemy) {
+            this.lastAge++;
+        }
+        if (!this.seenEnemy) {
+            return;
+        }
+        set(ObsLayout.ENEMY_LAST_DX, this.lastDx);
+        set(ObsLayout.ENEMY_LAST_DY, this.lastDy);
+        set(ObsLayout.ENEMY_LAST_DZ, this.lastDz);
+        set(ObsLayout.ENEMY_LAST_AGE, (float) Math.log1p(this.lastAge));
+        double yawTo = Math.toDegrees(Math.atan2(-this.lastDx, this.lastDz));
+        double horiz = Math.sqrt(this.lastDx * this.lastDx + this.lastDz * this.lastDz);
+        double pitchTo = -Math.toDegrees(Math.atan2(this.lastDy + enemy.getStandingEyeHeight() - self.getStandingEyeHeight(), horiz));
+        set(ObsLayout.ENEMY_YAW_ERR, (float) (net.minecraft.util.math.MathHelper.wrapDegrees(yawTo - self.getYaw()) / 180.0));
+        set(ObsLayout.ENEMY_PITCH_ERR, (float) ((pitchTo - self.getPitch()) / 90.0));
     }
 
     /** Fills the terrain block (offset 192, capacity 128) — self-centered only (§0.2-7). */
@@ -174,15 +205,15 @@ public final class ObsBuilder {
     /** Fills the game block (offset 352, capacity 16). */
     public void buildGame(long elapsedTicks, long limitTicks, int arenaTypeId) {
         set(ObsLayout.GAME_ELAPSED_FRACTION, (float) ((double) elapsedTicks / (double) limitTicks));
-        set(ObsLayout.GAME_LIMIT_FRACTION, 1.0f);
+        set(ObsLayout.GAME_LIMIT_FRACTION, (float) SwordReward.remainingTimeObs(elapsedTicks, limitTicks));
         set(ObsLayout.GAME_ARENA_TYPE, arenaTypeId);
     }
 
     /** Fills the crosshair block (offset 368, capacity 32). */
     public void buildCrosshair(PlayerEntity self) {
-        var hit = self.raycast(4.5, 1.0f, false);
+        var hit = CrosshairPick.pick(self);
         set(ObsLayout.CROSSHAIR_PRESENT, hit.getType() == net.minecraft.util.hit.HitResult.Type.MISS ? 0.0f : 1.0f);
-        set(ObsLayout.CROSSHAIR_DISTANCE, (float) self.getEyePos().distanceTo(hit.getPos()));
+        set(ObsLayout.CROSSHAIR_DISTANCE, (float) self.getCameraPosVec(1.0f).distanceTo(hit.getPos()));
         if (hit instanceof net.minecraft.util.hit.EntityHitResult entityHit) {
             set(ObsLayout.CROSSHAIR_ENTITY_PRESENT, 1.0f);
             set(ObsLayout.CROSSHAIR_ENTITY_TYPE, net.minecraft.registry.Registries.ENTITY_TYPE.getRawId(entityHit.getEntity().getType()) / 1024.0f);

@@ -434,33 +434,35 @@ Human-Likeness指標は隔離環境における入力モデルの統計評価で
 
 ### 8.1 Episode end
 
-- **死亡のみterminated=true**。
-- episode time limitは`truncated=true`。draw概念ではなくtimeout reward=0。
+- **死亡と時間切れはterminated=true**。時間切れは引き分けで terminal reward 0、ブートストラップしない。
+- 技術的な打ち切りだけ `truncated=true` とし、価値でブートストラップする。
 - 初期episode limitは120秒=2400 virtual ticks。
 - kit別HumanBot勝率が50%へ到達したら、gate後に600秒=12000 virtual ticksへ延長。
 
 ### 8.2 Time-limit bootstrap（最優先）
 
-- death terminal: bootstrapしない。
-- time-limit truncation: final observation `s_T` と final GRU hidden stateで `V(s_T)` bootstrap。
+- death / timeout / double-KO terminal: bootstrapしない。時間切れはタスクの一部なので残り時間を観測に入れる。
+- 技術的 truncation だけ final observation `s_T` と final GRU hidden stateで `V(s_T)` bootstrap。
 - vector env auto-reset時は新episode observationと旧episode final observationを混同しない（Gymnasium `final_observation`）。
-- timeoutは`terminated=false, truncated=true`。新episode開始時はGRU state reset。
+- timeoutは`terminated=true, truncated=false`。新episode開始時はGRU state reset。
 - timeout直前/直後のvalue continuity unit testを必須とする。
 
 ### 8.3 Reward formula
 
 ```text
 r_t = terminal_reward
-    + k_kit * (delta_damage_dealt - delta_damage_taken)
-    - stagnation_penalty
+    + [gamma * Phi(s_{t+1}) - Phi(s_t)]
+    + alpha * 0.5 * (dealt - 0.8 * taken) / 20
+
+Phi(s) = 0.5 * (hp_self - hp_opp) / 20
+Phi(terminal) = 0
 ```
 
-- terminal: win `+1`, loss `-1`。truncation: terminal reward `0`（bootstrapは行う）。
-- damage shaping初期scale `k_kit=0.01 / HP`。
-- kit別HumanBot勝率60%到達で設定済みanneal windowで `0.002 / HP` まで線形anneal。
-- self-damage（Crystal等）はdamage_takenに計上。
-- 600 tick以上の無交換停滞は `-0.0005/tick`。
-- reward componentsを個別JSONLへ保存。
+- terminal: win `+1`, loss `-1`。timeout / double-KO は `0` で終端し、bootstrapしない。
+- 密報酬はHP差のPBRS。距離・生存・毎tick加点は使わない。
+- 探索ダメージ項の alpha は、直近ではなく累積で 5000 戦以上かつ KO率 0.30 以上になってから 5000 万 step かけて 0.1 まで下げる。
+- dealt / taken は戦闘前後の実HP減少。
+- reward components（term / pbrs / explore / total）を個別JSONLへ保存。
 
 ### 8.4 Reward hacking monitor
 

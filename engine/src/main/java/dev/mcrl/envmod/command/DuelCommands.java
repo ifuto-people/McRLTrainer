@@ -11,7 +11,7 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.text.Text;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.entity.player.PlayerEntity;
+import dev.mcrl.envmod.env.CrosshairPick;
 import dev.mcrl.envmod.env.ReplayRecorder;
 import dev.mcrl.envmod.env.ObsHasher;
 import dev.mcrl.envmod.env.ArenaEnv;
@@ -81,39 +81,22 @@ public final class DuelCommands {
             maxTicks, snapshot.size());
 
         TickGate.setPerTickTask(() -> {
-            // ── aim: face target (MotorLayer applies jitter, then faceTowards corrects) ──
             double dyA = (inputs.nextDouble() - 0.5) * 6.0;
             double dpA = (inputs.nextDouble() - 0.5) * 3.0;
             double dyB = (inputs.nextDouble() - 0.5) * 6.0;
             double dpB = (inputs.nextDouble() - 0.5) * 3.0;
             motorA.applyMouse(a.player(), dyA, dpA);
             motorB.applyMouse(b.player(), dyB, dpB);
-            faceTowards(a.player(), b.player());
-            faceTowards(b.player(), a.player());
 
-            // ── movement: virtual players (no client) use direct position update ──
-            // Vanilla move() handles collision detection and gravity. Combat still
-            // goes through the packet path (PlayerInteractEntityC2SPacket).
             Vec3d aPos = a.player().getPos();
             Vec3d bPos = b.player().getPos();
-            Vec3d aToB = bPos.subtract(aPos);
-            Vec3d bToA = aPos.subtract(bPos);
-
             double distSq = aPos.squaredDistanceTo(bPos);
-            double speed = 0.08; // vanilla walking speed per tick
-            if (distSq > 1.5 * 1.5) {
-                Vec3d dirA = aToB.normalize().multiply(speed);
-                Vec3d dirB = bToA.normalize().multiply(speed);
-                a.player().move(net.minecraft.entity.MovementType.SELF, dirA);
-                b.player().move(net.minecraft.entity.MovementType.SELF, dirB);
-            }
 
-            // ── attack: vanilla PlayerInteractEntityC2SPacket (spec §0.2-8) ──
-            if (distSq < 9.0 && tickCount[0] % 16 == 0) {
-                a.attack(b.player(), false);
+            if (tickCount[0] % 16 == 0) {
+                leftClick(a);
             }
-            if (distSq < 9.0 && tickCount[0] % 16 == 8) {
-                b.attack(a.player(), false);
+            if (tickCount[0] % 16 == 8) {
+                leftClick(b);
             }
 
             // ── capture replay + log ──
@@ -151,11 +134,11 @@ public final class DuelCommands {
         return 1;
     }
 
-    private static void faceTowards(PlayerEntity self, PlayerEntity target) {
-        Vec3d diff = target.getEyePos().subtract(self.getEyePos());
-        float yaw = (float) Math.toDegrees(Math.atan2(-diff.x, diff.z));
-        float pitch = (float) Math.toDegrees(-Math.atan2(diff.y, Math.sqrt(diff.x * diff.x + diff.z * diff.z)));
-        self.setYaw(yaw);
-        self.setPitch(Math.max(-90.0f, Math.min(90.0f, pitch)));
+    private static void leftClick(VirtualPlayer self) {
+        net.minecraft.entity.Entity hit = CrosshairPick.targetedEntity(self.player());
+        if (hit != null) {
+            self.attack(hit, self.player().isSneaking());
+        }
+        self.swing();
     }
 }

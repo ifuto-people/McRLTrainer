@@ -3,7 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
+import socket
+import subprocess
+import sys
 import time
 import shutil
 from typing import Any
@@ -21,6 +25,8 @@ ENGINE_RUN = ROOT / "engine" / "run"
 STOP_FLAG = RUN_DIR / "stop_flag"
 TOKEN = ""
 HTML_PATH = TRAINER / "dashboard" / "index.html"
+SESSION_PROC: subprocess.Popen | None = None
+SESSION_LOG = None
 
 
 def check_token(request: Request) -> None:
@@ -108,10 +114,127 @@ def save_replay(request: Request) -> JSONResponse:
     return JSONResponse({"saved": len(list(dst_dir.glob("*.mcpr")))})
 
 
+def _session_path() -> pathlib.Path:
+    return RUN_DIR / "session.json"
+
+
+def _pid_running(pid: int | None) -> bool:
+    if not pid:
+        return False
+    if os.name == "nt":
+        result = subprocess.run(
+            ["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
+            capture_output=True, text=True, check=False,
+        )
+        return str(pid) in result.stdout
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+def _rcon_ready() -> bool:
+    try:
+        with socket.create_connection(("127.0.0.1", 25575), timeout=1.5):
+            return True
+    except OSError:
+        return False
+
+
+def _read_session() -> dict[str, Any]:
+    path = _session_path()
+    if not path.is_file():
+        return {"running": False}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"running": False}
+    pid = data.get("pid")
+    alive = SESSION_PROC.poll() is None if SESSION_PROC is not None else _pid_running(pid)
+    data["running"] = bool(alive)
+    data["server"] = _rcon_ready()
+    return data
+
+
+def _write_session(data: dict[str, Any]) -> None:
+    RUN_DIR.mkdir(parents=True, exist_ok=True)
+    _session_path().write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def _ensure_engine() -> None:
+    if _rcon_ready():
+        return
+    java_home = r"C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot"
+    env = {**os.environ, "JAVA_HOME": java_home, "Path": java_home + r"\bin;" + os.environ.get("Path", "")}
+    log = (ENGINE_RUN / "dashboard-server.log").open("ab")
+    subprocess.Popen(
+        [str(ROOT / "engine" / "gradlew.bat"), "runServer", "--no-daemon"],
+        cwd=str(ROOT / "engine"),
+        env=env,
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
+    )
+    for _ in range(40):
+        if _rcon_ready():
+            return
+        time.sleep(2)
+    raise HTTPException(503, "Minecraft server did not become ready")
+
+
+@app.get("/api/session")
+def session_status(request: Request) -> JSONResponse:
+    return JSONResponse(_read_session())
+
+
+@app.post("/api/session/start")
+def start_session(request: Request) -> JSONResponse:
+    global SESSION_PROC, SESSION_LOG
+    current = _read_session()
+    if current.get("running"):
+        return JSONResponse({"status": "already_running", **current})
+    if STOP_FLAG.exists():
+        STOP_FLAG.unlink()
+    _ensure_engine()
+    python = TRAINER / ".venv" / "Scripts" / "python.exe"
+    if not python.is_file():
+        python = pathlib.Path(sys.executable)
+    log_path = RUN_DIR / "session.log"
+    SESSION_LOG = log_path.open("wb")
+    env = {
+        **os.environ,
+        "PYTHONUNBUFFERED": "1",
+        "PYTHONPATH": str(TRAINER / "src"),
+    }
+    cmd = [
+        str(python), "-u", str(ROOT / "scripts" / "run_sword_training.py"),
+        "--attach", "--resume", "--updates", "1000", "--ticks", "2400", "--arenas", "4",
+    ]
+    SESSION_PROC = subprocess.Popen(
+        cmd,
+        cwd=str(ROOT),
+        env=env,
+        stdout=SESSION_LOG,
+        stderr=subprocess.STDOUT,
+        creationflags=subprocess.CREATE_NEW_PROCESS_GROUP if os.name == "nt" else 0,
+    )
+    payload = {
+        "status": "started",
+        "pid": SESSION_PROC.pid,
+        "started_at": time.time(),
+        "running": True,
+        "server": True,
+    }
+    _write_session(payload)
+    return JSONResponse(payload)
+
+
 @app.post("/api/stop")
+@app.post("/api/session/stop")
 def stop_training(request: Request) -> JSONResponse:
     STOP_FLAG.write_text("stop")
-    return JSONResponse({"status": "stop flag written"})
+    return JSONResponse({"status": "stop flag written", **_read_session()})
 
 
 # ── Preview + Diagnostics ──

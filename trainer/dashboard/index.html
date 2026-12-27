@@ -51,13 +51,14 @@ let previewAnim=null;
 
 async function fetch_data(){
   try{
-    let [r1,r2,r3,r4]=await Promise.all([
+    let [r1,r2,r3,r4,r5]=await Promise.all([
       fetch('/api/runtime'),fetch('/api/milestones'),
-      fetch('/api/metrics'),fetch('/api/replays')]);
+      fetch('/api/metrics'),fetch('/api/replays'),fetch('/api/session')]);
     if(r1.ok)data.runtime=await r1.json();
     if(r2.ok)data.milestones=await r2.json();
     if(r3.ok)data.metrics=await r3.json();
     if(r4.ok)data.replays=await r4.json();
+    if(r5 && r5.ok)data.session=await r5.json();
   }catch(e){}
 }
 
@@ -122,13 +123,28 @@ function show(p){
     }
     m.innerHTML=`<h1>Diagnostics</h1><button onclick="runDiag()">Run Diagnostics</button><section>${items.join('')}</section>`;
   }else if(p==='control'){
+    let s=data.session||{};
+    let state=s.running?'running':'stopped';
     m.innerHTML=`<h1>Control</h1>
-    <section><h2>Stop Training</h2><p>Safely stops after current update.</p>
-    <button class="danger" onclick="if(confirm('Stop training?'))fetch('/api/stop',{method:'POST'}).then(()=>alert('Stop flag written'))">Stop Training</button></section>
+    <section><h2>Session</h2>
+    <p>状態: <b class="${s.running?'ok':'sub'}">${state}</b>　PID: ${s.pid||'—'}　Server: ${s.server?'up':'down'}</p>
+    <button onclick="startSession()">Start Session</button>
+    <button class="danger" onclick="if(confirm('Stop training?'))fetch('/api/session/stop',{method:'POST'}).then(()=>alert('Stop flag written'))">Stop Training</button>
+    </section>
     <section><h2>Save Replays</h2><button onclick="fetch('/api/save_replay',{method:'POST'}).then(()=>alert('Saved'))">Save Replays</button></section>`;
   }else if(p==='hardware'){
     m.innerHTML=`<h1>Hardware</h1><section><pre>${JSON.stringify(p1,null,2)}</pre></section>`;
   }
+}
+
+async function startSession(){
+  try{
+    let r=await fetch('/api/session/start',{method:'POST'});
+    let body=await r.json();
+    alert(body.status==='already_running'?'Session already running':'Session started');
+    await fetch_data();
+    show('control');
+  }catch(e){alert('Failed to start session: '+e.message)}
 }
 
 // ── 3D Isometric Match Preview (Canvas 2D, no deps) ──
@@ -168,6 +184,8 @@ function renderPreviewFrame(){
   function isoX(wx,wz){return (wx-wz)*Math.cos(CAM_ANGLE)*SCALE+W/2}
   function isoY(wx,wy,wz){return (wx+wz)*Math.sin(CAM_ANGLE)*SCALE*0.5- wy*SCALE+H/2}
 
+  const GROUND_Y=4;
+
   // Draw arena floor (green grid)
   ctx.strokeStyle='#2d5a2d';ctx.lineWidth=0.5;
   for(let i=0;i<=ARENA;i+=10){
@@ -187,13 +205,12 @@ function renderPreviewFrame(){
                  Math.abs(isoY(-ARENA/2,GROUND_Y,-ARENA/2)-isoY(ARENA/2,GROUND_Y,ARENA/2)));
 
   // Draw players
-  const GROUND_Y=4;
   if(frame.pos){
     const colors=['#ff6b6b','#4ecdc4'];
     const names=replayData.players||['P1','P2'];
     for(let i=0;i<frame.pos.length&&i<2;i++){
       let px=frame.pos[i][0],py=frame.pos[i][1],pz=frame.pos[i][2];
-      let sx=isoX(px,py,pz),sy=isoY(px,py,pz);
+      let sx=isoX(px,pz),sy=isoY(px,py,pz);
       // Shadow
       ctx.fillStyle='rgba(0,0,0,0.3)';
       ctx.beginPath();ctx.ellipse(sx,isoY(px,GROUND_Y,pz),8,4,0,0,2*Math.PI);ctx.fill();

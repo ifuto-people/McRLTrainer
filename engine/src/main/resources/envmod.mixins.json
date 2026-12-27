@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "server": [
     "CommandManagerMixin",
-    "MinecraftServerTickGateMixin"
+    "MinecraftServerTickGateMixin",
+    "LivingEntityAttackCooldownAccessor",
+    "VirtualPlayerMovementMixin"
   ],
   "injectors": {
     "defaultRequire": 1

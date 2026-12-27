@@ -32,6 +32,8 @@ public final class SwordKit {
         player.equipStack(net.minecraft.entity.EquipmentSlot.FEET, enchanted(new ItemStack(Items.DIAMOND_BOOTS), enchantments));
         player.getInventory().setStack(0, new ItemStack(Items.DIAMOND_SWORD));
         player.getInventory().selectedSlot = 0;
+        player.getHungerManager().setFoodLevel(20);
+        player.getHungerManager().setSaturationLevel(5.0f);
     }
 
     private static ItemStack enchanted(ItemStack stack, Registry<Enchantment> enchantments) {

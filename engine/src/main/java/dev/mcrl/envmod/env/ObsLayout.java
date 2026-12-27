@@ -42,7 +42,13 @@ public final class ObsLayout {
     public static final int ENEMY_SPRINT = 137;
     public static final int ENEMY_HURT_TICKS = 138;
     public static final int ENEMY_HP_DIRECT = 139;
-    // 140..191 reserved (last-seen pos + log1p age in M2)
+    public static final int ENEMY_YAW_ERR = 140;
+    public static final int ENEMY_PITCH_ERR = 141;
+    public static final int ENEMY_LAST_DX = 142;
+    public static final int ENEMY_LAST_DY = 143;
+    public static final int ENEMY_LAST_DZ = 144;
+    public static final int ENEMY_LAST_AGE = 145;
+    // 146..191 reserved
 
     // ── Terrain block: offset 192, capacity 128 ──
     public static final int TERRAIN_HEIGHTS = 192;    // 7x7 = 49 → 192..240

@@ -31,5 +31,6 @@ public abstract class CommandManagerMixin {
         EnvModCommands.register(this.dispatcher);
         DuelCommands.register(this.dispatcher);
         AiDuelCommand.register(this.dispatcher);
+        dev.mcrl.envmod.command.ImitateCommand.register(this.dispatcher);
     }
 }

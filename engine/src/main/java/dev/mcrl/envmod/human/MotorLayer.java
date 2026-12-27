@@ -42,8 +42,14 @@ public final class MotorLayer {
     public void applyMouse(ServerPlayerEntity player, double deltaYaw, double deltaPitch) {
         double dy = clamp(deltaYaw, this.config.yawMaxDegPerTick());
         double dp = clamp(deltaPitch, this.config.pitchMaxDegPerTick());
-        player.setYaw(clampYaw(player.getYaw() + (float) dy));
-        player.setPitch(clampPitch(player.getPitch() + (float) dp));
+        float yaw = clampYaw(player.getYaw() + (float) dy);
+        float pitch = clampPitch(player.getPitch() + (float) dp);
+        player.setYaw(yaw);
+        player.setPitch(pitch);
+        // Crosshair raycasts use LivingEntity.getYaw(1.0F), which returns headYaw.
+        player.setHeadYaw(yaw);
+        player.prevHeadYaw = yaw;
+        player.setBodyYaw(yaw);
     }
 
     /** Click pacing: 3-tick minimum interval, CPS cap. */

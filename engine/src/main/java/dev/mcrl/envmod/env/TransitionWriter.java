@@ -19,19 +19,46 @@ public final class TransitionWriter {
     private final java.util.Set<String> achievedMilestones = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     public TransitionWriter(Path runDir) {
+        this(runDir, "env_transitions.jsonl");
+    }
+
+    public TransitionWriter(Path runDir, String fileName) {
         try {
             Files.createDirectories(runDir);
         } catch (IOException ignored) {
         }
-        this.outputPath = runDir.resolve("env_transitions.jsonl");
+        this.outputPath = runDir.resolve(fileName);
         this.milestonePath = runDir.resolve("milestones.jsonl");
+    }
+
+    public Path outputPath() {
+        return this.outputPath;
     }
 
     /** Writes one transition line for PPO. */
     public void writeTransition(float[] obs, int kitId, int[] actions,
                                 double deltaYaw, double deltaPitch,
                                 float reward, boolean done, long tick) {
-        var sb = new StringBuilder(2000);
+        writeTransition(obs, kitId, actions, deltaYaw, deltaPitch, reward, done, false, tick,
+            0.0, 0.0, 0.0, 0.0, 0.0, true);
+    }
+
+    /** Writes one transition with reward components for PPO and hacking monitors. */
+    public void writeTransition(float[] obs, int kitId, int[] actions,
+                                double deltaYaw, double deltaPitch,
+                                double reward, boolean terminated, boolean truncated, long tick,
+                                double term, double pbrs, double explore, double dealt, double taken) {
+        writeTransition(obs, kitId, actions, deltaYaw, deltaPitch, reward, terminated, truncated, tick,
+            term, pbrs, explore, dealt, taken, true);
+    }
+
+    /** Writes one transition. Frozen league opponents are stored with train=false. */
+    public void writeTransition(float[] obs, int kitId, int[] actions,
+                                double deltaYaw, double deltaPitch,
+                                double reward, boolean terminated, boolean truncated, long tick,
+                                double term, double pbrs, double explore, double dealt, double taken,
+                                boolean train) {
+        var sb = new StringBuilder(2200);
         sb.append("{\"tick\":").append(tick)
             .append(",\"kit_id\":").append(kitId)
             .append(",\"obs\":[");
@@ -50,8 +77,16 @@ public final class TransitionWriter {
         }
         sb.append("},\"dyaw\":").append(String.format(java.util.Locale.ROOT, "%.4f", deltaYaw))
             .append(",\"dpitch\":").append(String.format(java.util.Locale.ROOT, "%.4f", deltaPitch))
-            .append(",\"reward\":").append(String.format(java.util.Locale.ROOT, "%.4f", reward))
-            .append(",\"done\":").append(done)
+            .append(",\"reward\":").append(String.format(java.util.Locale.ROOT, "%.6f", reward))
+            .append(",\"reward_term\":").append(String.format(java.util.Locale.ROOT, "%.6f", term))
+            .append(",\"reward_pbrs\":").append(String.format(java.util.Locale.ROOT, "%.6f", pbrs))
+            .append(",\"reward_explore\":").append(String.format(java.util.Locale.ROOT, "%.6f", explore))
+            .append(",\"dealt\":").append(String.format(java.util.Locale.ROOT, "%.4f", dealt))
+            .append(",\"taken\":").append(String.format(java.util.Locale.ROOT, "%.4f", taken))
+            .append(",\"done\":").append(terminated)
+            .append(",\"terminated\":").append(terminated)
+            .append(",\"truncated\":").append(truncated)
+            .append(",\"train\":").append(train)
             .append("}\n");
         try {
             Files.writeString(this.outputPath, sb.toString(), StandardCharsets.UTF_8,

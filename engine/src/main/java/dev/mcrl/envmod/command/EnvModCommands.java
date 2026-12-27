@@ -97,12 +97,14 @@ public final class EnvModCommands {
             a.input(0.0f, 1.0f, false, false);
             b.input(0.0f, 1.0f, false, false);
             if (i == 10) {
-                boolean reach = a.player().canInteractWithEntity(b.player(), 1.0);
-                net.minecraft.entity.Entity resolved = world.getEntityById(b.player().getId());
-                a.attack(b.player(), false);
+                net.minecraft.entity.Entity hit = dev.mcrl.envmod.env.CrosshairPick.targetedEntity(a.player());
+                if (hit != null) {
+                    a.attack(hit, a.player().isSneaking());
+                }
+                a.swing();
                 EnvModServerEntrypoint.LOGGER.info(
-                    "[EnvMod] probe attack: reach={} resolved={} B hp={} hurtTime={} invuln={}",
-                    reach, resolved != null ? resolved.getName().getString() : "null",
+                    "[EnvMod] probe click: hit={} B hp={} hurtTime={} invuln={}",
+                    hit != null ? hit.getName().getString() : "miss",
                     b.player().getHealth(), b.player().hurtTime, b.player().isInvulnerable());
             }
             if (i % 40 == 0) {

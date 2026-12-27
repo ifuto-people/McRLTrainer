@@ -31,6 +31,10 @@ public abstract class MinecraftServerTickGateMixin {
     @Inject(method = "runTasksTillTickEnd", at = @At("HEAD"), cancellable = true)
     private void envmod$skipPacingDuringBenchmark(CallbackInfo ci) {
         if (TickGate.unthrottled()) {
+            // Drain ready tasks, then skip only the 50 ms wait.
+            MinecraftServer server = (MinecraftServer) (Object) this;
+            while (server.runTask()) {
+            }
             ci.cancel();
         }
     }

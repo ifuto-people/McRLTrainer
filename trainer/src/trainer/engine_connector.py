@@ -19,6 +19,8 @@ import socket
 import struct
 import time
 
+import numpy as np
+
 from trainer.ppo import PPOTrainer
 from trainer.model import CATEGORICAL_HEADS, OBS_DIM, GRU_HIDDEN
 
@@ -121,12 +123,13 @@ def training_loop(
         obs = np.array([t["obs"] for t in transitions], dtype=np.float32)
         kit_ids = np.zeros(len(transitions), dtype=np.int64)
         rewards = np.array([t.get("reward", 0.0) for t in transitions], dtype=np.float32)
-        dones = np.array([t.get("done", False) for t in transitions])
+        terminated = np.array([t.get("terminated", t.get("done", False)) for t in transitions])
+        truncated = np.array([t.get("truncated", False) for t in transitions])
 
         # 5. PPO update
         actions = [t.get("actions", {}) for t in transitions]
-        values = np.zeros(len(transitions) + 1, dtype=np.float32)  # stub: proper values from rollout
-        advantages, returns = trainer.compute_gae(rewards, values, dones, truncated=dones)
+        values = trainer.rollout_values(obs, kit_ids)
+        advantages, returns = trainer.compute_gae(rewards, values, terminated, truncated)
         old_log_probs = np.zeros(len(transitions), dtype=np.float32)
         metrics = trainer.ppo_update(obs, kit_ids, actions, old_log_probs,
                                      advantages, returns, values[:len(transitions)])
