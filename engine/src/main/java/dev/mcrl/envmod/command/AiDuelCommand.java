@@ -101,10 +101,12 @@ public final class AiDuelCommand {
             world,
             new BlockPos(-half, 0, -half),
             new BlockPos(half, 16, half));
+        long battleNumber = dev.mcrl.envmod.env.BattleCounter.increment();
         ArenaEnv env = new ArenaEnv(world, ArenaEnv.ArenaType.FLAT, snapshot,
             new BlockPos((int) P1_X, GROUND_Y, (int) P1_Z),
             new BlockPos((int) P2_X, GROUND_Y, (int) P2_Z),
             p1, p2);
+        EnvModServerEntrypoint.LOGGER.info("[EnvMod] battle #{} started", battleNumber);
 
         // ── Obs builder + motor + replay + transition writer ──
         ObsBuilder obsBuilder = new ObsBuilder(110.0, 70.0);
