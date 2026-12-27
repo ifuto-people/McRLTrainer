@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>McRLTrainer ダッシュボード</title>
+<meta name="claude:search" content="Minecraftの強化学習を監視する業務用ダッシュボードのモックです。左のメニューで概要、学習、評価、ハードウェアなどの画面を切り替えます。表示値はサンプルです。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<style>
+:root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--fg:#1f2328;--sub:#636c76;--line:#d8dce1;--ac:#0b57d0;--ok:#146c2e;--wn:#8f5b00;--ng:#b3261e;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16181b;--card:#1f2226;--fg:#e6e8eb;--sub:#9aa3ad;--line:#353a40;--ac:#8ab4f8;--ok:#6dd58c;--wn:#f5bd4f;--ng:#f2b8b5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16181b;--card:#1f2226;--fg:#e6e8eb;--sub:#9aa3ad;--line:#353a40;--ac:#8ab4f8;--ok:#6dd58c;--wn:#f5bd4f;--ng:#f2b8b5}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 "Noto Sans JP",sans-serif;display:flex;min-height:100vh}
+.ms{font-family:"Material Symbols Outlined";font-size:20px;line-height:1;vertical-align:-4px;white-space:nowrap;overflow:hidden;max-width:1.2em;display:inline-block}
+nav{width:196px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:12px 8px}
+nav b{display:block;padding:0 8px 10px}
+nav a{display:flex;gap:8px;padding:7px 8px;color:var(--fg);text-decoration:none;border-radius:4px}
+nav a[aria-current]{background:var(--ac);color:var(--card)}
+main{flex:1;min-width:0;padding:16px}
+h1{font-size:20px}h2{font-size:14px;margin-bottom:6px}
+.note{color:var(--wn);margin:2px 0 12px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:12px}
+.k{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-bottom:12px}
+section,.k div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;min-width:0}
+.k strong{display:block;font-size:24px}.k small{color:var(--sub);display:block}
+.x{overflow-x:auto}table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;white-space:nowrap}
+th{color:var(--sub);font-weight:500}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.ng{color:var(--ng)}
+svg{width:100%;height:90px}
+button{font:inherit;padding:4px 14px;margin:0 4px 10px 0;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ac);color:var(--ac);font-weight:700}
+@media(max-width:700px){body{display:block}nav{width:auto;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav b{display:none}nav a{flex:none}}
+@media(prefers-reduced-motion:no-preference){
+.in{animation:in .7s cubic-bezier(.05,.95,.1,1) calc(var(--i)*70ms) both}
+@keyframes in{from{opacity:0;translate:0 48px;scale:.94}}
+tr{animation:row .5s cubic-bezier(.05,.95,.1,1) calc(.25s + var(--r,0)*40ms) both}
+@keyframes row{from{opacity:0;translate:-32px 0}}
+polyline{stroke-dasharray:1;animation:line 1.4s cubic-bezier(.87,0,.13,1) .2s both}
+@keyframes line{from{stroke-dashoffset:1}}
+nav a{transition:background .25s,translate .35s cubic-bezier(.2,2.2,.4,1)}
+nav a:hover{translate:6px 0}
+nav a[aria-current] .ms{animation:pop .6s cubic-bezier(.2,2.4,.4,1)}
+@keyframes pop{from{scale:.2;rotate:-60deg}}
+button{transition:scale .4s cubic-bezier(.2,2.4,.4,1)}
+button:active{scale:.88;transition-duration:.05s}
+.k .wn .ms{animation:beat 1.6s cubic-bezier(.8,0,.2,1) infinite}
+@keyframes beat{0%,60%,100%{scale:1}75%{scale:1.5}}
+}
+main{overflow-x:clip}
+</style></head><body>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const st=s=>s.replace(/\b(PASS|ONLINE|READY|RUNNING|OK)\b/g,'<span class="ok"><span class="ms">check_circle</span> $1</span>').replace(/\b(WARNING)\b/g,'<span class="wn"><span class="ms">warning</span> $1</span>').replace(/\b(ERROR|FAIL|CRITICAL)\b/g,'<span class="ng"><span class="ms">error</span> $1</span>');
+const box=(t,b)=>`<section><h2>${t}</h2>${b}</section>`;
+// rows: "a|b;c|d"
+const tb=(t,h,r)=>box(t,`<div class="x"><table>${h?`<tr>${h.split('|').map(c=>`<th>${c}</th>`).join('')}</tr>`:''}${r.split(';').map(x=>`<tr>${x.split('|').map(c=>`<td>${st(c)}</td>`).join('')}</tr>`).join('')}</table></div>`);
+const kv=(t,r)=>tb(t,'',r);
+const kp=r=>`<div class="k">${r.split(';').map(x=>{const[a,b,c]=x.split('|');return`<div><small>${a}</small><strong>${st(b)}</strong><small>${c||''}</small></div>`}).join('')}</div>`;
+const g=(...a)=>`<div class="g">${a.join('')}</div>`;
+const ch=(t,d)=>{const v=d.split(',').map(Number),lo=Math.min(...v),hi=Math.max(...v);return box(t,`<svg viewBox="0 0 300 90" preserveAspectRatio="none" role="img" aria-label="${t}の推移"><polyline pathLength="1" fill="none" stroke="var(--ac)" stroke-width="2" points="${v.map((y,i)=>`${i*300/(v.length-1)},${82-(y-lo)/(hi-lo||1)*74}`).join(' ')}"/></svg><small>最小 ${lo} / 最大 ${hi} / 最新 ${v.at(-1)}</small>`)};
+const names=l=>l.split(',').map(n=>n+'|—').join(';');
+const kits={Sword:'128|54.7%|1,120',Axe:'—|—|—',UHC:'—|—|—',Crystal:'—|—|—',Mace:'—|—|—','UNDEFINED ×4':'—|—|—'};
+let kit='Sword';
+const P={
+overview:['dashboard','概要',()=>kp('システム状態|WARNING|警告 1件;現在のフェーズ|M2|PPO学習;Virtual TPS|9,843.8|Benchmark PASS;Training Updates|1,240;Win Rate|54.7%|128試合;Thinking Latency|0.24ms|目標平均 ≤ 0.3ms')+g(kv('システム状態','Current Commit|a1b2c3d;Minecraft|1.21.1;Fabric Loader / API|— / —;Python|—;Training Status|RUNNING;Environment|Arena 2面 READY;Uptime|06:12:40;Last Checkpoint|14:30:00;Last Sync|14:25:12'),kv('学習進捗','Environment Steps|12,400,000;Episodes|8,320;PPO Iteration|1,240;Policy / Best Version|v42 / v39;学習実時間 / 仮想時間|06:10 / —;Steps/s|—;Episodes/h|—;完了予定|— (実績不足)'))+tb('直近のイベント（クリックでログへ）','時刻|イベント',['08:30:01|ENVIRONMENT_STARTED','08:30:02|TICK_GATE_READY','08:30:03|VIRTUAL_PLAYER_CONNECTED','08:30:04|COMBAT_PARITY_TEST_PASSED','08:31:10|BENCHMARK_COMPLETED','08:32:00|HARDWARE_PROBE_STARTED'].map(e=>e.replace('|','|<a href="#logs" style="color:var(--ac)">')+'</a>').join(';'))],
+environment:['public','環境',()=>kp('Tick P50|0.08ms;Tick P95|0.21ms;Tick P99|0.64ms|上限 5ms;Dropped / Duplicated|0 / 0;Tick Overrun|3;Gate Mode|UNTHROTTLED')+g(ch('tick処理時間 平均 (ms)','0.11,0.1,0.12,0.09,0.14,0.1,0.11'),tb('Arena','ID|状態|Kit|Reset|TPS','A-01|RUNNING|Sword|4,210|4,920;A-02|READY|Sword|4,110|4,923'))+g(tb('VirtualPlayer','項目|Agent A|Agent B','接続|OK|OK;HP|17.5|12.0;持ち物|剣|剣;Slot|0|0;無敵状態|なし|なし'),tb('Vanilla Parity','テスト|期待|実測|許容|判定','Attack Damage|7.0|7.0|0.01|PASS;Cooldown (tick)|12.5|12.5|0.1|PASS;Knockback|0.40|0.40|0.01|PASS;Shield|—|—|—|未実施'))+g(kv('サーバー',names('Server PID,JVM / Java引数,World / Dimension,World Seed（非公開）,Game Mode / Difficulty,Gamerules,Properties Hash,Mod List,Snapshot ID')))],
+training:['model_training','学習',()=>g(ch('Policy Loss','-0.01,-0.014,-0.012,-0.018,-0.02,-0.019'),ch('Value Loss','0.92,0.7,0.61,0.5,0.44,0.41'),ch('Entropy','2.8,2.7,2.55,2.4,2.31,2.25'),ch('Approx KL','0.008,0.011,0.009,0.013,0.01,0.009'),ch('Clip Fraction','0.14,0.12,0.11,0.13,0.1,0.09'),ch('Explained Variance','0.1,0.28,0.4,0.52,0.6,0.64'),ch('Gradient Norm','0.8,0.7,0.9,0.6,0.55,0.5'),ch('Learning Rate','0.0003,0.00028,0.00026,0.00024,0.00022,0.0002'),ch('Entropy Coefficient','0.01,0.0095,0.009,0.0085,0.008,0.0075'))+g(tb('PPO設定','項目|設定値|実行値',names('Algorithm,Learning Rate,Gamma,GAE Lambda,Clip Range,Value Clip,Value Loss Coef,PPO Epochs,Minibatch,Rollout Horizon,Obs / Action Dim').replace(/—/g,'—|—')),tb('報酬の内訳（平均/Episode）','要素|値','Win|+0.55;Loss|-0.45;与ダメージ|+0.31;被ダメージ|-0.27;自傷|0.00;時間切れ|-0.02;Shaping|+0.08'),kv('安定性','NaN / Inf|0;勾配爆発|0;Policy / Entropy Collapse|OK;KL警告|0;Reward Hacking|0;Rollout / Update時間|— / —'),kv('Recurrent PPO (GRU)',names('Hidden State Norm,Hidden / Sequence Length,Episode境界処理,Hidden Reset回数,BPTT Duration,Padding比率,状態のCheckpoint')))],
+evaluation:['trophy','評価',()=>kp('試合数|128;勝 / 敗 / 分|70 / 54 / 4;勝率|54.7%;平均試合時間|—;切断 / 時間切れ|— / 3.1%')+g(tb('対戦相手別（95%信頼区間）','相手|試合|勝率|区間|注意','Previous Champion|64|53.1%|41–65%|;Aggressive HumanBot|40|60.0%|45–74%|;Turtle HumanBot|24|50.0%|31–69%|<span class="wn">データ不足</span>;Exploiter|0|—|—|<span class="wn">データ不足</span>'),ch('勝率の推移 (%)','38,42,47,45,51,54.7'),ch('Eloの推移','1000,1022,1060,1055,1098,1120'))+g(kv('外部評価（ローカル成績と分離）','状態|実施データなし;記録項目|許可範囲・Session ID・匿名Tester ID・Kit・Version・結果・日付・Server・入力方式・Replay'))],
+actions:['sports_esports','操作',()=>kp('Thinking P50|0.21ms;P95|0.29ms;P99|0.38ms|WARNING;Max|1.10ms;Deadline Miss|12;1→2tick緩和|2回')+g(tb('操作の出現率','操作|割合','前進|62%;後退|11%;左右|48%;ジャンプ|14%;スプリント|57%;攻撃|23%;アイテム使用|2%'),kv('Motor Layer',names('反応遅延,角速度,Aim Smoothing,Click間隔 / CPS,Burst回数,Flick補正 / Saccade,Inventory操作コスト,Input Mask,制約違反')),kv('推論内訳',names('観測構築,ONNX推論,後処理,Motor適用')))],
+replays:['replay','リプレイ',()=>tb('試合一覧','ID|結果|Kit|相手|Version|時間|HP','#8320|勝|Sword|Champion|v42|0:41|6.5 - 0;#8319|敗|Sword|Turtle|v42|1:12|0 - 9.0;#8318|勝|Sword|Aggressive|v41|0:28|11.0 - 0')+g(kv('再生の種類','Visual Replay|動きを目で確認;Action Replay|AIの出力操作を確認;Deterministic Replay|同じ初期状態と入力で遷移を検証'),ch('選択試合 #8320 のHP','20,18,18,14,11,9,6.5'))],
+hardware:['memory','ハードウェア',()=>['サブPC（学習）','メインPC'].map((n,i)=>`<h2>${n}</h2>`+kp(i?'CPU|—;RAM|—;Heap|—;GC p99|—;同期|—':'CPU|63%|上限 80%;Total RSS|18.2GB|上限 28GB;Heap|58%|上限 70%;GC Pause p99|1.4ms|上限 2ms;Disk空き|212GB')).join('')+g(kv('詳細',names('CPU型番 / コア数,コア別使用率,JVM / Python CPU,Heap committed / max,Swap,GC回数 / 合計時間,Disk読書き,Network / RCON')),kv('Hardware Governor','Tier|—;Arena数|2;直近の判断|維持;理由|Tick p99とCPUが制限内'))],
+health:['health_and_safety','健全性',()=>tb('アラート','レベル|内容|継続|回復条件','WARNING|Thinking P99 0.38ms > 0.3ms|3分|1分間 0.3ms以下')+g(tb('コンポーネント','名称|状態','Minecraft Server|OK;EnvMod|OK;TickGate|READY;VirtualPlayer|OK;Python Trainer|RUNNING;ONNX Runtime|WARNING;Dashboard API / RCON|OK;Checkpoint / Sync|OK;Arena / League Manager|OK'),tb('監視ルール','条件|通知','Tick p99>5ms・CPU>80%・Heap>70%|継続時間で判定;RSS>28GB・GC p99>2ms|継続時間で判定;NaN・Hash不一致・決定性違反|即時;Tick欠落/重複・Checkpoint失敗|即時'),kv('レベル','INFO|通常;NOTICE|注意;WARNING|異常兆候;ERROR|一部停止;CRITICAL|継続危険'))],
+league:['groups','リーグ',()=>g(tb('Snapshot','名称|Elo|±|選択率|試合','Champion v39|1134|38|40%|320;Current v42|1120|52|—|128;Challenger v41|1102|47|35%|190;Exploiter|—|—|25%|0'),tb('勝率行列（行が列に勝つ率）','|v39|v41|v42','v39|—|58%|44%;v41|42%|—|57%;v42|56%|43%|—'))+box('非推移性',`<span class="wn"><span class="ms">sync</span> 循環を検出：v39 → v41 → v42 → v39</span><br>総合Eloだけでは王者を決定しません。`)],
+kits:['swords','キット分析',()=>{const[n,w,e]=kits[kit].split('|');return Object.keys(kits).map(k=>`<button data-k="${k}" aria-pressed="${k===kit}">${k}</button>`).join('')+kp(`試合数|${n};勝率|${w};Elo|${e}`)+g(kv(kit,names('Config Hash,Policy Version,与ダメージ / 被ダメージ,平均試合時間 / 残HP,Reward,Training Steps,Opponent Coverage,HumanBot勝率,Best Checkpoint')))}],
+checkpoints:['save','保存・復旧',()=>tb('履歴','ID|種類|Update|サイズ|SHA256|同期','ck-1240|Latest|1240|84MB|PASS|OK;ck-1170|Best / Champion|1170|84MB|PASS|OK;ck-1230|Previous|1230|84MB|PASS|OK')+g(tb('再開に必要な状態 (ck-1240)','項目|確認','Model|OK;Optimizer|OK;Normalization|OK;RNG|OK;League|OK;Git Commit|OK;依存Manifest|OK;run_dir全体|OK'),kv('復旧',names('Resume Status,Last Resume,Recovery Events,Backup検証,保存所要時間')))],
+logs:['list_alt','ログ',()=>`<input id="q" type="search" placeholder="検索（例：WARNING、ONNX）" aria-label="ログ検索" style="font:inherit;padding:6px;width:100%;margin-bottom:10px;background:var(--card);color:var(--fg);border:1px solid var(--line)">`+tb('ログ','時刻|レベル|コンポーネント|内容|関連','14:31:02|WARNING|ONNX|推論時間が上限超過|<a href="#replays">Replay</a>;14:30:00|INFO|Checkpoint|ck-1240を保存|<a href="#checkpoints">CP</a>;14:29:40|INFO|PPO|Update 1240完了|<a href="#training">学習</a>;08:30:02|INFO|TickGate|TICK_GATE_READY|')]
+};
+let cur='overview';
+function draw(){const h=location.hash.slice(1);cur=P[h]?h:'overview';
+nav.innerHTML='<b>McRLTrainer</b>'+Object.entries(P).map(([k,v])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}><span class="ms" aria-hidden="true">${v[0]}</span>${v[1]}</a>`).join('');
+main.innerHTML=`<h1>${P[cur][1]}</h1><p class="note"><span class="ms">info</span> モック表示：数値はすべてサンプルで、実測値ではありません。未取得は —</p>`+P[cur][2]();motion()}
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function motion(){if(calm.matches)return;
+main.querySelectorAll('section,.k div').forEach((el,i)=>{el.classList.add('in');el.style.setProperty('--i',Math.min(i,12))});
+main.querySelectorAll('table').forEach(t=>[...t.rows].forEach((r,i)=>r.style.setProperty('--r',Math.min(i,12))));
+// 数値は一気に上がって、最後はゆっくり止まる
+main.querySelectorAll('.k strong').forEach(el=>{if(el.children.length)return;const s=el.textContent,m=s.match(/^([\d,.]+)(%|ms|GB)?$/);if(!m)return;const raw=m[1].replace(/,/g,''),n=+raw,d=(raw.split('.')[1]||'').length,t0=performance.now();
+const step=t=>{const p=Math.min(Math.max((t-t0)/1200,0),1);el.textContent=p<1?(n*(1-Math.pow(2,-10*p))).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+(m[2]||''):s;if(p<1)requestAnimationFrame(step)};step(t0)})}
+// 旧画面は加速して素早く退場
+function go(){if(calm.matches)return draw();main.animate([{opacity:1,translate:'0 0'},{opacity:0,translate:'-60px 0'}],{duration:140,easing:'cubic-bezier(.7,0,1,.4)'}).onfinish=draw}
+addEventListener('hashchange',go);
+main.addEventListener('click',e=>{const k=e.target.dataset.k;if(k){kit=k;draw()}});
+main.addEventListener('input',e=>{if(e.target.id==='q')main.querySelectorAll('tr').forEach((r,i)=>r.hidden=i&&!r.textContent.toLowerCase().includes(e.target.value.toLowerCase()))});
+draw();
+</script></body></html>
