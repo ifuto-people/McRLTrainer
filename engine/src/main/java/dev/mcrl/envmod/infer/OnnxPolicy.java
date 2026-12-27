@@ -58,16 +58,16 @@ public final class OnnxPolicy implements AutoCloseable {
             var obsTensor = ai.onnxruntime.OnnxTensor.createTensor(ENV, new float[][][]{{obs}});
             var kitTensor = ai.onnxruntime.OnnxTensor.createTensor(ENV, new long[]{kitId});
             var hiddenTensor = ai.onnxruntime.OnnxTensor.createTensor(
-                ENV, new float[][]{this.hiddenState.clone()});
+                ENV, new float[][][]{{this.hiddenState.clone()}});
 
             var inputs = Map.<String, ai.onnxruntime.OnnxTensorLike>of(
                 "obs", obsTensor, "kit_id", kitTensor, "hidden_in", hiddenTensor);
 
             try (var results = session.run(inputs)) {
                 // Extract outputs by index (names may be reordered by the exporter)
-                var outputList = new java.util.ArrayList<ai.onnxruntime.OnnxValue>(results.size());
-                for (var value : results) {
-                    outputList.add(value);
+                var outputList = new java.util.ArrayList<ai.onnxruntime.OnnxValue>();
+                for (var entry : results) {
+                    outputList.add(entry.getValue());
                 }
 
                 float[] hiddenOut = extractFloatArray(outputList.get(0));
@@ -162,7 +162,10 @@ public final class OnnxPolicy implements AutoCloseable {
     @Override
     public void close() {
         if (this.session != null) {
-            this.session.close();
+            try {
+                this.session.close();
+            } catch (Exception ignored) {
+            }
         }
     }
 }

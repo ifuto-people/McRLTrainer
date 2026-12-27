@@ -2,6 +2,7 @@ package dev.mcrl.envmod.mixin;
 
 import com.mojang.brigadier.CommandDispatcher;
 import dev.mcrl.envmod.bootstrap.EnvModServerEntrypoint;
+import dev.mcrl.envmod.command.AiDuelCommand;
 import dev.mcrl.envmod.command.DuelCommands;
 import dev.mcrl.envmod.command.EnvModCommands;
 import net.minecraft.server.command.CommandManager;
@@ -29,5 +30,6 @@ public abstract class CommandManagerMixin {
         EnvModServerEntrypoint.LOGGER.info("[EnvMod] registering commands into vanilla dispatcher");
         EnvModCommands.register(this.dispatcher);
         DuelCommands.register(this.dispatcher);
+        AiDuelCommand.register(this.dispatcher);
     }
 }
