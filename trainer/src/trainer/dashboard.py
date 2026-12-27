@@ -1,17 +1,13 @@
-"""McRLTrainer dashboard — mockup-based UI with real data, replay download, stop button.
-
-Uses the design from docs/design/dashboard-mockup.html with live data from JSONL files.
-"""
+"""McRLTrainer dashboard — mockup-based UI with 3D preview, diagnostics, real data."""
 from __future__ import annotations
 
 import argparse
 import json
 import pathlib
-import shutil
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, JSONResponse
 from starlette.requests import Request
 
 app = FastAPI(title="McRLTrainer", docs_url=None, redoc_url=None)
@@ -24,7 +20,6 @@ HTML_PATH = pathlib.Path(__file__).resolve().parents[2] / "dashboard" / "index.h
 
 
 def check_token(request: Request) -> None:
-    global TOKEN
     if TOKEN and request.query_params.get("token") != TOKEN:
         raise HTTPException(403, "Invalid token")
 
@@ -59,7 +54,6 @@ def runtime(request: Request) -> JSONResponse:
 @app.get("/api/milestones")
 def milestones(request: Request) -> JSONResponse:
     check_token(request)
-    # Check both possible locations
     for p in [ENGINE_RUN / "run" / "milestones.jsonl", RUN_DIR / "milestones.jsonl"]:
         if p.is_file():
             return JSONResponse(tail_jsonl(p, 100))
@@ -79,7 +73,7 @@ def replays(request: Request) -> JSONResponse:
     for d in [ENGINE_RUN / "replays", RUN_DIR / "replays"]:
         if d.is_dir():
             for f in sorted(d.glob("*.mcpr"), key=lambda x: x.stat().st_mtime, reverse=True):
-                replay_files.append({"name": f.name, "size": f.stat().st_size, "path": str(f)})
+                replay_files.append({"name": f.name, "size": f.stat().st_size})
     return JSONResponse(replay_files[:20])
 
 
@@ -95,23 +89,34 @@ def download_replay(name: str, request: Request) -> FileResponse:
 
 @app.post("/api/save_replay")
 def save_replay(request: Request) -> JSONResponse:
-    """Copies the latest .mcpr from the engine to the run_dir/replays for user download."""
     check_token(request)
     src_dir = ENGINE_RUN / "replays"
     dst_dir = RUN_DIR / "replays"
     dst_dir.mkdir(parents=True, exist_ok=True)
     if src_dir.is_dir():
         for f in src_dir.glob("*.mcpr"):
+            import shutil
             shutil.copy2(f, dst_dir / f.name)
     return JSONResponse({"saved": len(list(dst_dir.glob("*.mcpr")))})
 
 
 @app.post("/api/stop")
 def stop_training(request: Request) -> JSONResponse:
-    """Writes a stop flag that the training loop checks."""
     check_token(request)
     STOP_FLAG.write_text("stop")
     return JSONResponse({"status": "stop flag written"})
+
+
+# ── Preview + Diagnostics (from preview.py) ──
+from trainer.preview import register_preview_endpoints
+
+def _get_run_dir():
+    return RUN_DIR
+
+def _get_engine_run():
+    return ENGINE_RUN
+
+register_preview_endpoints(app, _get_run_dir, _get_engine_run)
 
 
 def main() -> None:
@@ -128,7 +133,6 @@ def main() -> None:
     STOP_FLAG = RUN_DIR / "stop_flag"
     TOKEN = args.token
 
-    # Try to find the HTML file
     candidates = [
         TRAINER / "dashboard" / "index.html",
         pathlib.Path(__file__).resolve().parents[2] / "dashboard" / "index.html",
@@ -141,6 +145,9 @@ def main() -> None:
     import uvicorn
     uvicorn.run(app, host=args.host, port=args.port, log_level="warning")
 
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+TRAINER = ROOT / "trainer"
 
 if __name__ == "__main__":
     main()

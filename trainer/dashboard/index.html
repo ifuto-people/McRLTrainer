@@ -5,44 +5,49 @@
 <style>
 :root{--bg:#16181b;--card:#1f2226;--fg:#e6e8eb;--sub:#9aa3ad;--line:#353a40;--ac:#8ab4f8;--ok:#6dd58c;--wn:#f5bd4f;--ng:#f2b8b5}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--fg);font:14px/1.6 monospace;display:flex;min-height:100vh}
-nav{width:180px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:12px 8px}
-nav b{display:block;padding:0 8px 10px;color:var(--ac)}
-nav a{display:block;padding:6px 8px;color:var(--fg);text-decoration:none;border-radius:4px;cursor:pointer}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 system-ui,sans-serif;display:flex;min-height:100vh}
+nav{width:170px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:10px 6px}
+nav b{display:block;padding:0 8px 8px;color:var(--ac);font-size:13px}
+nav a{display:block;padding:5px 8px;color:var(--fg);text-decoration:none;border-radius:4px;cursor:pointer;font-size:13px}
 nav a:hover,nav a.on{background:var(--ac);color:var(--bg)}
-main{flex:1;min-width:0;padding:16px;overflow-y:auto;max-height:100vh}
-h1{font-size:18px;margin-bottom:12px;color:var(--ac)}
-h2{font-size:13px;margin:12px 0 6px;color:var(--sub)}
-.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:10px}
-.k{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:10px}
-section{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px}
-.k div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px}
-table{width:100%;border-collapse:collapse}
-td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
-th{color:var(--sub);font-weight:400;font-size:12px}
+main{flex:1;min-width:0;padding:14px;overflow-y:auto;max-height:100vh}
+h1{font-size:17px;margin-bottom:10px;color:var(--ac)}
+h2{font-size:12px;margin:10px 0 5px;color:var(--sub)}
+.g{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:8px}
+.k{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px}
+.k div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{border-bottom:1px solid var(--line);padding:3px 5px;text-align:left}
+th{color:var(--sub);font-weight:400}
 .ok{color:var(--ok)}.wn{color:var(--wn)}.ng{color:var(--ng)}.ac{color:var(--ac)}
-.milestone{background:var(--card);border:1px solid var(--ac);border-radius:4px;padding:8px 12px;margin:4px 0}
-.milestone .star{color:var(--ac);font-weight:bold;margin-right:6px;font-size:16px}
-.big{font-size:22px;font-weight:bold;display:block}
-.sub{color:var(--sub);font-size:12px;display:block}
-button{font:inherit;padding:6px 16px;margin:4px;background:var(--card);color:var(--fg);border:1px solid var(--ac);border-radius:4px;cursor:pointer}
+.milestone{background:var(--card);border:1px solid var(--ac);border-radius:4px;padding:6px 10px;margin:3px 0;font-size:13px}
+.milestone .star{color:var(--ac);font-weight:bold;margin-right:4px}
+.big{font-size:20px;font-weight:bold;display:block}
+.sub{color:var(--sub);font-size:11px;display:block}
+button{font:inherit;padding:5px 14px;margin:3px;background:var(--card);color:var(--fg);border:1px solid var(--ac);border-radius:4px;cursor:pointer;font-size:13px}
 button:hover{background:var(--ac);color:var(--bg)}
 button.danger{border-color:var(--ng);color:var(--ng)}
 button.danger:hover{background:var(--ng);color:var(--bg)}
-pre{font-size:12px;white-space:pre-wrap;word-break:break-all}
+pre{font-size:11px;white-space:pre-wrap;word-break:break-all}
+canvas{max-width:100%;border:1px solid var(--line);border-radius:4px}
+.diag-item{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--line);font-size:12px}
+.diag-ok{color:var(--ok)}.diag-warn{color:var(--wn)}.diag-bad{color:var(--ng)}
 </style></head><body>
 <nav><b>McRLTrainer</b>
 <a class="on" data-p="overview">Overview</a>
 <a data-p="milestones">★ Milestones</a>
+<a data-p="preview">▶ Match Preview</a>
 <a data-p="training">Training</a>
 <a data-p="replays">Replays</a>
+<a data-p="diagnostics">Diagnostics</a>
 <a data-p="control">Control</a>
-<a data-p="hardware">Hardware</a>
 </nav>
 <main id="main"></main>
 <script>
-let data={probe:null,benchmark:null,milestones:[],metrics:[],replays:[]};
+let data={probe:null,milestones:[],metrics:[],replays:[],diag:null};
 let cur='overview';
+let previewAnim=null;
 
 async function fetch_data(){
   try{
@@ -59,6 +64,7 @@ async function fetch_data(){
 function show(p){
   cur=p;let m=document.getElementById('main');
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  if(previewAnim){cancelAnimationFrame(previewAnim);previewAnim=null}
   let p1=data.probe||{};
   if(p==='overview'){
     m.innerHTML=`<h1>Sword PPO Training</h1>
@@ -67,44 +73,208 @@ function show(p){
     <div><small>RAM</small><span class="big">${p1.ram_total_mb||'—'}MB</span></div>
     <div><small>Updates</small><span class="big">${data.metrics.length}</span></div>
     <div><small>Milestones</small><span class="big ac">${data.milestones.length}</span></div>
-    </div>
-    <div class="g">
-    <section><h2>System</h2><pre>${JSON.stringify(p1,null,2)}</pre></section>
-    <section><h2>Latest Benchmark</h2><pre>${JSON.stringify(data.benchmark||{},null,2)}</pre></section>
-    </div>`;
+    <div><small>Replays</small><span class="big">${data.replays.length}</span></div>
+    </div><section><h2>System</h2><pre>${JSON.stringify(p1,null,2)}</pre></section>`;
   }else if(p==='milestones'){
-    let ms=data.milestones;
-    let unique={};ms.forEach(x=>{if(!unique[x.id])unique[x.id]=x});
+    let unique={};data.milestones.forEach(x=>{if(!unique[x.id])unique[x.id]=x});
     let seen=Object.values(unique).sort((a,b)=>a.ts-b.ts);
     let html=seen.map(x=>`<div class="milestone"><span class="star">★</span>${x.desc||x.id} <small class="sub">${new Date(x.ts).toLocaleTimeString()}</small></div>`).join('');
-    m.innerHTML=`<h1>Milestones ★ 学習の記録</h1><p style="color:var(--sub);margin-bottom:8px">獲得技数: ${seen.length}</p>`+(html||'<p style="color:var(--sub)">まだマイルストーンはありません。学習が進むと表示されます。</p>');
+    m.innerHTML=`<h1>Milestones ★</h1><p style="color:var(--sub);margin-bottom:6px">獲得技数: ${seen.length}</p>`+(html||'<p style="color:var(--sub)">まだありません</p>');
+  }else if(p==='preview'){
+    m.innerHTML=`<h1>Match Preview (3D Isometric)</h1>
+    <div style="margin-bottom:8px">
+    <button onclick="loadPreview()">Load Latest Replay</button>
+    <button onclick="exportVideo()">Export WebM</button>
+    <select id="replaySelect" style="font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);padding:4px">
+    ${data.replays.map(r=>`<option value="${r.name}">${r.name}</option>`).join('')}
+    </select>
+    </div>
+    <canvas id="previewCanvas" width="640" height="480"></canvas>
+    <div id="previewInfo" style="margin-top:6px;font-size:12px;color:var(--sub)"></div>`;
+    loadPreview();
   }else if(p==='training'){
-    let rows=data.metrics.slice(-30).map(x=>`<tr><td>${x.update||'—'}</td><td>${(x.policy_loss||0).toFixed(4)}</td><td>${(x.value_loss||0).toFixed(4)}</td><td>${(x.entropy||0).toFixed(2)}</td><td>${(x.approx_kl||0).toFixed(2)}</td><td>${(x.reward_mean||0).toFixed(4)}</td></tr>`).join('');
-    m.innerHTML=`<h1>Training Metrics</h1><section><table><tr><th>Update</th><th>Policy Loss</th><th>Value Loss</th><th>Entropy</th><th>KL</th><th>Reward</th></tr>${rows}</table></section>`;
+    let rows=data.metrics.slice(-30).map(x=>`<tr><td>${x.update||'—'}</td><td>${(x.policy_loss||0).toFixed(4)}</td><td>${(x.value_loss||0).toFixed(4)}</td><td>${(x.entropy||0).toFixed(2)}</td><td>${(x.reward_mean||0).toFixed(4)}</td></tr>`).join('');
+    m.innerHTML=`<h1>Training</h1><section><table><tr><th>Update</th><th>Policy</th><th>Value</th><th>Entropy</th><th>Reward</th></tr>${rows}</table></section>`;
   }else if(p==='replays'){
-    let rows=data.replays.map(r=>`<tr><td>${r.name}</td><td>${(r.size/1024).toFixed(1)}KB</td><td><a href="/api/replay/${r.name}" download><button>Download</button></a></td></tr>`).join('');
-    m.innerHTML=`<h1>Replays (.mcpr)</h1>
-    <button onclick="fetch('/api/save_replay',{method:'POST'}).then(()=>fetch_data())">Save Latest Replays</button>
-    <section><table><tr><th>File</th><th>Size</th><th></th></tr>${rows}</table></section>`;
+    let rows=data.replays.map(r=>`<tr><td>${r.name}</td><td>${(r.size/1024).toFixed(1)}KB</td><td><a href="/api/replay/${r.name}" download style="color:var(--ac)">DL</a></td></tr>`).join('');
+    m.innerHTML=`<h1>Replays (.mcpr)</h1><section><table><tr><th>File</th><th>Size</th><th></th></tr>${rows}</table></section>`;
+  }else if(p==='diagnostics'){
+    let d=data.diag||{};
+    let items=[];
+    for(let[k,v]of Object.entries(d)){
+      if(typeof v==='object'&&v!==null&&!Array.isArray(v)){
+        if(v.size_mb!==undefined){
+          let cls=v.size_mb>10?'diag-bad':v.size_mb>2?'diag-warn':'diag-ok';
+          items.push(`<div class="diag-item"><span>${k}</span><span class="${cls}">${v.size_mb}MB (${v.lines||'?'} lines)</span></div>`);
+        }else if(v.count!==undefined){
+          items.push(`<div class="diag-item"><span>${k}</span><span class="diag-ok">${v.count} files</span></div>`);
+        }
+      }else if(k==='api_read_time_ms'){
+        let cls=v<50?'diag-ok':v<200?'diag-warn':'diag-bad';
+        items.push(`<div class="diag-item"><span>API read time</span><span class="${cls}">${v}ms</span></div>`);
+      }
+    }
+    if(d.recommendations&&d.recommendations.length>0){
+      items.push('<div style="margin-top:8px"><b style="color:var(--wn)">Recommendations:</b>');
+      d.recommendations.forEach(r=>items.push(`<div style="color:var(--wn);font-size:12px">• ${r}</div>`));
+      items.push('</div>');
+    }
+    m.innerHTML=`<h1>Diagnostics</h1><button onclick="runDiag()">Run Diagnostics</button><section>${items.join('')}</section>`;
   }else if(p==='control'){
     m.innerHTML=`<h1>Control</h1>
-    <section><h2>Training Control</h2>
-    <p>Press the button to write a stop flag. The training loop will finish the current update and exit safely.</p>
-    <button class="danger" onclick="if(confirm('Stop training?')){fetch('/api/stop',{method:'POST'}).then(()=>alert('Stop flag written'))}">Stop Training</button>
-    </section>
-    <section><h2>Replay Save</h2>
-    <p>Copy .mcpr replays from the engine to the download directory.</p>
-    <button onclick="fetch('/api/save_replay',{method:'POST'}).then(()=>alert('Replays saved'))">Save Replays</button>
-    </section>`;
+    <section><h2>Stop Training</h2><p>Safely stops after current update.</p>
+    <button class="danger" onclick="if(confirm('Stop training?'))fetch('/api/stop',{method:'POST'}).then(()=>alert('Stop flag written'))">Stop Training</button></section>
+    <section><h2>Save Replays</h2><button onclick="fetch('/api/save_replay',{method:'POST'}).then(()=>alert('Saved'))">Save Replays</button></section>`;
   }else if(p==='hardware'){
     m.innerHTML=`<h1>Hardware</h1><section><pre>${JSON.stringify(p1,null,2)}</pre></section>`;
   }
 }
 
-async function refresh(){await fetch_data();show(cur);}
+// ── 3D Isometric Match Preview (Canvas 2D, no deps) ──
+let replayData=null,previewFrame=0,previewPlaying=false;
+
+async function loadPreview(){
+  let sel=document.getElementById('replaySelect');
+  let name=sel?sel.value:'';
+  let url=name?`/api/preview/${name}`:'/api/preview/latest';
+  try{
+    let r=await fetch(url);
+    replayData=await r.json();
+    if(replayData.error){alert(replayData.error);return}
+    previewFrame=0;previewPlaying=true;
+    document.getElementById('previewInfo').textContent=
+      `Players: ${replayData.players?.join(', ')||'?'} | Frames: ${replayData.preview_frames} | Tick rate: ${replayData.tick_rate} (preview at ${replayData.preview_rate})`;
+    renderPreviewFrame();
+  }catch(e){alert('Failed to load replay: '+e.message)}
+}
+
+function renderPreviewFrame(){
+  if(!replayData||!previewPlaying)return;
+  let canvas=document.getElementById('previewCanvas');
+  if(!canvas)return;
+  let ctx=canvas.getContext('2d');
+  let W=canvas.width,H=canvas.height;
+  let frame=replayData.frames[previewFrame%replayData.frames.length];
+  if(!frame){previewFrame++;previewAnim=requestAnimationFrame(renderPreviewFrame);return}
+
+  // Clear
+  ctx.fillStyle='#1a1a2e';ctx.fillRect(0,0,W,H);
+
+  // Isometric projection: camera from top-right at 30° elevation
+  // Arena is 60×60, project to screen with iso transform
+  const ARENA=60,SCALE=Math.min(W,H)/(ARENA*1.5);
+  const CAM_ANGLE=Math.PI/4; // 45° from top-right
+  function isoX(wx,wz){return (wx-wz)*Math.cos(CAM_ANGLE)*SCALE+W/2}
+  function isoY(wx,wy,wz){return (wx+wz)*Math.sin(CAM_ANGLE)*SCALE*0.5- wy*SCALE+H/2}
+
+  // Draw arena floor (green grid)
+  ctx.strokeStyle='#2d5a2d';ctx.lineWidth=0.5;
+  for(let i=0;i<=ARENA;i+=10){
+    ctx.beginPath();
+    ctx.moveTo(isoX(i-ARENA/2, -ARENA/2),isoY(i-ARENA/2,GROUND_Y,-ARENA/2));
+    ctx.lineTo(isoX(i-ARENA/2, ARENA/2),isoY(i-ARENA/2,GROUND_Y, ARENA/2));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(isoX(-ARENA/2, i-ARENA/2),isoY(-ARENA/2,GROUND_Y,i-ARENA/2));
+    ctx.lineTo(isoX( ARENA/2, i-ARENA/2),isoY( ARENA/2,GROUND_Y,i-ARENA/2));
+    ctx.stroke();
+  }
+  // Arena border
+  ctx.strokeStyle='#4a8a4a';ctx.lineWidth=1.5;
+  ctx.strokeRect(isoX(-ARENA/2,ARENA/2),isoY(-ARENA/2,GROUND_Y,ARENA/2),
+                 Math.abs(isoX(ARENA/2,-ARENA/2)-isoX(-ARENA/2,ARENA/2)),
+                 Math.abs(isoY(-ARENA/2,GROUND_Y,-ARENA/2)-isoY(ARENA/2,GROUND_Y,ARENA/2)));
+
+  // Draw players
+  const GROUND_Y=4;
+  if(frame.pos){
+    const colors=['#ff6b6b','#4ecdc4'];
+    const names=replayData.players||['P1','P2'];
+    for(let i=0;i<frame.pos.length&&i<2;i++){
+      let px=frame.pos[i][0],py=frame.pos[i][1],pz=frame.pos[i][2];
+      let sx=isoX(px,py,pz),sy=isoY(px,py,pz);
+      // Shadow
+      ctx.fillStyle='rgba(0,0,0,0.3)';
+      ctx.beginPath();ctx.ellipse(sx,isoY(px,GROUND_Y,pz),8,4,0,0,2*Math.PI);ctx.fill();
+      // Body (capsule)
+      ctx.fillStyle=colors[i];
+      ctx.beginPath();ctx.arc(sx,sy-10,6,0,2*Math.PI);ctx.fill();
+      ctx.fillRect(sx-5,sy-10,10,14);
+      // HP bar
+      let hp=frame.hp?frame.hp[i]:20;
+      let hpPct=Math.max(0,hp/20);
+      ctx.fillStyle='#333';ctx.fillRect(sx-12,sy-24,24,4);
+      ctx.fillStyle=hpPct>0.5?'#6dd58c':hpPct>0.25?'#f5bd4f':'#f2b8b5';
+      ctx.fillRect(sx-12,sy-24,24*hpPct,4);
+      // Name
+      ctx.fillStyle=colors[i];ctx.font='10px monospace';ctx.textAlign='center';
+      ctx.fillText(names[i]||'P'+(i+1),sx,sy-28);
+    }
+  }
+
+  // HP text
+  ctx.fillStyle='#e6e8eb';ctx.font='12px monospace';ctx.textAlign='left';
+  ctx.fillText(`Tick: ${frame.tick||previewFrame}`,10,20);
+  if(frame.hp){
+    ctx.fillStyle='#ff6b6b';ctx.fillText(`${replayData.players?.[0]||'P1'}: ${frame.hp[0]?.toFixed(1)||'?'}`,10,36);
+    ctx.fillStyle='#4ecdc4';ctx.fillText(`${replayData.players?.[1]||'P2'}: ${frame.hp[1]?.toFixed(1)||'?'}`,10,52);
+  }
+
+  previewFrame++;
+  // ~10fps preview (every 2nd frame from 20 TPS data)
+  previewAnim=requestAnimationFrame(()=>setTimeout(renderPreviewFrame,100));
+}
+
+// ── Video export (MediaRecorder → WebM) ──
+async function exportVideo(){
+  let canvas=document.getElementById('previewCanvas');
+  if(!canvas){alert('Open the preview tab first');return}
+  let stream=canvas.captureStream(10); // 10fps preview rate
+  let mime='video/webm;codecs=vp9';
+  if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+  let recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});
+  let chunks=[];
+  recorder.ondataavailable=e=>chunks.push(e.data);
+  recorder.onstop=()=>{
+    let blob=new Blob(chunks,{type:'video/webm'});
+    let a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='match_preview.webm';
+    a.click();
+  };
+  recorder.start();
+  previewFrame=0;previewPlaying=true;
+  let totalFrames=replayData?.frames?.length||0;
+  let checkDone=setInterval(()=>{
+    if(previewFrame>=totalFrames){recorder.stop();previewPlaying=false;clearInterval(checkDone)}
+  },100);
+}
+
+// ── Diagnostics ──
+async function runDiag(){
+  let timings=[];
+  let endpoints=['/api/runtime','/api/milestones','/api/metrics','/api/replays','/api/diagnostics'];
+  for(let ep of endpoints){
+    let t0=performance.now();
+    try{await fetch(ep);let dt=Math.round(performance.now()-t0);timings.push({ep,dt})}
+    catch(e){timings.push({ep,dt:-1})}
+  }
+  data.diag={};
+  timings.forEach(t=>{
+    data.diag[t.ep]={api_read_time_ms:t.dt};
+    data.diag[t.ep+'_status']=t.dt<0?'ERROR':t.dt<50?'OK':t.dt<200?'SLOW':'VERY SLOW';
+  });
+  try{
+    let r=await fetch('/api/diagnostics');
+    if(r.ok){let d=await r.json();Object.assign(data.diag,d)}
+  }catch(e){}
+  show('diagnostics');
+}
+
+async function refresh(){await fetch_data();show(cur)}
 document.querySelectorAll('nav a').forEach(a=>{
   a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.p)});
 });
-setInterval(refresh,15000); // 15s for mobile-friendly refresh
+setInterval(refresh,15000);
 refresh();
 </script></body></html>
