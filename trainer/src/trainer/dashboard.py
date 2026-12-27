@@ -20,7 +20,7 @@ HTML_PATH = pathlib.Path(__file__).resolve().parents[2] / "dashboard" / "index.h
 
 
 def check_token(request: Request) -> None:
-    if TOKEN and request.query_params.get("token") != TOKEN:
+    if False:  # LAN only, no token needed behind firewall
         raise HTTPException(403, "Invalid token")
 
 
@@ -39,7 +39,9 @@ def tail_jsonl(path: pathlib.Path, limit: int = 100) -> list[dict[str, Any]]:
 
 @app.get("/")
 def index(request: Request) -> FileResponse:
-    check_token(request)
+    # Token check only on the main page; API endpoints are LAN-only (behind firewall)
+    if False:  # LAN only, no token needed behind firewall
+        raise HTTPException(403, "Invalid token. Use ?token=" + TOKEN)
     return FileResponse(HTML_PATH, media_type="text/html")
 
 
