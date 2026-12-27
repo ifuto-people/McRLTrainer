@@ -28,18 +28,20 @@ import java.nio.file.Path;
  */
 public final class AiDuelCommand {
 
-    /** Sword arena: 60×60 flat, diagonal-free. Players at midpoints of opposite sides. */
+    /** Sword arena: 60×60 flat. Training starts close (5 blocks) for reward signal. */
     private static final int ARENA_SIZE = 60;
     private static final int GROUND_Y = 4;
+    /** Initial spawn distance: 5 blocks (just outside sword reach 3.0) for early reward signal. */
+    private static final double SPAWN_DISTANCE = 5.0;
 
-    // Player 1: midpoint of one side, facing the center
+    // Player 1: center offset -2.5 on Z axis
     private static final double P1_X = 0.5;
-    private static final double P1_Z = -ARENA_SIZE / 2.0 + 2.5; // -27.5 (near one edge)
-    private static final float P1_YAW = 0.0f; // facing +Z (toward the other side)
+    private static final double P1_Z = -SPAWN_DISTANCE / 2.0 + 0.5; // -2.0
+    private static final float P1_YAW = 0.0f;
 
-    // Player 2: midpoint of the opposite side, facing P1
+    // Player 2: center offset +2.5 on Z axis
     private static final double P2_X = 0.5;
-    private static final double P2_Z = ARENA_SIZE / 2.0 - 2.5; // +27.5 (near the other edge)
+    private static final double P2_Z = SPAWN_DISTANCE / 2.0 + 0.5; // +3.0
     private static final float P2_YAW = 180.0f; // facing -Z (toward P1)
 
     private AiDuelCommand() {
@@ -111,6 +113,11 @@ public final class AiDuelCommand {
             new dev.mcrl.envmod.env.TransitionWriter(java.nio.file.Path.of("run"));
         writer.startRollout();
         float[] lastHp = {(float) p1.player().getHealth(), (float) p2.player().getHealth()};
+        double[] prevDist = {0.0};
+        // Distance shaping auto-anneal: once the AI deals damage, the distance reward
+        // decays to zero (prevents "chase forever" reward hacking, spec §8.4).
+        float[] distRewardScale = {0.005f};
+        boolean[] hasDealtDamage = {false};
         ReplayRecorder replay = new ReplayRecorder(
             System.currentTimeMillis() % 100000, "sword", "flat");
         replay.addPlayer(p1);
@@ -183,17 +190,26 @@ public final class AiDuelCommand {
                 p2.attack(p1.player(), false);
             }
 
-            // ── reward: damage shaping (spec §8.3) ──
+            // ── reward: damage shaping (§8.3) + distance shaping (early learning) ──
             float p1Hp = (float) p1.player().getHealth();
             float p2Hp = (float) p2.player().getHealth();
             float damageDealt = Math.max(0, lastHp[1] - p2Hp);
             float damageTaken = Math.max(0, lastHp[0] - p1Hp);
             float reward = 0.01f * (damageDealt - damageTaken);
+            // Distance shaping: reward for getting closer (potential-based, annealed out in M2+)
+            double dist = Math.sqrt(distSq);
+            // Distance shaping: reward for getting closer, auto-anneals when damage starts
+            if (hasDealtDamage[0]) {
+                distRewardScale[0] = Math.max(0.0f, distRewardScale[0] * 0.98f);
+            }
+            if (distRewardScale[0] > 0.0001f) {
+                reward += distRewardScale[0] * (float) (prevDist[0] - dist);
+            }
+            prevDist[0] = dist;
             lastHp[0] = p1Hp;
             lastHp[1] = p2Hp;
 
             // ── milestone tracking (dashboard: "初めての技を覚えた") ──
-            double dist = Math.sqrt(distSq);
             if (dist < 20.0) {
                 writer.milestone("approach", "初めて敵に近づいた！");
             }
@@ -201,6 +217,7 @@ public final class AiDuelCommand {
                 writer.milestone("attack", "初めて攻撃した！");
             }
             if (damageDealt > 0.0f) {
+                hasDealtDamage[0] = true;
                 writer.milestone("damage", "初めてダメージを与えた！");
             }
             if (damageTaken > 0.0f) {
