@@ -57,6 +57,7 @@ def main() -> None:
     rcon = RconClient("127.0.0.1", 25575, "envmod")
     print("RCON connected")
 
+    # Engine writes transitions to engine/run/env_transitions.jsonl
     transitions_file = ENGINE / "run" / "env_transitions.jsonl"
     milestones_file = ENGINE / "run" / "milestones.jsonl"
 

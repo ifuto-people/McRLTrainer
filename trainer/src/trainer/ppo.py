@@ -112,12 +112,17 @@ class PPOTrainer:
         old_values_t = torch.FloatTensor(old_values)
 
         # Flatten actions into tensors per head
+        # Map Java transition keys ("a0", "a1", ...) to head names
+        head_names = list(CATEGORICAL_HEADS.keys())
+        def get_action(a: dict, name: str, idx: int) -> int:
+            return a.get(name, a.get(f"a{idx}", 0))
         action_tensors = {}
-        for name in CATEGORICAL_HEADS:
-            action_tensors[name] = torch.LongTensor([a[name] for a in actions])
+        for idx, (name, size) in enumerate(CATEGORICAL_HEADS.items()):
+            vals = [min(get_action(a, name, idx), size - 1) for a in actions]
+            action_tensors[name] = torch.LongTensor(vals)
 
-        cont_yaw = torch.FloatTensor([a["mouse_yaw"] for a in actions])
-        cont_pitch = torch.FloatTensor([a["mouse_pitch"] for a in actions])
+        cont_yaw = torch.FloatTensor([a.get("mouse_yaw", a.get("dyaw", 0.0)) for a in actions])
+        cont_pitch = torch.FloatTensor([a.get("mouse_pitch", a.get("dpitch", 0.0)) for a in actions])
 
         total_losses = []
         clip_fracs = []
