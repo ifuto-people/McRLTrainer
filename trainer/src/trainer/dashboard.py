@@ -4,6 +4,8 @@ from __future__ import annotations
 import argparse
 import json
 import pathlib
+import time
+import shutil
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
@@ -119,6 +121,54 @@ def _get_engine_run():
     return ENGINE_RUN
 
 register_preview_endpoints(app, _get_run_dir, _get_engine_run)
+
+
+# ── Screen recording (FFmpeg) ──
+_recording_proc = None
+
+@app.post("/api/record/start")
+def start_recording(request: Request, duration: int = 60) -> JSONResponse:
+    global _recording_proc
+    import sys
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "trainer" / "src"))
+    from trainer.recorder import record_screen, find_ffmpeg
+    if not find_ffmpeg():
+        return JSONResponse({"error": "FFmpeg not found"})
+    out = RUN_DIR / "previews" / f"match_{int(time.time())}.mp4"
+    _recording_proc = record_screen(str(out), duration)
+    if _recording_proc:
+        return JSONResponse({"status": "recording", "output": str(out), "duration": duration})
+    return JSONResponse({"error": "Failed to start recording"})
+
+
+@app.post("/api/record/stop")
+def stop_recording(request: Request) -> JSONResponse:
+    global _recording_proc
+    if _recording_proc:
+        _recording_proc.terminate()
+        _recording_proc = None
+        return JSONResponse({"status": "stopped"})
+    return JSONResponse({"error": "not recording"})
+
+
+@app.get("/api/record/list")
+def list_recordings(request: Request) -> JSONResponse:
+    check_token(request)
+    previews = RUN_DIR / "previews"
+    if not previews.is_dir():
+        return JSONResponse([])
+    files = []
+    for f in sorted(previews.glob("*.mp4"), key=lambda x: x.stat().st_mtime, reverse=True):
+        files.append({"name": f.name, "size_mb": round(f.stat().st_size / 1048576, 1)})
+    return JSONResponse(files)
+
+
+@app.get("/api/record/download/{name}")
+def download_recording(name: str, request: Request) -> FileResponse:
+    f = RUN_DIR / "previews" / name
+    if f.is_file():
+        return FileResponse(f, media_type="video/mp4", filename=name)
+    raise HTTPException(404)
 
 
 def main() -> None:
