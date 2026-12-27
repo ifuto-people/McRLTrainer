@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>McRLTrainer Dashboard</title>
+<style>
+:root{--bg:#16181b;--card:#1f2226;--fg:#e6e8eb;--sub:#9aa3ad;--line:#353a40;--ac:#8ab4f8;--ok:#6dd58c;--wn:#f5bd4f;--ng:#f2b8b5}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.6 monospace;display:flex;min-height:100vh}
+nav{width:180px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:12px 8px}
+nav b{display:block;padding:0 8px 10px;color:var(--ac)}
+nav a{display:block;padding:6px 8px;color:var(--fg);text-decoration:none;border-radius:4px}
+nav a:hover,nav a[aria-current]{background:var(--ac);color:var(--bg)}
+main{flex:1;min-width:0;padding:16px}
+h1{font-size:18px;margin-bottom:12px;color:var(--ac)}
+h2{font-size:13px;margin:12px 0 6px;color:var(--sub)}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:10px}
+.k{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px}
+.k div{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:10px}
+table{width:100%;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
+th{color:var(--sub);font-weight:400;font-size:12px}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.ng{color:var(--ng)}.ac{color:var(--ac)}
+.milestone{background:var(--card);border:1px solid var(--ac);border-radius:4px;padding:8px 12px;margin:4px 0}
+.milestone .icon{color:var(--ac);font-weight:bold;margin-right:6px}
+.big{font-size:22px;font-weight:bold;display:block}
+.sub{color:var(--sub);font-size:12px;display:block}
+</style></head><body>
+<nav><b>McRLTrainer</b>
+<a href="#" onclick="show('overview');return false">Overview</a>
+<a href="#" onclick="show('milestones');return false">Milestones ★</a>
+<a href="#" onclick="show('training');return false">Training</a>
+<a href="#" onclick="show('hardware');return false">Hardware</a>
+</nav>
+<main id="main"></main>
+<script>
+let data={probe:null,benchmark:null,milestones:[],metrics:[]};
+
+async function fetch_data(){
+  try{
+    let r=await fetch('/api/runtime');if(r.ok)data.probe=(await r.json()).probe;
+    let r2=await fetch('/api/milestones');if(r2.ok)data.milestones=await r2.json();
+    let r3=await fetch('/api/metrics');if(r3.ok)data.metrics=await r3.json();
+  }catch(e){}
+}
+
+function show(panel){
+  let m=document.getElementById('main');
+  if(panel==='overview'){
+    let p=data.probe||{};
+    m.innerHTML=`<h1>Overview</h1>
+    <div class="k">
+    <div><small>CPU</small><span class="big">${p.cpu_cores||'—'} cores</span><small class="sub">${p.arch||''}</small></div>
+    <div><small>RAM</small><span class="big">${p.ram_total_mb||'—'} MB</span></div>
+    <div><small>JVM</small><span class="big" style="font-size:14px">${p.jvm||'—'}</span></div>
+    <div><small>Minecraft</small><span class="big" style="font-size:14px">${p.minecraft||'1.21.1'}</span></div>
+    </div>
+    <h2>Latest Benchmark</h2>
+    <section><pre style="font-size:12px;white-space:pre-wrap">${JSON.stringify(data.benchmark||{},null,2)}</pre></section>`;
+  }else if(panel==='milestones'){
+    let html=data.milestones.map(m=>`<div class="milestone"><span class="icon">★</span>${m.desc||m.id}</div>`).join('');
+    m.innerHTML=`<h1>Milestones ★ 学習の記録</h1>`+(html||'<p style="color:var(--sub)">まだマイルストーンはありません。学習が進むとここに表示されます。</p>');
+  }else if(panel==='training'){
+    let rows=(data.metrics||[]).map(x=>`<tr><td>${x.update||'—'}</td><td>${(x.policy_loss||0).toFixed(4)}</td><td>${(x.value_loss||0).toFixed(4)}</td><td>${(x.entropy||0).toFixed(4)}</td><td>${(x.approx_kl||0).toFixed(4)}</td></tr>`).join('');
+    m.innerHTML=`<h1>Training</h1><section><table><tr><th>Update</th><th>Policy Loss</th><th>Value Loss</th><th>Entropy</th><th>Approx KL</th></tr>${rows}</table></section>`;
+  }else if(panel==='hardware'){
+    let p=data.probe||{};
+    m.innerHTML=`<h1>Hardware</h1><section><pre style="font-size:12px;white-space:pre-wrap">${JSON.stringify(p,null,2)}</pre></section>`;
+  }
+}
+
+async function refresh(){await fetch_data();show(cur);}
+let cur='overview';
+function show_and_refresh(p){cur=p;refresh();}
+setInterval(refresh,5000);
+refresh();
+</script></body></html>

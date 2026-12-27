@@ -104,9 +104,13 @@ public final class AiDuelCommand {
             new BlockPos((int) P2_X, GROUND_Y, (int) P2_Z),
             p1, p2);
 
-        // ── Obs builder + motor + replay ──
+        // ── Obs builder + motor + replay + transition writer ──
         ObsBuilder obsBuilder = new ObsBuilder(110.0, 70.0);
         MotorLayer motor = new MotorLayer();
+        dev.mcrl.envmod.env.TransitionWriter writer =
+            new dev.mcrl.envmod.env.TransitionWriter(java.nio.file.Path.of("run"));
+        writer.startRollout();
+        float[] lastHp = {(float) p1.player().getHealth(), (float) p2.player().getHealth()};
         ReplayRecorder replay = new ReplayRecorder(
             System.currentTimeMillis() % 100000, "sword", "flat");
         replay.addPlayer(p1);
@@ -178,6 +182,42 @@ public final class AiDuelCommand {
             if (distSq < 9.0 && botInputs.nextInt(16) == 0) {
                 p2.attack(p1.player(), false);
             }
+
+            // ── reward: damage shaping (spec §8.3) ──
+            float p1Hp = (float) p1.player().getHealth();
+            float p2Hp = (float) p2.player().getHealth();
+            float damageDealt = Math.max(0, lastHp[1] - p2Hp);
+            float damageTaken = Math.max(0, lastHp[0] - p1Hp);
+            float reward = 0.01f * (damageDealt - damageTaken);
+            lastHp[0] = p1Hp;
+            lastHp[1] = p2Hp;
+
+            // ── milestone tracking (dashboard: "初めての技を覚えた") ──
+            double dist = Math.sqrt(distSq);
+            if (dist < 20.0) {
+                writer.milestone("approach", "初めて敵に近づいた！");
+            }
+            if (lmb && distSq < 9.0) {
+                writer.milestone("attack", "初めて攻撃した！");
+            }
+            if (damageDealt > 0.0f) {
+                writer.milestone("damage", "初めてダメージを与えた！");
+            }
+            if (damageTaken > 0.0f) {
+                writer.milestone("hurt", "初めてダメージを受けた");
+            }
+            if (p2Hp <= 0.0f) {
+                writer.milestone("kill", "初めてキルを取った！！");
+                reward = 1.0f;
+            }
+            if (p1Hp <= 0.0f) {
+                reward = -1.0f;
+            }
+
+            // ── write transition for PPO ──
+            writer.writeTransition(obsBuilder.obs(), 0, actions,
+                output.deltaYaw(), output.deltaPitch(), reward,
+                p1Hp <= 0.0f || p2Hp <= 0.0f, tickCount[0]);
 
             // ── capture replay + log ──
             replay.capture(tickCount[0], env.players(), new String[]{"ai", "bot"});
