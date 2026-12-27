@@ -1,0 +1,9 @@
+{
+  "alpha": 1.0,
+  "episodes": 356,
+  "kos": 188,
+  "steps": 453485,
+  "anneal_start": null,
+  "ko_rate": 0.5280898876404494,
+  "update": 66532
+}

@@ -1,0 +1,11 @@
+{
+  "_help": "How often bots play a voice line. The clips are your own audio files in the vexbot_voicelines folder, one subfolder per moment (spawn, fight, kill, death, totem_pop, heal). chance = how often a bot speaks (0 to 1), chances = per-moment overrides, cooldownSeconds = how long a bot waits before speaking again (kills, deaths and totem pops ignore it). packAddress: leave it empty unless players can't download the clips from the address they join with (behind a proxy); then the host:port that reaches this server's game port. After editing: /vexbot voicelines reload",
+  "chance": 0.5,
+  "cooldownSeconds": 8,
+  "chances": {
+    "kill": 0.8,
+    "death": 0.6,
+    "totem_pop": 0.7
+  },
+  "packAddress": ""
+}

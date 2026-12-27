@@ -63,14 +63,20 @@ public final class AiDuelCommand {
     }
 
     static int runImitate(ServerCommandSource source, int maxTicks, int arenas) {
-        return runBatch(source, maxTicks, arenas, true);
+        return runBatch(source, maxTicks, arenas, 1);
+    }
+
+    static int runDagger(ServerCommandSource source, int maxTicks, int arenas) {
+        return runBatch(source, maxTicks, arenas, 2);
     }
 
     private static int runAiDuel(ServerCommandSource source, int maxTicks, int arenas) {
-        return runBatch(source, maxTicks, arenas, false);
+        return runBatch(source, maxTicks, arenas, 0);
     }
 
-    private static int runBatch(ServerCommandSource source, int maxTicks, int arenas, boolean imitate) {
+    private static int runBatch(ServerCommandSource source, int maxTicks, int arenas, int mode) {
+        boolean imitate = mode == 1;
+        boolean dagger = mode == 2;
         ServerWorld world = source.getServer().getOverworld();
         if (world == null) {
             source.sendError(Text.literal("overworld missing"));
@@ -108,13 +114,13 @@ public final class AiDuelCommand {
         }
 
         List<Fight> fights = new ArrayList<>();
-        MatchPlan plan = imitate ? MatchPlan.imitate(arenas) : MatchPlan.load(arenas);
+        MatchPlan plan = imitate || dagger ? MatchPlan.imitate(arenas) : MatchPlan.load(arenas);
         double spawnDistance = readSpawnDistance();
-        EnvModServerEntrypoint.LOGGER.info("[EnvMod] AI batch spawn_distance={} imitate={}", spawnDistance, imitate);
+        EnvModServerEntrypoint.LOGGER.info("[EnvMod] AI batch spawn_distance={} mode={}", spawnDistance, mode);
         try {
             for (int i = 0; i < arenas; i++) {
-                double gap = imitate ? 2.0 + (i % 4) * 1.4 : spawnDistance;
-                fights.add(Fight.open(source, world, policyPath, maxTicks, i, plan.arena(i), gap, imitate));
+                double gap = imitate || dagger ? 2.0 + (i % 4) * 1.4 : spawnDistance;
+                fights.add(Fight.open(source, world, policyPath, maxTicks, i, plan.arena(i), gap, imitate, dagger));
             }
         } catch (Exception error) {
             source.sendError(Text.literal("AI batch start failed: " + error.getMessage()));
@@ -158,7 +164,7 @@ public final class AiDuelCommand {
         });
         TickGate.setUnthrottled(true);
         EnvModServerEntrypoint.LOGGER.info(
-            "[EnvMod] AI batch start: arenas={} ticks={} imitate={} sword=locked", arenas, maxTicks, imitate);
+            "[EnvMod] AI batch start: arenas={} ticks={} mode={} sword=locked", arenas, maxTicks, mode);
         return 1;
     }
 
@@ -344,6 +350,7 @@ public final class AiDuelCommand {
         final int learnerSide;
         final String opponentId;
         final boolean opponentTrainable;
+        final boolean dagger;
         long tickCount;
         boolean done;
         boolean hasDealtDamage;
@@ -353,7 +360,8 @@ public final class AiDuelCommand {
                       dev.mcrl.envmod.kit.QuantumSwordTeacher learnerTeacher,
                       dev.mcrl.envmod.kit.QuantumSwordTeacher opponentTeacher,
                       TransitionWriter writer, TransitionWriter opponentWriter, ReplayRecorder replay,
-                      int maxTicks, double originX, ArenaMatch match) {
+                      int maxTicks, double originX, ArenaMatch match, boolean dagger) {
+            this.dagger = dagger;
             this.p1 = p1;
             this.p2 = p2;
             this.env = env;
@@ -374,7 +382,7 @@ public final class AiDuelCommand {
         }
 
         static Fight open(ServerCommandSource source, ServerWorld world, Path policyPath,
-                          int maxTicks, int index, ArenaMatch match, double spawnDistance, boolean imitate) throws Exception {
+                          int maxTicks, int index, ArenaMatch match, double spawnDistance, boolean imitate, boolean dagger) throws Exception {
             double originX = index * ARENA_STRIDE;
             double p1X = originX + 0.5;
             double p2X = originX + 0.5;
@@ -420,11 +428,11 @@ public final class AiDuelCommand {
                 p1, p2);
             EnvModServerEntrypoint.LOGGER.info("[EnvMod] battle #{} started arena={}", battleNumber, index);
 
-            boolean learnerTeacher = imitate;
-            boolean opponentTeacher = imitate || "quantum".equals(match.opponentId());
+            boolean learnerTeacher = imitate || dagger;
+            boolean opponentTeacher = imitate || dagger || "quantum".equals(match.opponentId());
             OnnxPolicy policy = null;
             OnnxPolicy opponentPolicy = null;
-            if (!learnerTeacher) {
+            if (!imitate) {
                 policy = new OnnxPolicy(policyPath);
                 policy.resetHidden();
             }
@@ -453,7 +461,7 @@ public final class AiDuelCommand {
                 learnerTeacher ? new dev.mcrl.envmod.kit.QuantumSwordTeacher() : null,
                 opponentTeacher ? new dev.mcrl.envmod.kit.QuantumSwordTeacher() : null,
                 writer, opponentWriter, replay,
-                maxTicks, originX, match);
+                maxTicks, originX, match, dagger);
         }
 
         void tick() {
@@ -463,9 +471,12 @@ public final class AiDuelCommand {
             float opponentHp = opponent.player().getHealth();
 
             float[] learnerObs = observe(this.obsBuilder, learner.player(), opponent.player());
-            OnnxPolicy.PolicyOutput learnerOut = this.learnerTeacher != null
+            OnnxPolicy.PolicyOutput learnerLabel = this.learnerTeacher != null
                 ? this.learnerTeacher.act(learner.player(), opponent.player())
-                : this.policy.infer(learnerObs, 0, false);
+                : null;
+            OnnxPolicy.PolicyOutput learnerOut = this.dagger || this.learnerTeacher == null
+                ? this.policy.infer(learnerObs, 0, true)
+                : learnerLabel;
             float[] opponentObs = observe(this.opponentObsBuilder, opponent.player(), learner.player());
             OnnxPolicy.PolicyOutput opponentOut = this.opponentTeacher != null
                 ? this.opponentTeacher.act(opponent.player(), learner.player())
@@ -526,8 +537,9 @@ public final class AiDuelCommand {
                 this.writer.milestone("kill", "初めてキルを取った！！");
             }
 
-            this.writer.writeTransition(learnerObs, 0, learnerActions,
-                learnerOut.deltaYaw(), learnerOut.deltaPitch(), learnerReward.total(),
+            OnnxPolicy.PolicyOutput recorded = this.dagger && learnerLabel != null ? learnerLabel : learnerOut;
+            this.writer.writeTransition(learnerObs, 0, recorded.categoricalActions(),
+                recorded.deltaYaw(), recorded.deltaPitch(), learnerReward.total(),
                 episodeDone, false, this.tickCount,
                 learnerReward.term(), learnerReward.pbrs(), learnerReward.explore(), dealt, taken, true);
             if (this.opponentWriter != null) {
@@ -552,8 +564,11 @@ public final class AiDuelCommand {
                 || learner.player().getHealth() <= 0.0f || opponent.player().getHealth() <= 0.0f) {
                 this.done = true;
                 Path replayPath = this.replay.save(Path.of("."));
-                String winner = learner.player().getHealth() <= 0.0f ? "opponent"
-                    : opponent.player().getHealth() <= 0.0f ? "learner" : "timeout";
+                boolean learnerDead = learner.player().getHealth() <= 0.0f;
+                boolean opponentDead = opponent.player().getHealth() <= 0.0f;
+                String winner = learnerDead && opponentDead ? "draw"
+                    : learnerDead ? "opponent"
+                    : opponentDead ? "learner" : "timeout";
                 writeResult(winner);
                 EnvModServerEntrypoint.LOGGER.info(
                     "[EnvMod] AI duel done: t={} winner={} opponent={} learner hp={} opponent hp={} replay={} frames={}",
@@ -572,6 +587,7 @@ public final class AiDuelCommand {
             builder.buildTerrain(self, this.env.world());
             builder.buildGame(this.tickCount, this.maxTicks, 0);
             builder.buildCrosshair(self);
+            builder.analyze();
             return builder.obs().clone();
         }
 

@@ -10,6 +10,7 @@ import json
 import math
 import pathlib
 import sys
+import time
 
 import numpy as np
 import torch
@@ -67,6 +68,10 @@ def main() -> None:
     parser.add_argument("--run", default=str(ROOT / "runs" / "sword_v1"))
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--steps", type=int, default=400)
+    parser.add_argument("--checkpoint", default="")
+    parser.add_argument("--lr", type=float, default=3e-4)
+    parser.add_argument("--lmb-weight", type=float, default=8.0)
+    parser.add_argument("--move-x-weight", type=float, default=0.4)
     args = parser.parse_args()
 
     episodes = load_episodes(pathlib.Path(args.data))
@@ -77,11 +82,16 @@ def main() -> None:
     print(f"episodes={len(episodes)} frames={frames} clicks={clicks}")
 
     trainer = PPOTrainer(args.run)
+    if args.checkpoint:
+        if not trainer.load_checkpoint(pathlib.Path(args.checkpoint)):
+            raise SystemExit(f"checkpoint missing: {args.checkpoint}")
     model = trainer.model
     model.train()
-    opt = torch.optim.Adam(model.parameters(), lr=3e-4)
+    opt = torch.optim.Adam(model.parameters(), lr=args.lr)
     rng = np.random.default_rng(7)
-    weights = {"move_x": 0.2, "move_z": 1.0, "jump": 1.5, "lmb": 4.0}
+    weights = {"move_x": args.move_x_weight, "move_z": 2.0, "jump": 1.5, "lmb": args.lmb_weight}
+    ema = {name: param.detach().clone() for name, param in model.named_parameters()}
+    ema_decay = 0.995
 
     for epoch in range(args.epochs):
         total = 0.0
@@ -101,16 +111,23 @@ def main() -> None:
                 loss = loss + weights.get(name, 0.05) * (ce.reshape_as(mask_t) * mask_t).sum() / denom
             pred = torch.tanh(out["cont_mean"])
             mse = ((pred - torch.from_numpy(mouse)) ** 2).sum(dim=-1)
-            loss = loss + 2.0 * (mse * mask_t).sum() / denom
+            loss = loss + 6.0 * (mse * mask_t).sum() / denom
             opt.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
+            with torch.no_grad():
+                for name, param in model.named_parameters():
+                    ema[name].mul_(ema_decay).add_(param.detach(), alpha=1.0 - ema_decay)
             total += float(loss.item())
         print(f"epoch {epoch + 1}/{args.epochs} loss={total / args.steps:.4f}")
 
     run = pathlib.Path(args.run)
-    trainer.update_count = max(trainer.update_count, 1)
+    with torch.no_grad():
+        for name, param in model.named_parameters():
+            param.copy_(ema[name])
+        model.continuous_log_std.fill_(-2.0)
+    trainer.update_count = int(time.time()) % 100000
     trainer.save_checkpoint(trainer.update_count)
     onnx = run / "policy_current.onnx"
     model.eval()

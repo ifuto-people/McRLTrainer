@@ -1,0 +1,13 @@
+{
+  "stage": 3,
+  "spawn_distance": 5.0,
+  "batch_ko_rates": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "last_kos": 4,
+  "last_games": 4,
+  "last_ko_rate": 1.0
+}

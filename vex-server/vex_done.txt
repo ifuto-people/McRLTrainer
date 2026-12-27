@@ -1,0 +1,1 @@
+winner=timeout fights=139 ticks=16000 swings=649 inputAbs=12083.083 clicks=0

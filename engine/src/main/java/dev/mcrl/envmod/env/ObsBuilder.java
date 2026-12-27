@@ -24,10 +24,11 @@ public final class ObsBuilder {
     private final float[] obs = new float[ObsLayout.SIZE];
     private final double fovHorizontalCos;
     private final double fovVerticalCos;
+    private final FightAnalysis analysis = new FightAnalysis();
     private boolean seenEnemy;
-    private float lastDx;
-    private float lastDy;
-    private float lastDz;
+    private double lastX;
+    private double lastY;
+    private double lastZ;
     private int lastAge;
 
     public ObsBuilder(double fovHorizontalDeg, double fovVerticalDeg) {
@@ -43,14 +44,18 @@ public final class ObsBuilder {
         java.util.Arrays.fill(this.obs, 0.0f);
     }
 
+    public void analyze() {
+        this.analysis.apply(this.obs);
+    }
+
     /** Fills the self block (offset 0, capacity 128). */
     public void buildSelf(PlayerEntity self) {
-        Vec3d pos = self.getPos();
         set(ObsLayout.SELF_HP, (float) self.getHealth());
         set(ObsLayout.SELF_FOOD, self.getHungerManager().getFoodLevel());
-        set(ObsLayout.SELF_X, (float) pos.x);
-        set(ObsLayout.SELF_Y, (float) pos.y);
-        set(ObsLayout.SELF_Z, (float) pos.z);
+        // Self is the observation anchor. World, arena origin, and arena size stay out of the policy input.
+        set(ObsLayout.SELF_X, 0.0f);
+        set(ObsLayout.SELF_Y, 0.0f);
+        set(ObsLayout.SELF_Z, 0.0f);
         set(ObsLayout.SELF_VX, (float) self.getVelocity().x);
         set(ObsLayout.SELF_VY, (float) self.getVelocity().y);
         set(ObsLayout.SELF_VZ, (float) self.getVelocity().z);
@@ -78,8 +83,21 @@ public final class ObsBuilder {
     /** Fills the enemy block (offset 128, capacity 64) with FOV/LOS gating. */
     public void buildEnemy(PlayerEntity self, LivingEntity enemy, boolean enemyHpDirect) {
         Vec3d eye = self.getEyePos();
-        Vec3d targetCenter = enemy.getBoundingBox().getCenter();
-        Vec3d toTarget = targetCenter.subtract(eye).normalize();
+        var box = enemy.getBoundingBox();
+        Vec3d targetCenter = box.getCenter();
+        // Close melee puts the AABB center well below eye height, outside the 70° vertical FOV
+        // even while the body is still in front of the camera. Test the nearest body point.
+        Vec3d nearest = new Vec3d(
+            net.minecraft.util.math.MathHelper.clamp(eye.x, box.minX, box.maxX),
+            net.minecraft.util.math.MathHelper.clamp(eye.y, box.minY, box.maxY),
+            net.minecraft.util.math.MathHelper.clamp(eye.z, box.minZ, box.maxZ));
+        Vec3d toTarget = nearest.subtract(eye);
+        if (toTarget.lengthSquared() < 1.0E-8) {
+            toTarget = targetCenter.subtract(eye);
+        }
+        if (toTarget.lengthSquared() >= 1.0E-8) {
+            toTarget = toTarget.normalize();
+        }
 
         if (!inFov(self, toTarget)) {
             writeEnemyMissing(self, enemy);
@@ -146,9 +164,9 @@ public final class ObsBuilder {
     private void remember(PlayerEntity self, LivingEntity enemy, boolean visible) {
         if (visible) {
             this.seenEnemy = true;
-            this.lastDx = (float) (enemy.getX() - self.getX());
-            this.lastDy = (float) (enemy.getY() - self.getY());
-            this.lastDz = (float) (enemy.getZ() - self.getZ());
+            this.lastX = enemy.getX();
+            this.lastY = enemy.getY();
+            this.lastZ = enemy.getZ();
             this.lastAge = 0;
         } else if (this.seenEnemy) {
             this.lastAge++;
@@ -156,13 +174,16 @@ public final class ObsBuilder {
         if (!this.seenEnemy) {
             return;
         }
-        set(ObsLayout.ENEMY_LAST_DX, this.lastDx);
-        set(ObsLayout.ENEMY_LAST_DY, this.lastDy);
-        set(ObsLayout.ENEMY_LAST_DZ, this.lastDz);
+        float lastDx = (float) (this.lastX - self.getX());
+        float lastDy = (float) (this.lastY - self.getY());
+        float lastDz = (float) (this.lastZ - self.getZ());
+        set(ObsLayout.ENEMY_LAST_DX, lastDx);
+        set(ObsLayout.ENEMY_LAST_DY, lastDy);
+        set(ObsLayout.ENEMY_LAST_DZ, lastDz);
         set(ObsLayout.ENEMY_LAST_AGE, (float) Math.log1p(this.lastAge));
-        double yawTo = Math.toDegrees(Math.atan2(-this.lastDx, this.lastDz));
-        double horiz = Math.sqrt(this.lastDx * this.lastDx + this.lastDz * this.lastDz);
-        double pitchTo = -Math.toDegrees(Math.atan2(this.lastDy + enemy.getStandingEyeHeight() - self.getStandingEyeHeight(), horiz));
+        double yawTo = Math.toDegrees(Math.atan2(-lastDx, lastDz));
+        double horiz = Math.sqrt(lastDx * lastDx + lastDz * lastDz);
+        double pitchTo = -Math.toDegrees(Math.atan2(lastDy + enemy.getStandingEyeHeight() - self.getStandingEyeHeight(), horiz));
         set(ObsLayout.ENEMY_YAW_ERR, (float) (net.minecraft.util.math.MathHelper.wrapDegrees(yawTo - self.getYaw()) / 180.0));
         set(ObsLayout.ENEMY_PITCH_ERR, (float) ((pitchTo - self.getPitch()) / 90.0));
     }

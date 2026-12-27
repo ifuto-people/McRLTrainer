@@ -1,0 +1,12 @@
+{
+  "terminal_win": 1.0,
+  "terminal_lose": -1.0,
+  "terminal_timeout": 0.0,
+  "terminal_double_ko": 0.0,
+  "c_phi": 0.5,
+  "c_dmg": 0.5,
+  "w_taken": 0.8,
+  "alpha_init": 1.0,
+  "alpha_min": 0.1,
+  "gamma": 0.997
+}

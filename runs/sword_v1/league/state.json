@@ -1,0 +1,61 @@
+{
+  "current_elo": 1517.6140095062915,
+  "snapshots": [
+    {
+      "id": "step_10",
+      "path": "league/snapshots/step_10/policy.onnx",
+      "elo": 1087.3769351250965,
+      "games": 47,
+      "wins": 32.0,
+      "update": 10
+    },
+    {
+      "id": "step_60",
+      "path": "league/snapshots/step_60/policy.onnx",
+      "elo": 1122.1870142032885,
+      "games": 22,
+      "wins": 16.0,
+      "update": 60
+    },
+    {
+      "id": "step_70",
+      "path": "league/snapshots/step_70/policy.onnx",
+      "elo": 1129.0364177980475,
+      "games": 20,
+      "wins": 14.5,
+      "update": 70
+    },
+    {
+      "id": "step_80",
+      "path": "league/snapshots/step_80/policy.onnx",
+      "elo": 1161.0396455728758,
+      "games": 6,
+      "wins": 5.0,
+      "update": 80
+    },
+    {
+      "id": "step_66510",
+      "path": "league/snapshots/step_66510/policy.onnx",
+      "elo": 1377.1057993875722,
+      "games": 16,
+      "wins": 8.0,
+      "update": 66510
+    },
+    {
+      "id": "step_66520",
+      "path": "league/snapshots/step_66520/policy.onnx",
+      "elo": 1415.161711058904,
+      "games": 5,
+      "wins": 3.0,
+      "update": 66520
+    },
+    {
+      "id": "step_66530",
+      "path": "league/snapshots/step_66530/policy.onnx",
+      "elo": 1503.6334585619695,
+      "games": 0,
+      "wins": 0.0,
+      "update": 66530
+    }
+  ]
+}

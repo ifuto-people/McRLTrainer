@@ -84,9 +84,11 @@ public final class OnnxPolicy implements AutoCloseable {
 
                 System.arraycopy(hiddenOut, 0, this.hiddenState, 0, Math.min(128, hiddenOut.length));
 
-                // tanh-squash continuous actions
-                double yaw = Math.tanh(contMean[0] + this.random.nextGaussian() * Math.exp(contLogStd[0]));
-                double pitch = Math.tanh(contMean[1] + this.random.nextGaussian() * Math.exp(contLogStd[1]));
+                // tanh-squash continuous actions. Deterministic eval uses the mean, matching behavior cloning.
+                double yawSample = deterministic ? contMean[0] : contMean[0] + this.random.nextGaussian() * Math.exp(contLogStd[0]);
+                double pitchSample = deterministic ? contMean[1] : contMean[1] + this.random.nextGaussian() * Math.exp(contLogStd[1]);
+                double yaw = Math.tanh(yawSample);
+                double pitch = Math.tanh(pitchSample);
 
                 return new PolicyOutput(actions, yaw, pitch, value, hiddenOut);
             } finally {

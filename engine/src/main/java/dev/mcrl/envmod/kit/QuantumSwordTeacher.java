@@ -10,9 +10,9 @@ import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
 /**
- * Sword decisions ported from Quantum's PvP Practice sword preset.
- * The teacher aims and times hits. Recorded outputs are ordinary policy actions:
- * categorical indices, and mouse deltas already divided by the 30° / 17.5° motor limits.
+ * All-On sword decisions ported from Quantum MASTER: crit, p-crit, s-crit, strafe,
+ * S-tap, and jump reset. Recorded outputs stay ordinary policy actions.
+ * A crit releases W for that tick so sprint drops; the action space has no sprint head.
  * Inference never calls this class.
  */
 public final class QuantumSwordTeacher {
@@ -22,10 +22,18 @@ public final class QuantumSwordTeacher {
     private static final double REACH = 3.0;
 
     private int hitcd;
+    private int strafecd;
+    private boolean strafeLeft;
+    private int adTapTicks;
+    private int adTapWait;
+    private boolean adTapLeft;
 
     public OnnxPolicy.PolicyOutput act(ServerPlayerEntity self, ServerPlayerEntity target) {
         if (this.hitcd > 0) {
             this.hitcd--;
+        }
+        if (this.strafecd > 0) {
+            this.strafecd--;
         }
 
         Vec3d eye = self.getEyePos();
@@ -44,11 +52,10 @@ public final class QuantumSwordTeacher {
         double dpitch = appliedPitch / PITCH_LIMIT;
 
         double distance = self.getEyePos().distanceTo(target.getBoundingBox().getCenter());
-        boolean forward = true;
-        boolean jump = self.isOnGround() && (blockedAhead(self) || (this.hitcd <= 9 && distance <= 3.5));
-
-        boolean fallingCrit = !self.isOnGround() && self.getVelocity().y <= -0.3;
+        boolean pcrit = target.hurtTime > 0;
+        boolean falling = !self.isOnGround() && self.fallDistance > 0.0f && self.getVelocity().y <= -0.08;
         boolean charged = self.getAttackCooldownProgress(0.0f) >= 0.9f;
+
         float savedYaw = self.getYaw();
         float savedPitch = self.getPitch();
         float savedHead = self.getHeadYaw();
@@ -60,14 +67,55 @@ public final class QuantumSwordTeacher {
         self.setPitch(savedPitch);
         self.setHeadYaw(savedHead);
         boolean onTarget = crosshair == target && distance <= REACH + 0.2;
-        boolean click = this.hitcd <= 0 && charged && onTarget && (fallingCrit || self.isOnGround() || self.getVelocity().y > -0.08);
+        boolean ready = this.hitcd <= 0 && charged && onTarget;
+
+        boolean jump = self.isOnGround() && (blockedAhead(self) || self.hurtTime > 0
+            || (this.hitcd <= 9 && distance <= 3.5 && !pcrit));
+        boolean critClick = ready && falling;
+        boolean comboClick = ready && !falling && !pcrit && (self.isOnGround() || self.getVelocity().y > -0.08);
+        boolean click = critClick || comboClick;
         if (click) {
-            this.hitcd = fallingCrit ? 11 : 11;
+            this.hitcd = 11;
+        }
+
+        int moveX = 0;
+        int moveZ = 1;
+        if (this.adTapWait > 0) {
+            this.adTapWait--;
+        }
+        // AD tap is a short left-right wobble. Labels stay ordinary A/D actions for the policy.
+        if (distance <= 3.8 && this.adTapTicks <= 0 && this.adTapWait <= 0
+            && self.getRandom().nextFloat() < 0.10f) {
+            this.adTapTicks = 8;
+            this.adTapLeft = self.getRandom().nextBoolean();
+        }
+        if (this.adTapTicks > 0) {
+            moveX = this.adTapLeft ? 1 : 2;
+            this.adTapTicks--;
+            if ((this.adTapTicks & 1) == 0) {
+                this.adTapLeft = !this.adTapLeft;
+            }
+            if (this.adTapTicks == 0) {
+                this.adTapWait = 18 + self.getRandom().nextInt(16);
+            }
+        } else if (self.isOnGround() && distance <= 3.8) {
+            if (this.strafecd <= 0) {
+                this.strafeLeft = self.getRandom().nextBoolean();
+                this.strafecd = 5;
+            }
+            moveX = this.strafeLeft ? 1 : 2;
+        }
+        // S-tap / S-crit: step back while the swing recovers, including the falling crit window.
+        if (this.hitcd >= 7 || (falling && this.hitcd > 0)) {
+            moveZ = 2;
+        } else if (critClick && self.isSprinting()) {
+            // Drop sprint with a legal W release so the crit is not replaced by sprint-knockback.
+            moveZ = 0;
         }
 
         int[] actions = new int[11];
-        actions[0] = 0;
-        actions[1] = forward ? 1 : 0;
+        actions[0] = moveX;
+        actions[1] = moveZ;
         actions[2] = jump ? 1 : 0;
         actions[3] = click ? 1 : 0;
         return new OnnxPolicy.PolicyOutput(actions, dyaw, dpitch, 0.0f, new float[128]);

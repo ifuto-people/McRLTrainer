@@ -171,6 +171,8 @@ class League:
 def score_from_winner(winner: str) -> float:
     if winner == "learner":
         return 1.0
+    if winner == "draw":
+        return 0.5
     if winner == "opponent":
         return 0.0
     return 0.5

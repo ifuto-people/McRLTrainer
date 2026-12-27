@@ -27,6 +27,17 @@ public final class ImitateCommand {
                         .executes(context -> AiDuelCommand.runImitate(
                             context.getSource(),
                             IntegerArgumentType.getInteger(context, "ticks"),
+                            IntegerArgumentType.getInteger(context, "arenas"))))))
+            .then(CommandManager.literal("dagger")
+                .then(CommandManager.argument("ticks", IntegerArgumentType.integer(20, 24000))
+                    .executes(context -> AiDuelCommand.runDagger(
+                        context.getSource(),
+                        IntegerArgumentType.getInteger(context, "ticks"),
+                        4))
+                    .then(CommandManager.argument("arenas", IntegerArgumentType.integer(1, 8))
+                        .executes(context -> AiDuelCommand.runDagger(
+                            context.getSource(),
+                            IntegerArgumentType.getInteger(context, "ticks"),
                             IntegerArgumentType.getInteger(context, "arenas")))))));
     }
 }

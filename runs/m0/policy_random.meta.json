@@ -1,0 +1,42 @@
+{
+  "obs_dim": 450,
+  "gru_hidden": 128,
+  "opset": 17,
+  "input_names": [
+    "obs",
+    "kit_id",
+    "hidden_in"
+  ],
+  "output_names": [
+    "hidden_out",
+    "value",
+    "cont_mean",
+    "cont_log_std",
+    "logits_move_x",
+    "logits_move_z",
+    "logits_jump",
+    "logits_lmb",
+    "logits_rmb",
+    "logits_hotbar",
+    "logits_f",
+    "logits_e",
+    "logits_inv_op",
+    "logits_inv_src",
+    "logits_inv_tgt"
+  ],
+  "input_shapes": {
+    "obs": [
+      1,
+      1,
+      450
+    ],
+    "kit_id": [
+      1
+    ],
+    "hidden_in": [
+      1,
+      1,
+      128
+    ]
+  }
+}

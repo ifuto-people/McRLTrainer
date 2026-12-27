@@ -1,0 +1,1747 @@
+[21:25:57] [main/INFO]: Loading Minecraft 1.21.11 with Fabric Loader 0.20.1
+[21:25:58] [main/INFO]: Loading 46 mods:
+	- fabric-api 0.141.7+1.21.11
+	   |-- fabric-api-base 1.0.5+4ebb5c083e
+	   |-- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	   |-- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	   |-- fabric-block-api-v1 1.1.10+4ebb5c083e
+	   |-- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	   |-- fabric-command-api-v2 2.4.7+6b42a6003e
+	   |-- fabric-content-registries-v0 10.2.15+4fc5413f3e
+	   |-- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	   |-- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	   |-- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	   |-- fabric-data-attachment-api-v1 1.8.49+eed0806f3e
+	   |-- fabric-data-generation-api-v1 23.5.1+88d7da613e
+	   |-- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	   |-- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	   |-- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	   |-- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	   |-- fabric-item-api-v1 11.6.1+67f17bb43e
+	   |-- fabric-item-group-api-v1 4.2.37+4fc5413f3e
+	   |-- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	   |-- fabric-loot-api-v2 3.0.74+3f89f5a53e
+	   |-- fabric-loot-api-v3 2.0.21+78c8b4663e
+	   |-- fabric-message-api-v1 6.1.12+4ebb5c083e
+	   |-- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	   |-- fabric-object-builder-api-v1 21.1.41+4fc5413f3e
+	   |-- fabric-particles-v1 4.2.12+4fc5413f3e
+	   |-- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	   |-- fabric-registry-sync-v0 6.2.6+1718722b3e
+	   |-- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	   |-- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	   |-- fabric-resource-loader-v0 3.3.5+4fc5413f3e
+	   |-- fabric-resource-loader-v1 1.0.11+41ac47f03e
+	   |-- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	   |-- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	   |-- fabric-tag-api-v1 1.3.1+88d7da613e
+	   |-- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	   \-- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 21
+	- minecraft 1.21.11
+	- vexbot 3.4.0+mc1.21.11
+	   |-- org_jcodec_jcodec 0.2.5
+	   \-- org_jcodec_jcodec-javase 0.2.5
+	- vexteach 1.0.0
+	   \-- com_microsoft_onnxruntime_onnxruntime 1.24.2
+[21:25:58] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/C:/McRLTrainer/vex-server/libraries/net/fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[21:25:59] [main/WARN]: Error loading class: dev/emi/trinkets/data/EntitySlotLoader (java.lang.ClassNotFoundException: dev/emi/trinkets/data/EntitySlotLoader)
+[21:25:59] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[21:26:10] [main/INFO]: [Extensions] host list reset to 1 default host(s)
+[21:26:10] [main/INFO]: VexBot initialized (Fabric).
+[21:26:10] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[21:26:13] [main/INFO]: Loaded 1470 recipes
+[21:26:13] [main/INFO]: Loaded 1584 advancements
+[21:26:13] [main/INFO]: Applied 0 biome modifications to 0 of 65 new biomes in 3.619 ms
+[21:26:13] [Server thread/INFO]: Starting minecraft server version 1.21.11
+[21:26:13] [Server thread/INFO]: Loading properties
+[21:26:13] [Server thread/INFO]: Default game type: SURVIVAL
+[21:26:13] [Server thread/INFO]: Generating keypair
+[21:26:13] [Server thread/INFO]: Starting Minecraft server on *:25598
+[21:26:14] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[21:26:14] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.
+[21:26:14] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[21:26:14] [Server thread/WARN]: To change this, set "online-mode" to "true" in the server.properties file.
+[21:26:14] [Server thread/INFO]: Preparing level "world"
+[21:26:14] [Server thread/INFO]: Loading 36 persistent chunks...
+[21:26:14] [Server thread/INFO]: Preparing spawn area: 21%
+[21:26:15] [Server thread/INFO]: Time elapsed: 276 ms
+[21:26:15] [Server thread/INFO]: Done (0.801s)! For help, type "help"
+[21:26:15] [Server thread/INFO]: Starting remote control listener
+[21:26:15] [Server thread/INFO]: Thread RCON Listener started
+[21:26:15] [Server thread/INFO]: RCON running on 0.0.0.0:25576
+[21:26:15] [Server thread/INFO]: [VexBot] Settings loaded from vexbot_settings.json
+[21:26:15] [Server thread/INFO]: [VexBot] loaded 0 path(s)
+[21:26:15] [Server thread/INFO]: [VexBot] No voice line clips yet. Put .ogg files in vexbot_voicelines/spawn, fight, kill, death, totem_pop or heal, then /vexbot voicelines reload.
+[21:26:18] [RCON Listener #1/INFO]: Thread RCON Client /127.0.0.1 started
+[21:26:18] [Server thread/INFO]: [VexTeach] session eval=false ticks=16000
+[21:26:18] [RCON Client /127.0.0.1 #2/INFO]: Thread RCON Client /127.0.0.1 shutting down
+[21:26:18] [Server thread/INFO]: VexA[local] logged in with entity id 106 at (0.5, -60.0, 0.5)
+[21:26:18] [Server thread/INFO]: VexA joined the game
+[21:26:18] [Server thread/INFO]: VexB[local] logged in with entity id 107 at (0.5, -60.0, 4.5)
+[21:26:18] [Server thread/INFO]: VexB joined the game
+[21:26:18] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:26:18] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:26:18] [Server thread/INFO]: [VexTeach] fight 1 armed eval=false
+[21:26:23] [Server thread/INFO]: VexA was slain by VexB
+[21:26:23] [Server thread/INFO]: [VexTeach] fight 1 winner=b recorded=108
+[21:26:23] [Server thread/INFO]: VexA left the game
+[21:26:23] [Server thread/INFO]: VexB left the game
+[21:26:23] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:26:23] [Server thread/INFO]: VexA[local] logged in with entity id 194 at (0.5, -60.0, 0.5)
+[21:26:23] [Server thread/INFO]: VexA joined the game
+[21:26:23] [Server thread/INFO]: VexB[local] logged in with entity id 195 at (0.5, -60.0, 4.5)
+[21:26:23] [Server thread/INFO]: VexB joined the game
+[21:26:23] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:26:23] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:26:23] [Server thread/INFO]: [VexTeach] fight 2 armed eval=false
+[21:26:29] [Server thread/INFO]: VexB was slain by VexA
+[21:26:29] [Server thread/INFO]: [VexTeach] fight 2 winner=a recorded=226
+[21:26:29] [Server thread/INFO]: VexA left the game
+[21:26:29] [Server thread/INFO]: VexB left the game
+[21:26:29] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:26:29] [Server thread/INFO]: VexA[local] logged in with entity id 275 at (0.5, -60.0, 0.5)
+[21:26:29] [Server thread/INFO]: VexA joined the game
+[21:26:29] [Server thread/INFO]: VexB[local] logged in with entity id 276 at (0.5, -60.0, 4.5)
+[21:26:29] [Server thread/INFO]: VexB joined the game
+[21:26:29] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:26:29] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:26:29] [Server thread/INFO]: [VexTeach] fight 3 armed eval=false
+[21:26:35] [Server thread/INFO]: VexA was slain by VexB
+[21:26:35] [Server thread/INFO]: [VexTeach] fight 3 winner=b recorded=346
+[21:26:35] [Server thread/INFO]: VexA left the game
+[21:26:35] [Server thread/INFO]: VexB left the game
+[21:26:35] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:26:35] [Server thread/INFO]: VexA[local] logged in with entity id 366 at (0.5, -60.0, 0.5)
+[21:26:35] [Server thread/INFO]: VexA joined the game
+[21:26:35] [Server thread/INFO]: VexB[local] logged in with entity id 367 at (0.5, -60.0, 4.5)
+[21:26:35] [Server thread/INFO]: VexB joined the game
+[21:26:35] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:26:35] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:26:35] [Server thread/INFO]: [VexTeach] fight 4 armed eval=false
+[21:26:42] [Server thread/INFO]: VexB was slain by VexA
+[21:26:42] [Server thread/INFO]: [VexTeach] fight 4 winner=a recorded=477
+[21:26:42] [Server thread/INFO]: VexA left the game
+[21:26:42] [Server thread/INFO]: VexB left the game
+[21:26:42] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:26:42] [Server thread/INFO]: VexA[local] logged in with entity id 415 at (0.5, -60.0, 0.5)
+[21:26:42] [Server thread/INFO]: VexA joined the game
+[21:26:42] [Server thread/INFO]: VexB[local] logged in with entity id 416 at (0.5, -60.0, 4.5)
+[21:26:42] [Server thread/INFO]: VexB joined the game
+[21:26:42] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:26:42] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:26:42] [Server thread/INFO]: [VexTeach] fight 5 armed eval=false
+[21:26:47] [Server thread/INFO]: VexB was slain by VexA
+[21:26:47] [Server thread/INFO]: [VexTeach] fight 5 winner=a recorded=575
+[21:26:47] [Server thread/INFO]: VexA left the game
+[21:26:47] [Server thread/INFO]: VexB left the game
+[21:26:47] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:26:47] [Server thread/INFO]: VexA[local] logged in with entity id 495 at (0.5, -60.0, 0.5)
+[21:26:47] [Server thread/INFO]: VexA joined the game
+[21:26:47] [Server thread/INFO]: VexB[local] logged in with entity id 496 at (0.5, -60.0, 4.5)
+[21:26:47] [Server thread/INFO]: VexB joined the game
+[21:26:47] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:26:47] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:26:47] [Server thread/INFO]: [VexTeach] fight 6 armed eval=false
+[21:26:53] [Server thread/INFO]: VexA was slain by VexB
+[21:26:53] [Server thread/INFO]: [VexTeach] fight 6 winner=b recorded=697
+[21:26:53] [Server thread/INFO]: VexA left the game
+[21:26:53] [Server thread/INFO]: VexB left the game
+[21:26:53] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:26:53] [Server thread/INFO]: VexA[local] logged in with entity id 508 at (0.5, -60.0, 0.5)
+[21:26:53] [Server thread/INFO]: VexA joined the game
+[21:26:53] [Server thread/INFO]: VexB[local] logged in with entity id 509 at (0.5, -60.0, 4.5)
+[21:26:53] [Server thread/INFO]: VexB joined the game
+[21:26:53] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:26:53] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:26:53] [Server thread/INFO]: [VexTeach] fight 7 armed eval=false
+[21:27:00] [Server thread/INFO]: VexA was slain by VexB
+[21:27:00] [Server thread/INFO]: [VexTeach] fight 7 winner=b recorded=838
+[21:27:00] [Server thread/INFO]: VexA left the game
+[21:27:00] [Server thread/INFO]: VexB left the game
+[21:27:00] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:27:00] [Server thread/INFO]: VexA[local] logged in with entity id 524 at (0.5, -60.0, 0.5)
+[21:27:00] [Server thread/INFO]: VexA joined the game
+[21:27:00] [Server thread/INFO]: VexB[local] logged in with entity id 525 at (0.5, -60.0, 4.5)
+[21:27:00] [Server thread/INFO]: VexB joined the game
+[21:27:00] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:00] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:00] [Server thread/INFO]: [VexTeach] fight 8 armed eval=false
+[21:27:07] [Server thread/INFO]: VexA was slain by VexB
+[21:27:07] [Server thread/INFO]: [VexTeach] fight 8 winner=b recorded=962
+[21:27:07] [Server thread/INFO]: VexA left the game
+[21:27:07] [Server thread/INFO]: VexB left the game
+[21:27:07] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:27:07] [Server thread/INFO]: VexA[local] logged in with entity id 540 at (0.5, -60.0, 0.5)
+[21:27:07] [Server thread/INFO]: VexA joined the game
+[21:27:07] [Server thread/INFO]: VexB[local] logged in with entity id 541 at (0.5, -60.0, 4.5)
+[21:27:07] [Server thread/INFO]: VexB joined the game
+[21:27:07] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:07] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:07] [Server thread/INFO]: [VexTeach] fight 9 armed eval=false
+[21:27:13] [Server thread/INFO]: VexB was slain by VexA
+[21:27:13] [Server thread/INFO]: [VexTeach] fight 9 winner=a recorded=1078
+[21:27:13] [Server thread/INFO]: VexA left the game
+[21:27:13] [Server thread/INFO]: VexB left the game
+[21:27:13] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:27:13] [Server thread/INFO]: VexA[local] logged in with entity id 550 at (0.5, -60.0, 0.5)
+[21:27:13] [Server thread/INFO]: VexA joined the game
+[21:27:13] [Server thread/INFO]: VexB[local] logged in with entity id 551 at (0.5, -60.0, 4.5)
+[21:27:13] [Server thread/INFO]: VexB joined the game
+[21:27:13] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:13] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:13] [Server thread/INFO]: [VexTeach] fight 10 armed eval=false
+[21:27:19] [Server thread/INFO]: VexB was slain by VexA
+[21:27:19] [Server thread/INFO]: [VexTeach] fight 10 winner=a recorded=1210
+[21:27:19] [Server thread/INFO]: VexA left the game
+[21:27:19] [Server thread/INFO]: VexB left the game
+[21:27:19] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:27:19] [Server thread/INFO]: VexA[local] logged in with entity id 631 at (0.5, -60.0, 0.5)
+[21:27:19] [Server thread/INFO]: VexA joined the game
+[21:27:19] [Server thread/INFO]: VexB[local] logged in with entity id 632 at (0.5, -60.0, 4.5)
+[21:27:19] [Server thread/INFO]: VexB joined the game
+[21:27:19] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:19] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:19] [Server thread/INFO]: [VexTeach] fight 11 armed eval=false
+[21:27:24] [Server thread/INFO]: VexB was slain by VexA
+[21:27:24] [Server thread/INFO]: [VexTeach] fight 11 winner=a recorded=1310
+[21:27:24] [Server thread/INFO]: VexA left the game
+[21:27:24] [Server thread/INFO]: VexB left the game
+[21:27:24] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:27:24] [Server thread/INFO]: VexA[local] logged in with entity id 641 at (0.5, -60.0, 0.5)
+[21:27:24] [Server thread/INFO]: VexA joined the game
+[21:27:24] [Server thread/INFO]: VexB[local] logged in with entity id 642 at (0.5, -60.0, 4.5)
+[21:27:24] [Server thread/INFO]: VexB joined the game
+[21:27:24] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:24] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:24] [Server thread/INFO]: [VexTeach] fight 12 armed eval=false
+[21:27:29] [Server thread/INFO]: VexB was slain by VexA
+[21:27:29] [Server thread/INFO]: [VexTeach] fight 12 winner=a recorded=1402
+[21:27:29] [Server thread/INFO]: VexA left the game
+[21:27:29] [Server thread/INFO]: VexB left the game
+[21:27:29] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:27:29] [Server thread/INFO]: VexA[local] logged in with entity id 653 at (0.5, -60.0, 0.5)
+[21:27:29] [Server thread/INFO]: VexA joined the game
+[21:27:29] [Server thread/INFO]: VexB[local] logged in with entity id 654 at (0.5, -60.0, 4.5)
+[21:27:29] [Server thread/INFO]: VexB joined the game
+[21:27:29] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:29] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:29] [Server thread/INFO]: [VexTeach] fight 13 armed eval=false
+[21:27:35] [Server thread/INFO]: VexB was slain by VexA
+[21:27:35] [Server thread/INFO]: [VexTeach] fight 13 winner=a recorded=1528
+[21:27:35] [Server thread/INFO]: VexA left the game
+[21:27:35] [Server thread/INFO]: VexB left the game
+[21:27:36] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:27:36] [Server thread/INFO]: VexA[local] logged in with entity id 707 at (0.5, -60.0, 0.5)
+[21:27:36] [Server thread/INFO]: VexA joined the game
+[21:27:36] [Server thread/INFO]: VexB[local] logged in with entity id 708 at (0.5, -60.0, 4.5)
+[21:27:36] [Server thread/INFO]: VexB joined the game
+[21:27:36] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:36] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:36] [Server thread/INFO]: [VexTeach] fight 14 armed eval=false
+[21:27:41] [Server thread/INFO]: VexB was slain by VexA
+[21:27:41] [Server thread/INFO]: [VexTeach] fight 14 winner=a recorded=1637
+[21:27:41] [Server thread/INFO]: VexA left the game
+[21:27:41] [Server thread/INFO]: VexB left the game
+[21:27:41] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:27:41] [Server thread/INFO]: VexA[local] logged in with entity id 721 at (0.5, -60.0, 0.5)
+[21:27:41] [Server thread/INFO]: VexA joined the game
+[21:27:41] [Server thread/INFO]: VexB[local] logged in with entity id 722 at (0.5, -60.0, 4.5)
+[21:27:41] [Server thread/INFO]: VexB joined the game
+[21:27:41] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:41] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:41] [Server thread/INFO]: [VexTeach] fight 15 armed eval=false
+[21:27:45] [Server thread/INFO]: VexB was slain by VexA
+[21:27:45] [Server thread/INFO]: [VexTeach] fight 15 winner=a recorded=1706
+[21:27:45] [Server thread/INFO]: VexA left the game
+[21:27:45] [Server thread/INFO]: VexB left the game
+[21:27:45] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:27:45] [Server thread/INFO]: VexA[local] logged in with entity id 801 at (0.5, -60.0, 0.5)
+[21:27:45] [Server thread/INFO]: VexA joined the game
+[21:27:45] [Server thread/INFO]: VexB[local] logged in with entity id 802 at (0.5, -60.0, 4.5)
+[21:27:45] [Server thread/INFO]: VexB joined the game
+[21:27:45] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:45] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:45] [Server thread/INFO]: [VexTeach] fight 16 armed eval=false
+[21:27:50] [Server thread/INFO]: VexA was slain by VexB
+[21:27:50] [Server thread/INFO]: [VexTeach] fight 16 winner=b recorded=1822
+[21:27:50] [Server thread/INFO]: VexA left the game
+[21:27:50] [Server thread/INFO]: VexB left the game
+[21:27:51] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:27:51] [Server thread/INFO]: VexA[local] logged in with entity id 817 at (0.5, -60.0, 0.5)
+[21:27:51] [Server thread/INFO]: VexA joined the game
+[21:27:51] [Server thread/INFO]: VexB[local] logged in with entity id 818 at (0.5, -60.0, 4.5)
+[21:27:51] [Server thread/INFO]: VexB joined the game
+[21:27:51] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:51] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:51] [Server thread/INFO]: [VexTeach] fight 17 armed eval=false
+[21:27:56] [Server thread/INFO]: VexA was slain by VexB
+[21:27:56] [Server thread/INFO]: [VexTeach] fight 17 winner=b recorded=1923
+[21:27:56] [Server thread/INFO]: VexA left the game
+[21:27:56] [Server thread/INFO]: VexB left the game
+[21:27:56] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:27:56] [Server thread/INFO]: VexA[local] logged in with entity id 831 at (0.5, -60.0, 0.5)
+[21:27:56] [Server thread/INFO]: VexA joined the game
+[21:27:56] [Server thread/INFO]: VexB[local] logged in with entity id 832 at (0.5, -60.0, 4.5)
+[21:27:56] [Server thread/INFO]: VexB joined the game
+[21:27:56] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:27:56] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:27:56] [Server thread/INFO]: [VexTeach] fight 18 armed eval=false
+[21:28:00] [Server thread/INFO]: VexA was slain by VexB
+[21:28:00] [Server thread/INFO]: [VexTeach] fight 18 winner=b recorded=2002
+[21:28:00] [Server thread/INFO]: VexA left the game
+[21:28:00] [Server thread/INFO]: VexB left the game
+[21:28:00] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:28:00] [Server thread/INFO]: VexA[local] logged in with entity id 881 at (0.5, -60.0, 0.5)
+[21:28:00] [Server thread/INFO]: VexA joined the game
+[21:28:00] [Server thread/INFO]: VexB[local] logged in with entity id 882 at (0.5, -60.0, 4.5)
+[21:28:00] [Server thread/INFO]: VexB joined the game
+[21:28:00] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:00] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:00] [Server thread/INFO]: [VexTeach] fight 19 armed eval=false
+[21:28:05] [Server thread/INFO]: VexA was slain by VexB
+[21:28:05] [Server thread/INFO]: [VexTeach] fight 19 winner=b recorded=2103
+[21:28:05] [Server thread/INFO]: VexA left the game
+[21:28:05] [Server thread/INFO]: VexB left the game
+[21:28:05] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:28:05] [Server thread/INFO]: VexA[local] logged in with entity id 894 at (0.5, -60.0, 0.5)
+[21:28:05] [Server thread/INFO]: VexA joined the game
+[21:28:05] [Server thread/INFO]: VexB[local] logged in with entity id 895 at (0.5, -60.0, 4.5)
+[21:28:05] [Server thread/INFO]: VexB joined the game
+[21:28:05] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:05] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:05] [Server thread/INFO]: [VexTeach] fight 20 armed eval=false
+[21:28:11] [Server thread/INFO]: VexA was slain by VexB
+[21:28:11] [Server thread/INFO]: [VexTeach] fight 20 winner=b recorded=2216
+[21:28:11] [Server thread/INFO]: VexA left the game
+[21:28:11] [Server thread/INFO]: VexB left the game
+[21:28:11] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:28:11] [Server thread/INFO]: VexA[local] logged in with entity id 914 at (0.5, -60.0, 0.5)
+[21:28:11] [Server thread/INFO]: VexA joined the game
+[21:28:11] [Server thread/INFO]: VexB[local] logged in with entity id 915 at (0.5, -60.0, 4.5)
+[21:28:11] [Server thread/INFO]: VexB joined the game
+[21:28:11] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:11] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:11] [Server thread/INFO]: [VexTeach] fight 21 armed eval=false
+[21:28:16] [Server thread/INFO]: VexA was slain by VexB
+[21:28:16] [Server thread/INFO]: [VexTeach] fight 21 winner=b recorded=2332
+[21:28:16] [Server thread/INFO]: VexA left the game
+[21:28:16] [Server thread/INFO]: VexB left the game
+[21:28:17] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:28:17] [Server thread/INFO]: VexA[local] logged in with entity id 1000 at (0.5, -60.0, 0.5)
+[21:28:17] [Server thread/INFO]: VexA joined the game
+[21:28:17] [Server thread/INFO]: VexB[local] logged in with entity id 1001 at (0.5, -60.0, 4.5)
+[21:28:17] [Server thread/INFO]: VexB joined the game
+[21:28:17] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:17] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:17] [Server thread/INFO]: [VexTeach] fight 22 armed eval=false
+[21:28:22] [Server thread/INFO]: VexA was slain by VexB
+[21:28:22] [Server thread/INFO]: [VexTeach] fight 22 winner=b recorded=2444
+[21:28:22] [Server thread/INFO]: VexA left the game
+[21:28:22] [Server thread/INFO]: VexB left the game
+[21:28:22] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:28:22] [Server thread/INFO]: VexA[local] logged in with entity id 1057 at (0.5, -60.0, 0.5)
+[21:28:22] [Server thread/INFO]: VexA joined the game
+[21:28:22] [Server thread/INFO]: VexB[local] logged in with entity id 1058 at (0.5, -60.0, 4.5)
+[21:28:22] [Server thread/INFO]: VexB joined the game
+[21:28:22] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:22] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:22] [Server thread/INFO]: [VexTeach] fight 23 armed eval=false
+[21:28:28] [Server thread/INFO]: VexB was slain by VexA
+[21:28:28] [Server thread/INFO]: [VexTeach] fight 23 winner=a recorded=2567
+[21:28:28] [Server thread/INFO]: VexA left the game
+[21:28:28] [Server thread/INFO]: VexB left the game
+[21:28:28] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:28:28] [Server thread/INFO]: VexA[local] logged in with entity id 1068 at (0.5, -60.0, 0.5)
+[21:28:28] [Server thread/INFO]: VexA joined the game
+[21:28:28] [Server thread/INFO]: VexB[local] logged in with entity id 1069 at (0.5, -60.0, 4.5)
+[21:28:28] [Server thread/INFO]: VexB joined the game
+[21:28:28] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:28] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:29] [Server thread/INFO]: [VexTeach] fight 24 armed eval=false
+[21:28:33] [Server thread/INFO]: VexB was slain by VexA
+[21:28:33] [Server thread/INFO]: [VexTeach] fight 24 winner=a recorded=2657
+[21:28:33] [Server thread/INFO]: VexA left the game
+[21:28:33] [Server thread/INFO]: VexB left the game
+[21:28:33] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:28:33] [Server thread/INFO]: VexA[local] logged in with entity id 1079 at (0.5, -60.0, 0.5)
+[21:28:33] [Server thread/INFO]: VexA joined the game
+[21:28:33] [Server thread/INFO]: VexB[local] logged in with entity id 1080 at (0.5, -60.0, 4.5)
+[21:28:33] [Server thread/INFO]: VexB joined the game
+[21:28:33] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:33] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:33] [Server thread/INFO]: [VexTeach] fight 25 armed eval=false
+[21:28:38] [Server thread/INFO]: VexA was slain by VexB
+[21:28:38] [Server thread/INFO]: [VexTeach] fight 25 winner=b recorded=2749
+[21:28:38] [Server thread/INFO]: VexA left the game
+[21:28:38] [Server thread/INFO]: VexB left the game
+[21:28:38] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:28:38] [Server thread/INFO]: VexA[local] logged in with entity id 1094 at (0.5, -60.0, 0.5)
+[21:28:38] [Server thread/INFO]: VexA joined the game
+[21:28:38] [Server thread/INFO]: VexB[local] logged in with entity id 1095 at (0.5, -60.0, 4.5)
+[21:28:38] [Server thread/INFO]: VexB joined the game
+[21:28:38] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:38] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:38] [Server thread/INFO]: [VexTeach] fight 26 armed eval=false
+[21:28:44] [Server thread/INFO]: VexB was slain by VexA
+[21:28:44] [Server thread/INFO]: [VexTeach] fight 26 winner=a recorded=2879
+[21:28:44] [Server thread/INFO]: VexA left the game
+[21:28:44] [Server thread/INFO]: VexB left the game
+[21:28:44] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:28:44] [Server thread/INFO]: VexA[local] logged in with entity id 1177 at (0.5, -60.0, 0.5)
+[21:28:44] [Server thread/INFO]: VexA joined the game
+[21:28:44] [Server thread/INFO]: VexB[local] logged in with entity id 1178 at (0.5, -60.0, 4.5)
+[21:28:44] [Server thread/INFO]: VexB joined the game
+[21:28:44] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:44] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:44] [Server thread/INFO]: [VexTeach] fight 27 armed eval=false
+[21:28:50] [Server thread/INFO]: VexA was slain by VexB
+[21:28:50] [Server thread/INFO]: [VexTeach] fight 27 winner=b recorded=2996
+[21:28:50] [Server thread/INFO]: VexA left the game
+[21:28:50] [Server thread/INFO]: VexB left the game
+[21:28:50] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:28:50] [Server thread/INFO]: VexA[local] logged in with entity id 1196 at (0.5, -60.0, 0.5)
+[21:28:50] [Server thread/INFO]: VexA joined the game
+[21:28:50] [Server thread/INFO]: VexB[local] logged in with entity id 1197 at (0.5, -60.0, 4.5)
+[21:28:50] [Server thread/INFO]: VexB joined the game
+[21:28:50] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:50] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:50] [Server thread/INFO]: [VexTeach] fight 28 armed eval=false
+[21:28:57] [Server thread/INFO]: VexB was slain by VexA
+[21:28:57] [Server thread/INFO]: [VexTeach] fight 28 winner=a recorded=3138
+[21:28:57] [Server thread/INFO]: VexA left the game
+[21:28:57] [Server thread/INFO]: VexB left the game
+[21:28:58] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:28:58] [Server thread/INFO]: VexA[local] logged in with entity id 1247 at (0.5, -60.0, 0.5)
+[21:28:58] [Server thread/INFO]: VexA joined the game
+[21:28:58] [Server thread/INFO]: VexB[local] logged in with entity id 1248 at (0.5, -60.0, 4.5)
+[21:28:58] [Server thread/INFO]: VexB joined the game
+[21:28:58] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:28:58] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:28:58] [Server thread/INFO]: [VexTeach] fight 29 armed eval=false
+[21:29:02] [Server thread/INFO]: VexB was slain by VexA
+[21:29:02] [Server thread/INFO]: [VexTeach] fight 29 winner=a recorded=3232
+[21:29:02] [Server thread/INFO]: VexA left the game
+[21:29:02] [Server thread/INFO]: VexB left the game
+[21:29:02] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:29:02] [Server thread/INFO]: VexA[local] logged in with entity id 1260 at (0.5, -60.0, 0.5)
+[21:29:02] [Server thread/INFO]: VexA joined the game
+[21:29:02] [Server thread/INFO]: VexB[local] logged in with entity id 1261 at (0.5, -60.0, 4.5)
+[21:29:02] [Server thread/INFO]: VexB joined the game
+[21:29:02] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:02] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:02] [Server thread/INFO]: [VexTeach] fight 30 armed eval=false
+[21:29:09] [Server thread/INFO]: VexA was slain by VexB
+[21:29:09] [Server thread/INFO]: [VexTeach] fight 30 winner=b recorded=3360
+[21:29:09] [Server thread/INFO]: VexA left the game
+[21:29:09] [Server thread/INFO]: VexB left the game
+[21:29:09] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:29:09] [Server thread/INFO]: VexA[local] logged in with entity id 1277 at (0.5, -60.0, 0.5)
+[21:29:09] [Server thread/INFO]: VexA joined the game
+[21:29:09] [Server thread/INFO]: VexB[local] logged in with entity id 1278 at (0.5, -60.0, 4.5)
+[21:29:09] [Server thread/INFO]: VexB joined the game
+[21:29:09] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:09] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:09] [Server thread/INFO]: [VexTeach] fight 31 armed eval=false
+[21:29:15] [Server thread/INFO]: VexA was slain by VexB
+[21:29:15] [Server thread/INFO]: [VexTeach] fight 31 winner=b recorded=3483
+[21:29:15] [Server thread/INFO]: VexA left the game
+[21:29:15] [Server thread/INFO]: VexB left the game
+[21:29:15] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:29:15] [Server thread/INFO]: VexA[local] logged in with entity id 1292 at (0.5, -60.0, 0.5)
+[21:29:15] [Server thread/INFO]: VexA joined the game
+[21:29:15] [Server thread/INFO]: VexB[local] logged in with entity id 1293 at (0.5, -60.0, 4.5)
+[21:29:15] [Server thread/INFO]: VexB joined the game
+[21:29:15] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:15] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:15] [Server thread/INFO]: [VexTeach] fight 32 armed eval=false
+[21:29:21] [Server thread/INFO]: VexA was slain by VexB
+[21:29:21] [Server thread/INFO]: [VexTeach] fight 32 winner=b recorded=3592
+[21:29:21] [Server thread/INFO]: VexA left the game
+[21:29:21] [Server thread/INFO]: VexB left the game
+[21:29:21] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:29:21] [Server thread/INFO]: VexA[local] logged in with entity id 1308 at (0.5, -60.0, 0.5)
+[21:29:21] [Server thread/INFO]: VexA joined the game
+[21:29:21] [Server thread/INFO]: VexB[local] logged in with entity id 1309 at (0.5, -60.0, 4.5)
+[21:29:21] [Server thread/INFO]: VexB joined the game
+[21:29:21] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:21] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:21] [Server thread/INFO]: [VexTeach] fight 33 armed eval=false
+[21:29:25] [Server thread/INFO]: VexB was slain by VexA
+[21:29:25] [Server thread/INFO]: [VexTeach] fight 33 winner=a recorded=3680
+[21:29:25] [Server thread/INFO]: VexA left the game
+[21:29:25] [Server thread/INFO]: VexB left the game
+[21:29:25] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:29:25] [Server thread/INFO]: VexA[local] logged in with entity id 1327 at (0.5, -60.0, 0.5)
+[21:29:25] [Server thread/INFO]: VexA joined the game
+[21:29:25] [Server thread/INFO]: VexB[local] logged in with entity id 1328 at (0.5, -60.0, 4.5)
+[21:29:25] [Server thread/INFO]: VexB joined the game
+[21:29:25] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:25] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:25] [Server thread/INFO]: [VexTeach] fight 34 armed eval=false
+[21:29:31] [Server thread/INFO]: VexA was slain by VexB
+[21:29:31] [Server thread/INFO]: [VexTeach] fight 34 winner=b recorded=3803
+[21:29:31] [Server thread/INFO]: VexA left the game
+[21:29:31] [Server thread/INFO]: VexB left the game
+[21:29:31] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:29:31] [Server thread/INFO]: VexA[local] logged in with entity id 1342 at (0.5, -60.0, 0.5)
+[21:29:31] [Server thread/INFO]: VexA joined the game
+[21:29:31] [Server thread/INFO]: VexB[local] logged in with entity id 1343 at (0.5, -60.0, 4.5)
+[21:29:31] [Server thread/INFO]: VexB joined the game
+[21:29:31] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:31] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:31] [Server thread/INFO]: [VexTeach] fight 35 armed eval=false
+[21:29:37] [Server thread/INFO]: VexB was slain by VexA
+[21:29:37] [Server thread/INFO]: [VexTeach] fight 35 winner=a recorded=3920
+[21:29:37] [Server thread/INFO]: VexA left the game
+[21:29:37] [Server thread/INFO]: VexB left the game
+[21:29:37] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:29:37] [Server thread/INFO]: VexA[local] logged in with entity id 1357 at (0.5, -60.0, 0.5)
+[21:29:37] [Server thread/INFO]: VexA joined the game
+[21:29:37] [Server thread/INFO]: VexB[local] logged in with entity id 1358 at (0.5, -60.0, 4.5)
+[21:29:37] [Server thread/INFO]: VexB joined the game
+[21:29:37] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:37] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:37] [Server thread/INFO]: [VexTeach] fight 36 armed eval=false
+[21:29:43] [Server thread/INFO]: VexB was slain by VexA
+[21:29:43] [Server thread/INFO]: [VexTeach] fight 36 winner=a recorded=4035
+[21:29:43] [Server thread/INFO]: VexA left the game
+[21:29:43] [Server thread/INFO]: VexB left the game
+[21:29:43] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:29:43] [Server thread/INFO]: VexA[local] logged in with entity id 1374 at (0.5, -60.0, 0.5)
+[21:29:43] [Server thread/INFO]: VexA joined the game
+[21:29:43] [Server thread/INFO]: VexB[local] logged in with entity id 1375 at (0.5, -60.0, 4.5)
+[21:29:43] [Server thread/INFO]: VexB joined the game
+[21:29:43] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:43] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:43] [Server thread/INFO]: [VexTeach] fight 37 armed eval=false
+[21:29:48] [Server thread/INFO]: VexB was slain by VexA
+[21:29:48] [Server thread/INFO]: [VexTeach] fight 37 winner=a recorded=4135
+[21:29:48] [Server thread/INFO]: VexA left the game
+[21:29:48] [Server thread/INFO]: VexB left the game
+[21:29:48] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:29:48] [Server thread/INFO]: VexA[local] logged in with entity id 1462 at (0.5, -60.0, 0.5)
+[21:29:48] [Server thread/INFO]: VexA joined the game
+[21:29:48] [Server thread/INFO]: VexB[local] logged in with entity id 1463 at (0.5, -60.0, 4.5)
+[21:29:48] [Server thread/INFO]: VexB joined the game
+[21:29:48] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:48] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:48] [Server thread/INFO]: [VexTeach] fight 38 armed eval=false
+[21:29:55] [Server thread/INFO]: VexB was slain by VexA
+[21:29:55] [Server thread/INFO]: [VexTeach] fight 38 winner=a recorded=4271
+[21:29:55] [Server thread/INFO]: VexA left the game
+[21:29:55] [Server thread/INFO]: VexB left the game
+[21:29:55] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:29:55] [Server thread/INFO]: VexA[local] logged in with entity id 1553 at (0.5, -60.0, 0.5)
+[21:29:55] [Server thread/INFO]: VexA joined the game
+[21:29:55] [Server thread/INFO]: VexB[local] logged in with entity id 1554 at (0.5, -60.0, 4.5)
+[21:29:55] [Server thread/INFO]: VexB joined the game
+[21:29:55] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:29:55] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:29:55] [Server thread/INFO]: [VexTeach] fight 39 armed eval=false
+[21:30:03] [Server thread/INFO]: VexA was slain by VexB
+[21:30:03] [Server thread/INFO]: [VexTeach] fight 39 winner=b recorded=4417
+[21:30:03] [Server thread/INFO]: VexA left the game
+[21:30:03] [Server thread/INFO]: VexB left the game
+[21:30:03] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:03] [Server thread/INFO]: VexA[local] logged in with entity id 1573 at (0.5, -60.0, 0.5)
+[21:30:03] [Server thread/INFO]: VexA joined the game
+[21:30:03] [Server thread/INFO]: VexB[local] logged in with entity id 1574 at (0.5, -60.0, 4.5)
+[21:30:03] [Server thread/INFO]: VexB joined the game
+[21:30:03] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:03] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:03] [Server thread/INFO]: [VexTeach] fight 40 armed eval=false
+[21:30:09] [Server thread/INFO]: VexA was slain by VexB
+[21:30:09] [Server thread/INFO]: [VexTeach] fight 40 winner=b recorded=4550
+[21:30:09] [Server thread/INFO]: VexA left the game
+[21:30:09] [Server thread/INFO]: VexB left the game
+[21:30:09] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:09] [Server thread/INFO]: VexA[local] logged in with entity id 1661 at (0.5, -60.0, 0.5)
+[21:30:09] [Server thread/INFO]: VexA joined the game
+[21:30:09] [Server thread/INFO]: VexB[local] logged in with entity id 1662 at (0.5, -60.0, 4.5)
+[21:30:09] [Server thread/INFO]: VexB joined the game
+[21:30:09] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:09] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:09] [Server thread/INFO]: [VexTeach] fight 41 armed eval=false
+[21:30:17] [Server thread/INFO]: VexA was slain by VexB
+[21:30:17] [Server thread/INFO]: [VexTeach] fight 41 winner=b recorded=4702
+[21:30:17] [Server thread/INFO]: VexA left the game
+[21:30:17] [Server thread/INFO]: VexB left the game
+[21:30:17] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:17] [Server thread/INFO]: VexA[local] logged in with entity id 1683 at (0.5, -60.0, 0.5)
+[21:30:17] [Server thread/INFO]: VexA joined the game
+[21:30:17] [Server thread/INFO]: VexB[local] logged in with entity id 1684 at (0.5, -60.0, 4.5)
+[21:30:17] [Server thread/INFO]: VexB joined the game
+[21:30:17] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:17] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:17] [Server thread/INFO]: [VexTeach] fight 42 armed eval=false
+[21:30:22] [Server thread/INFO]: VexA was slain by VexB
+[21:30:22] [Server thread/INFO]: [VexTeach] fight 42 winner=b recorded=4809
+[21:30:22] [Server thread/INFO]: VexA left the game
+[21:30:22] [Server thread/INFO]: VexB left the game
+[21:30:22] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:22] [Server thread/INFO]: VexA[local] logged in with entity id 1697 at (0.5, -60.0, 0.5)
+[21:30:22] [Server thread/INFO]: VexA joined the game
+[21:30:22] [Server thread/INFO]: VexB[local] logged in with entity id 1698 at (0.5, -60.0, 4.5)
+[21:30:22] [Server thread/INFO]: VexB joined the game
+[21:30:22] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:22] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:23] [Server thread/INFO]: [VexTeach] fight 43 armed eval=false
+[21:30:28] [Server thread/INFO]: VexA was slain by VexB
+[21:30:28] [Server thread/INFO]: [VexTeach] fight 43 winner=b recorded=4916
+[21:30:28] [Server thread/INFO]: VexA left the game
+[21:30:28] [Server thread/INFO]: VexB left the game
+[21:30:28] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:28] [Server thread/INFO]: VexA[local] logged in with entity id 1783 at (0.5, -60.0, 0.5)
+[21:30:28] [Server thread/INFO]: VexA joined the game
+[21:30:28] [Server thread/INFO]: VexB[local] logged in with entity id 1784 at (0.5, -60.0, 4.5)
+[21:30:28] [Server thread/INFO]: VexB joined the game
+[21:30:28] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:28] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:28] [Server thread/INFO]: [VexTeach] fight 44 armed eval=false
+[21:30:35] [Server thread/INFO]: VexA was slain by VexB
+[21:30:35] [Server thread/INFO]: [VexTeach] fight 44 winner=b recorded=5054
+[21:30:35] [Server thread/INFO]: VexA left the game
+[21:30:35] [Server thread/INFO]: VexB left the game
+[21:30:35] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:35] [Server thread/INFO]: VexA[local] logged in with entity id 1873 at (0.5, -60.0, 0.5)
+[21:30:35] [Server thread/INFO]: VexA joined the game
+[21:30:35] [Server thread/INFO]: VexB[local] logged in with entity id 1874 at (0.5, -60.0, 4.5)
+[21:30:35] [Server thread/INFO]: VexB joined the game
+[21:30:35] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:35] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:35] [Server thread/INFO]: [VexTeach] fight 45 armed eval=false
+[21:30:39] [Server thread/INFO]: VexA was slain by VexB
+[21:30:39] [Server thread/INFO]: [VexTeach] fight 45 winner=b recorded=5141
+[21:30:39] [Server thread/INFO]: VexA left the game
+[21:30:39] [Server thread/INFO]: VexB left the game
+[21:30:39] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:39] [Server thread/INFO]: VexA[local] logged in with entity id 1960 at (0.5, -60.0, 0.5)
+[21:30:39] [Server thread/INFO]: VexA joined the game
+[21:30:39] [Server thread/INFO]: VexB[local] logged in with entity id 1961 at (0.5, -60.0, 4.5)
+[21:30:39] [Server thread/INFO]: VexB joined the game
+[21:30:39] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:39] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:39] [Server thread/INFO]: [VexTeach] fight 46 armed eval=false
+[21:30:46] [Server thread/INFO]: VexB was slain by VexA
+[21:30:46] [Server thread/INFO]: [VexTeach] fight 46 winner=a recorded=5264
+[21:30:46] [Server thread/INFO]: VexA left the game
+[21:30:46] [Server thread/INFO]: VexB left the game
+[21:30:46] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:30:46] [Server thread/INFO]: VexA[local] logged in with entity id 1977 at (0.5, -60.0, 0.5)
+[21:30:46] [Server thread/INFO]: VexA joined the game
+[21:30:46] [Server thread/INFO]: VexB[local] logged in with entity id 1978 at (0.5, -60.0, 4.5)
+[21:30:46] [Server thread/INFO]: VexB joined the game
+[21:30:46] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:46] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:46] [Server thread/INFO]: [VexTeach] fight 47 armed eval=false
+[21:30:51] [Server thread/INFO]: VexA was slain by VexB
+[21:30:51] [Server thread/INFO]: [VexTeach] fight 47 winner=b recorded=5367
+[21:30:51] [Server thread/INFO]: VexA left the game
+[21:30:51] [Server thread/INFO]: VexB left the game
+[21:30:51] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:51] [Server thread/INFO]: VexA[local] logged in with entity id 2062 at (0.5, -60.0, 0.5)
+[21:30:51] [Server thread/INFO]: VexA joined the game
+[21:30:51] [Server thread/INFO]: VexB[local] logged in with entity id 2063 at (0.5, -60.0, 4.5)
+[21:30:51] [Server thread/INFO]: VexB joined the game
+[21:30:51] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:51] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:51] [Server thread/INFO]: [VexTeach] fight 48 armed eval=false
+[21:30:56] [Server thread/INFO]: VexA was slain by VexB
+[21:30:56] [Server thread/INFO]: [VexTeach] fight 48 winner=b recorded=5466
+[21:30:56] [Server thread/INFO]: VexA left the game
+[21:30:56] [Server thread/INFO]: VexB left the game
+[21:30:56] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:30:56] [Server thread/INFO]: VexA[local] logged in with entity id 2147 at (0.5, -60.0, 0.5)
+[21:30:56] [Server thread/INFO]: VexA joined the game
+[21:30:56] [Server thread/INFO]: VexB[local] logged in with entity id 2148 at (0.5, -60.0, 4.5)
+[21:30:56] [Server thread/INFO]: VexB joined the game
+[21:30:56] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:30:56] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:30:56] [Server thread/INFO]: [VexTeach] fight 49 armed eval=false
+[21:31:02] [Server thread/INFO]: VexB was slain by VexA
+[21:31:02] [Server thread/INFO]: [VexTeach] fight 49 winner=a recorded=5585
+[21:31:02] [Server thread/INFO]: VexA left the game
+[21:31:02] [Server thread/INFO]: VexB left the game
+[21:31:02] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:31:02] [Server thread/INFO]: VexA[local] logged in with entity id 2160 at (0.5, -60.0, 0.5)
+[21:31:02] [Server thread/INFO]: VexA joined the game
+[21:31:02] [Server thread/INFO]: VexB[local] logged in with entity id 2161 at (0.5, -60.0, 4.5)
+[21:31:02] [Server thread/INFO]: VexB joined the game
+[21:31:02] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:02] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:02] [Server thread/INFO]: [VexTeach] fight 50 armed eval=false
+[21:31:08] [Server thread/INFO]: VexA was slain by VexB
+[21:31:08] [Server thread/INFO]: [VexTeach] fight 50 winner=b recorded=5696
+[21:31:08] [Server thread/INFO]: VexA left the game
+[21:31:08] [Server thread/INFO]: VexB left the game
+[21:31:08] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:31:08] [Server thread/INFO]: VexA[local] logged in with entity id 2173 at (0.5, -60.0, 0.5)
+[21:31:08] [Server thread/INFO]: VexA joined the game
+[21:31:08] [Server thread/INFO]: VexB[local] logged in with entity id 2174 at (0.5, -60.0, 4.5)
+[21:31:08] [Server thread/INFO]: VexB joined the game
+[21:31:08] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:08] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:08] [Server thread/INFO]: [VexTeach] fight 51 armed eval=false
+[21:31:14] [Server thread/INFO]: VexB was slain by VexA
+[21:31:14] [Server thread/INFO]: [VexTeach] fight 51 winner=a recorded=5813
+[21:31:14] [Server thread/INFO]: VexA left the game
+[21:31:14] [Server thread/INFO]: VexB left the game
+[21:31:14] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:31:14] [Server thread/INFO]: VexA[local] logged in with entity id 2186 at (0.5, -60.0, 0.5)
+[21:31:14] [Server thread/INFO]: VexA joined the game
+[21:31:14] [Server thread/INFO]: VexB[local] logged in with entity id 2187 at (0.5, -60.0, 4.5)
+[21:31:14] [Server thread/INFO]: VexB joined the game
+[21:31:14] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:14] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:14] [Server thread/INFO]: [VexTeach] fight 52 armed eval=false
+[21:31:20] [Server thread/INFO]: VexB was slain by VexA
+[21:31:20] [Server thread/INFO]: [VexTeach] fight 52 winner=a recorded=5939
+[21:31:20] [Server thread/INFO]: VexA left the game
+[21:31:20] [Server thread/INFO]: VexB left the game
+[21:31:20] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:31:20] [Server thread/INFO]: VexA[local] logged in with entity id 2272 at (0.5, -60.0, 0.5)
+[21:31:20] [Server thread/INFO]: VexA joined the game
+[21:31:20] [Server thread/INFO]: VexB[local] logged in with entity id 2273 at (0.5, -60.0, 4.5)
+[21:31:20] [Server thread/INFO]: VexB joined the game
+[21:31:20] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:20] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:20] [Server thread/INFO]: [VexTeach] fight 53 armed eval=false
+[21:31:25] [Server thread/INFO]: VexB was slain by VexA
+[21:31:25] [Server thread/INFO]: [VexTeach] fight 53 winner=a recorded=6034
+[21:31:25] [Server thread/INFO]: VexA left the game
+[21:31:25] [Server thread/INFO]: VexB left the game
+[21:31:25] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:31:25] [Server thread/INFO]: VexA[local] logged in with entity id 2352 at (0.5, -60.0, 0.5)
+[21:31:25] [Server thread/INFO]: VexA joined the game
+[21:31:25] [Server thread/INFO]: VexB[local] logged in with entity id 2353 at (0.5, -60.0, 4.5)
+[21:31:25] [Server thread/INFO]: VexB joined the game
+[21:31:25] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:25] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:25] [Server thread/INFO]: [VexTeach] fight 54 armed eval=false
+[21:31:30] [Server thread/INFO]: VexA was slain by VexB
+[21:31:30] [Server thread/INFO]: [VexTeach] fight 54 winner=b recorded=6146
+[21:31:30] [Server thread/INFO]: VexA left the game
+[21:31:30] [Server thread/INFO]: VexB left the game
+[21:31:31] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:31:31] [Server thread/INFO]: VexA[local] logged in with entity id 2435 at (0.5, -60.0, 0.5)
+[21:31:31] [Server thread/INFO]: VexA joined the game
+[21:31:31] [Server thread/INFO]: VexB[local] logged in with entity id 2436 at (0.5, -60.0, 4.5)
+[21:31:31] [Server thread/INFO]: VexB joined the game
+[21:31:31] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:31] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:31] [Server thread/INFO]: [VexTeach] fight 55 armed eval=false
+[21:31:37] [Server thread/INFO]: VexB was slain by VexA
+[21:31:37] [Server thread/INFO]: [VexTeach] fight 55 winner=a recorded=6278
+[21:31:37] [Server thread/INFO]: VexA left the game
+[21:31:37] [Server thread/INFO]: VexB left the game
+[21:31:37] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:31:37] [Server thread/INFO]: VexA[local] logged in with entity id 2513 at (0.5, -60.0, 0.5)
+[21:31:37] [Server thread/INFO]: VexA joined the game
+[21:31:37] [Server thread/INFO]: VexB[local] logged in with entity id 2514 at (0.5, -60.0, 4.5)
+[21:31:37] [Server thread/INFO]: VexB joined the game
+[21:31:37] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:37] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:37] [Server thread/INFO]: [VexTeach] fight 56 armed eval=false
+[21:31:44] [Server thread/INFO]: VexB was slain by VexA
+[21:31:44] [Server thread/INFO]: [VexTeach] fight 56 winner=a recorded=6405
+[21:31:44] [Server thread/INFO]: VexA left the game
+[21:31:44] [Server thread/INFO]: VexB left the game
+[21:31:44] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:31:44] [Server thread/INFO]: VexA[local] logged in with entity id 2597 at (0.5, -60.0, 0.5)
+[21:31:44] [Server thread/INFO]: VexA joined the game
+[21:31:44] [Server thread/INFO]: VexB[local] logged in with entity id 2598 at (0.5, -60.0, 4.5)
+[21:31:44] [Server thread/INFO]: VexB joined the game
+[21:31:44] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:44] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:44] [Server thread/INFO]: [VexTeach] fight 57 armed eval=false
+[21:31:52] [Server thread/INFO]: VexB was slain by VexA
+[21:31:52] [Server thread/INFO]: [VexTeach] fight 57 winner=a recorded=6562
+[21:31:52] [Server thread/INFO]: VexA left the game
+[21:31:52] [Server thread/INFO]: VexB left the game
+[21:31:52] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:31:52] [Server thread/INFO]: VexA[local] logged in with entity id 2686 at (0.5, -60.0, 0.5)
+[21:31:52] [Server thread/INFO]: VexA joined the game
+[21:31:52] [Server thread/INFO]: VexB[local] logged in with entity id 2687 at (0.5, -60.0, 4.5)
+[21:31:52] [Server thread/INFO]: VexB joined the game
+[21:31:52] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:52] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:52] [Server thread/INFO]: [VexTeach] fight 58 armed eval=false
+[21:31:57] [Server thread/INFO]: VexA was slain by VexB
+[21:31:57] [Server thread/INFO]: [VexTeach] fight 58 winner=b recorded=6665
+[21:31:57] [Server thread/INFO]: VexA left the game
+[21:31:57] [Server thread/INFO]: VexB left the game
+[21:31:57] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:31:57] [Server thread/INFO]: VexA[local] logged in with entity id 2770 at (0.5, -60.0, 0.5)
+[21:31:57] [Server thread/INFO]: VexA joined the game
+[21:31:57] [Server thread/INFO]: VexB[local] logged in with entity id 2771 at (0.5, -60.0, 4.5)
+[21:31:57] [Server thread/INFO]: VexB joined the game
+[21:31:57] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:31:57] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:31:57] [Server thread/INFO]: [VexTeach] fight 59 armed eval=false
+[21:32:02] [Server thread/INFO]: VexB was slain by VexA
+[21:32:02] [Server thread/INFO]: [VexTeach] fight 59 winner=a recorded=6771
+[21:32:02] [Server thread/INFO]: VexA left the game
+[21:32:02] [Server thread/INFO]: VexB left the game
+[21:32:02] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:32:02] [Server thread/INFO]: VexA[local] logged in with entity id 2858 at (0.5, -60.0, 0.5)
+[21:32:02] [Server thread/INFO]: VexA joined the game
+[21:32:02] [Server thread/INFO]: VexB[local] logged in with entity id 2859 at (0.5, -60.0, 4.5)
+[21:32:02] [Server thread/INFO]: VexB joined the game
+[21:32:02] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:02] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:02] [Server thread/INFO]: [VexTeach] fight 60 armed eval=false
+[21:32:09] [Server thread/INFO]: VexA was slain by VexB
+[21:32:09] [Server thread/INFO]: [VexTeach] fight 60 winner=b recorded=6898
+[21:32:09] [Server thread/INFO]: VexA left the game
+[21:32:09] [Server thread/INFO]: VexB left the game
+[21:32:09] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:32:09] [Server thread/INFO]: VexA[local] logged in with entity id 2872 at (0.5, -60.0, 0.5)
+[21:32:09] [Server thread/INFO]: VexA joined the game
+[21:32:09] [Server thread/INFO]: VexB[local] logged in with entity id 2873 at (0.5, -60.0, 4.5)
+[21:32:09] [Server thread/INFO]: VexB joined the game
+[21:32:09] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:09] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:09] [Server thread/INFO]: [VexTeach] fight 61 armed eval=false
+[21:32:13] [Server thread/INFO]: VexA was slain by VexB
+[21:32:13] [Server thread/INFO]: [VexTeach] fight 61 winner=b recorded=6975
+[21:32:13] [Server thread/INFO]: VexA left the game
+[21:32:13] [Server thread/INFO]: VexB left the game
+[21:32:13] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:32:13] [Server thread/INFO]: VexA[local] logged in with entity id 2886 at (0.5, -60.0, 0.5)
+[21:32:13] [Server thread/INFO]: VexA joined the game
+[21:32:13] [Server thread/INFO]: VexB[local] logged in with entity id 2887 at (0.5, -60.0, 4.5)
+[21:32:13] [Server thread/INFO]: VexB joined the game
+[21:32:13] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:13] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:13] [Server thread/INFO]: [VexTeach] fight 62 armed eval=false
+[21:32:18] [Server thread/INFO]: VexB was slain by VexA
+[21:32:18] [Server thread/INFO]: [VexTeach] fight 62 winner=a recorded=7088
+[21:32:18] [Server thread/INFO]: VexA left the game
+[21:32:18] [Server thread/INFO]: VexB left the game
+[21:32:18] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:32:18] [Server thread/INFO]: VexA[local] logged in with entity id 2970 at (0.5, -60.0, 0.5)
+[21:32:18] [Server thread/INFO]: VexA joined the game
+[21:32:18] [Server thread/INFO]: VexB[local] logged in with entity id 2971 at (0.5, -60.0, 4.5)
+[21:32:18] [Server thread/INFO]: VexB joined the game
+[21:32:18] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:18] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:18] [Server thread/INFO]: [VexTeach] fight 63 armed eval=false
+[21:32:25] [Server thread/INFO]: VexB was slain by VexA
+[21:32:25] [Server thread/INFO]: [VexTeach] fight 63 winner=a recorded=7221
+[21:32:25] [Server thread/INFO]: VexA left the game
+[21:32:25] [Server thread/INFO]: VexB left the game
+[21:32:25] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:32:25] [Server thread/INFO]: VexA[local] logged in with entity id 2987 at (0.5, -60.0, 0.5)
+[21:32:25] [Server thread/INFO]: VexA joined the game
+[21:32:25] [Server thread/INFO]: VexB[local] logged in with entity id 2988 at (0.5, -60.0, 4.5)
+[21:32:25] [Server thread/INFO]: VexB joined the game
+[21:32:25] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:25] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:25] [Server thread/INFO]: [VexTeach] fight 64 armed eval=false
+[21:32:32] [Server thread/INFO]: VexA was slain by VexB
+[21:32:32] [Server thread/INFO]: [VexTeach] fight 64 winner=b recorded=7364
+[21:32:32] [Server thread/INFO]: VexA left the game
+[21:32:32] [Server thread/INFO]: VexB left the game
+[21:32:32] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:32:32] [Server thread/INFO]: VexA[local] logged in with entity id 3005 at (0.5, -60.0, 0.5)
+[21:32:32] [Server thread/INFO]: VexA joined the game
+[21:32:32] [Server thread/INFO]: VexB[local] logged in with entity id 3006 at (0.5, -60.0, 4.5)
+[21:32:32] [Server thread/INFO]: VexB joined the game
+[21:32:32] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:32] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:32] [Server thread/INFO]: [VexTeach] fight 65 armed eval=false
+[21:32:39] [Server thread/INFO]: VexA was slain by VexB
+[21:32:39] [Server thread/INFO]: [VexTeach] fight 65 winner=b recorded=7493
+[21:32:39] [Server thread/INFO]: VexA left the game
+[21:32:39] [Server thread/INFO]: VexB left the game
+[21:32:39] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:32:39] [Server thread/INFO]: VexA[local] logged in with entity id 3063 at (0.5, -60.0, 0.5)
+[21:32:39] [Server thread/INFO]: VexA joined the game
+[21:32:39] [Server thread/INFO]: VexB[local] logged in with entity id 3064 at (0.5, -60.0, 4.5)
+[21:32:39] [Server thread/INFO]: VexB joined the game
+[21:32:39] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:39] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:39] [Server thread/INFO]: [VexTeach] fight 66 armed eval=false
+[21:32:46] [Server thread/INFO]: VexB was slain by VexA
+[21:32:46] [Server thread/INFO]: [VexTeach] fight 66 winner=a recorded=7624
+[21:32:46] [Server thread/INFO]: VexA left the game
+[21:32:46] [Server thread/INFO]: VexB left the game
+[21:32:46] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:32:46] [Server thread/INFO]: VexA[local] logged in with entity id 3077 at (0.5, -60.0, 0.5)
+[21:32:46] [Server thread/INFO]: VexA joined the game
+[21:32:46] [Server thread/INFO]: VexB[local] logged in with entity id 3078 at (0.5, -60.0, 4.5)
+[21:32:46] [Server thread/INFO]: VexB joined the game
+[21:32:46] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:46] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:46] [Server thread/INFO]: [VexTeach] fight 67 armed eval=false
+[21:32:52] [Server thread/INFO]: VexA was slain by VexB
+[21:32:52] [Server thread/INFO]: [VexTeach] fight 67 winner=b recorded=7751
+[21:32:52] [Server thread/INFO]: VexA left the game
+[21:32:52] [Server thread/INFO]: VexB left the game
+[21:32:52] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:32:52] [Server thread/INFO]: VexA[local] logged in with entity id 3094 at (0.5, -60.0, 0.5)
+[21:32:52] [Server thread/INFO]: VexA joined the game
+[21:32:52] [Server thread/INFO]: VexB[local] logged in with entity id 3095 at (0.5, -60.0, 4.5)
+[21:32:52] [Server thread/INFO]: VexB joined the game
+[21:32:52] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:52] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:52] [Server thread/INFO]: [VexTeach] fight 68 armed eval=false
+[21:32:57] [Server thread/INFO]: VexB was slain by VexA
+[21:32:57] [Server thread/INFO]: [VexTeach] fight 68 winner=a recorded=7841
+[21:32:57] [Server thread/INFO]: VexA left the game
+[21:32:57] [Server thread/INFO]: VexB left the game
+[21:32:57] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:32:57] [Server thread/INFO]: VexA[local] logged in with entity id 3107 at (0.5, -60.0, 0.5)
+[21:32:57] [Server thread/INFO]: VexA joined the game
+[21:32:57] [Server thread/INFO]: VexB[local] logged in with entity id 3108 at (0.5, -60.0, 4.5)
+[21:32:57] [Server thread/INFO]: VexB joined the game
+[21:32:57] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:32:57] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:32:57] [Server thread/INFO]: [VexTeach] fight 69 armed eval=false
+[21:33:03] [Server thread/INFO]: VexB was slain by VexA
+[21:33:03] [Server thread/INFO]: [VexTeach] fight 69 winner=a recorded=7970
+[21:33:03] [Server thread/INFO]: VexA left the game
+[21:33:03] [Server thread/INFO]: VexB left the game
+[21:33:03] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:33:03] [Server thread/INFO]: VexA[local] logged in with entity id 3121 at (0.5, -60.0, 0.5)
+[21:33:03] [Server thread/INFO]: VexA joined the game
+[21:33:03] [Server thread/INFO]: VexB[local] logged in with entity id 3122 at (0.5, -60.0, 4.5)
+[21:33:03] [Server thread/INFO]: VexB joined the game
+[21:33:03] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:03] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:03] [Server thread/INFO]: [VexTeach] fight 70 armed eval=false
+[21:33:08] [Server thread/INFO]: VexB was slain by VexA
+[21:33:08] [Server thread/INFO]: [VexTeach] fight 70 winner=a recorded=8072
+[21:33:08] [Server thread/INFO]: VexA left the game
+[21:33:08] [Server thread/INFO]: VexB left the game
+[21:33:08] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:33:08] [Server thread/INFO]: VexA[local] logged in with entity id 3135 at (0.5, -60.0, 0.5)
+[21:33:08] [Server thread/INFO]: VexA joined the game
+[21:33:08] [Server thread/INFO]: VexB[local] logged in with entity id 3136 at (0.5, -60.0, 4.5)
+[21:33:08] [Server thread/INFO]: VexB joined the game
+[21:33:08] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:08] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:08] [Server thread/INFO]: [VexTeach] fight 71 armed eval=false
+[21:33:14] [Server thread/INFO]: VexB was slain by VexA
+[21:33:14] [Server thread/INFO]: [VexTeach] fight 71 winner=a recorded=8175
+[21:33:14] [Server thread/INFO]: VexA left the game
+[21:33:14] [Server thread/INFO]: VexB left the game
+[21:33:14] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:33:14] [Server thread/INFO]: VexA[local] logged in with entity id 3151 at (0.5, -60.0, 0.5)
+[21:33:14] [Server thread/INFO]: VexA joined the game
+[21:33:14] [Server thread/INFO]: VexB[local] logged in with entity id 3152 at (0.5, -60.0, 4.5)
+[21:33:14] [Server thread/INFO]: VexB joined the game
+[21:33:14] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:14] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:14] [Server thread/INFO]: [VexTeach] fight 72 armed eval=false
+[21:33:19] [Server thread/INFO]: VexA was slain by VexB
+[21:33:19] [Server thread/INFO]: [VexTeach] fight 72 winner=b recorded=8289
+[21:33:19] [Server thread/INFO]: VexA left the game
+[21:33:19] [Server thread/INFO]: VexB left the game
+[21:33:19] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:33:19] [Server thread/INFO]: VexA[local] logged in with entity id 3166 at (0.5, -60.0, 0.5)
+[21:33:19] [Server thread/INFO]: VexA joined the game
+[21:33:19] [Server thread/INFO]: VexB[local] logged in with entity id 3167 at (0.5, -60.0, 4.5)
+[21:33:19] [Server thread/INFO]: VexB joined the game
+[21:33:19] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:19] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:20] [Server thread/INFO]: [VexTeach] fight 73 armed eval=false
+[21:33:26] [Server thread/INFO]: VexB was slain by VexA
+[21:33:26] [Server thread/INFO]: [VexTeach] fight 73 winner=a recorded=8422
+[21:33:26] [Server thread/INFO]: VexA left the game
+[21:33:26] [Server thread/INFO]: VexB left the game
+[21:33:26] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:33:26] [Server thread/INFO]: VexA[local] logged in with entity id 3249 at (0.5, -60.0, 0.5)
+[21:33:26] [Server thread/INFO]: VexA joined the game
+[21:33:26] [Server thread/INFO]: VexB[local] logged in with entity id 3250 at (0.5, -60.0, 4.5)
+[21:33:26] [Server thread/INFO]: VexB joined the game
+[21:33:26] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:26] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:26] [Server thread/INFO]: [VexTeach] fight 74 armed eval=false
+[21:33:32] [Server thread/INFO]: VexA was slain by VexB
+[21:33:32] [Server thread/INFO]: [VexTeach] fight 74 winner=b recorded=8542
+[21:33:32] [Server thread/INFO]: VexA left the game
+[21:33:32] [Server thread/INFO]: VexB left the game
+[21:33:32] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:33:32] [Server thread/INFO]: VexA[local] logged in with entity id 3267 at (0.5, -60.0, 0.5)
+[21:33:32] [Server thread/INFO]: VexA joined the game
+[21:33:32] [Server thread/INFO]: VexB[local] logged in with entity id 3268 at (0.5, -60.0, 4.5)
+[21:33:32] [Server thread/INFO]: VexB joined the game
+[21:33:32] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:32] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:32] [Server thread/INFO]: [VexTeach] fight 75 armed eval=false
+[21:33:38] [Server thread/INFO]: VexA was slain by VexB
+[21:33:38] [Server thread/INFO]: [VexTeach] fight 75 winner=b recorded=8655
+[21:33:38] [Server thread/INFO]: VexA left the game
+[21:33:38] [Server thread/INFO]: VexB left the game
+[21:33:38] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:33:38] [Server thread/INFO]: VexA[local] logged in with entity id 3283 at (0.5, -60.0, 0.5)
+[21:33:38] [Server thread/INFO]: VexA joined the game
+[21:33:38] [Server thread/INFO]: VexB[local] logged in with entity id 3284 at (0.5, -60.0, 4.5)
+[21:33:38] [Server thread/INFO]: VexB joined the game
+[21:33:38] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:38] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:38] [Server thread/INFO]: [VexTeach] fight 76 armed eval=false
+[21:33:45] [Server thread/INFO]: VexA was slain by VexB
+[21:33:45] [Server thread/INFO]: [VexTeach] fight 76 winner=b recorded=8796
+[21:33:45] [Server thread/INFO]: VexA left the game
+[21:33:45] [Server thread/INFO]: VexB left the game
+[21:33:45] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:33:45] [Server thread/INFO]: VexA[local] logged in with entity id 3374 at (0.5, -60.0, 0.5)
+[21:33:45] [Server thread/INFO]: VexA joined the game
+[21:33:45] [Server thread/INFO]: VexB[local] logged in with entity id 3375 at (0.5, -60.0, 4.5)
+[21:33:45] [Server thread/INFO]: VexB joined the game
+[21:33:45] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:45] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:45] [Server thread/INFO]: [VexTeach] fight 77 armed eval=false
+[21:33:52] [Server thread/INFO]: VexB was slain by VexA
+[21:33:52] [Server thread/INFO]: [VexTeach] fight 77 winner=a recorded=8921
+[21:33:52] [Server thread/INFO]: VexA left the game
+[21:33:52] [Server thread/INFO]: VexB left the game
+[21:33:52] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:33:52] [Server thread/INFO]: VexA[local] logged in with entity id 3455 at (0.5, -60.0, 0.5)
+[21:33:52] [Server thread/INFO]: VexA joined the game
+[21:33:52] [Server thread/INFO]: VexB[local] logged in with entity id 3456 at (0.5, -60.0, 4.5)
+[21:33:52] [Server thread/INFO]: VexB joined the game
+[21:33:52] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:52] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:52] [Server thread/INFO]: [VexTeach] fight 78 armed eval=false
+[21:33:57] [Server thread/INFO]: VexA was slain by VexB
+[21:33:57] [Server thread/INFO]: [VexTeach] fight 78 winner=b recorded=9036
+[21:33:57] [Server thread/INFO]: VexA left the game
+[21:33:57] [Server thread/INFO]: VexB left the game
+[21:33:57] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:33:57] [Server thread/INFO]: VexA[local] logged in with entity id 3541 at (0.5, -60.0, 0.5)
+[21:33:57] [Server thread/INFO]: VexA joined the game
+[21:33:57] [Server thread/INFO]: VexB[local] logged in with entity id 3542 at (0.5, -60.0, 4.5)
+[21:33:57] [Server thread/INFO]: VexB joined the game
+[21:33:57] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:33:57] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:33:57] [Server thread/INFO]: [VexTeach] fight 79 armed eval=false
+[21:34:04] [Server thread/INFO]: VexB was slain by VexA
+[21:34:04] [Server thread/INFO]: [VexTeach] fight 79 winner=a recorded=9165
+[21:34:04] [Server thread/INFO]: VexA left the game
+[21:34:04] [Server thread/INFO]: VexB left the game
+[21:34:04] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:34:04] [Server thread/INFO]: VexA[local] logged in with entity id 3624 at (0.5, -60.0, 0.5)
+[21:34:04] [Server thread/INFO]: VexA joined the game
+[21:34:04] [Server thread/INFO]: VexB[local] logged in with entity id 3625 at (0.5, -60.0, 4.5)
+[21:34:04] [Server thread/INFO]: VexB joined the game
+[21:34:04] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:04] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:04] [Server thread/INFO]: [VexTeach] fight 80 armed eval=false
+[21:34:09] [Server thread/INFO]: VexA was slain by VexB
+[21:34:09] [Server thread/INFO]: [VexTeach] fight 80 winner=b recorded=9261
+[21:34:09] [Server thread/INFO]: VexA left the game
+[21:34:09] [Server thread/INFO]: VexB left the game
+[21:34:09] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:34:09] [Server thread/INFO]: VexA[local] logged in with entity id 3639 at (0.5, -60.0, 0.5)
+[21:34:09] [Server thread/INFO]: VexA joined the game
+[21:34:09] [Server thread/INFO]: VexB[local] logged in with entity id 3640 at (0.5, -60.0, 4.5)
+[21:34:09] [Server thread/INFO]: VexB joined the game
+[21:34:09] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:09] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:09] [Server thread/INFO]: [VexTeach] fight 81 armed eval=false
+[21:34:15] [Server thread/INFO]: VexB was slain by VexA
+[21:34:15] [Server thread/INFO]: [VexTeach] fight 81 winner=a recorded=9374
+[21:34:15] [Server thread/INFO]: VexA left the game
+[21:34:15] [Server thread/INFO]: VexB left the game
+[21:34:15] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:34:15] [Server thread/INFO]: VexA[local] logged in with entity id 3653 at (0.5, -60.0, 0.5)
+[21:34:15] [Server thread/INFO]: VexA joined the game
+[21:34:15] [Server thread/INFO]: VexB[local] logged in with entity id 3654 at (0.5, -60.0, 4.5)
+[21:34:15] [Server thread/INFO]: VexB joined the game
+[21:34:15] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:15] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:15] [Server thread/INFO]: [VexTeach] fight 82 armed eval=false
+[21:34:21] [Server thread/INFO]: VexB was slain by VexA
+[21:34:21] [Server thread/INFO]: [VexTeach] fight 82 winner=a recorded=9504
+[21:34:21] [Server thread/INFO]: VexA left the game
+[21:34:21] [Server thread/INFO]: VexB left the game
+[21:34:21] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:34:21] [Server thread/INFO]: VexA[local] logged in with entity id 3667 at (0.5, -60.0, 0.5)
+[21:34:21] [Server thread/INFO]: VexA joined the game
+[21:34:21] [Server thread/INFO]: VexB[local] logged in with entity id 3668 at (0.5, -60.0, 4.5)
+[21:34:21] [Server thread/INFO]: VexB joined the game
+[21:34:21] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:21] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:21] [Server thread/INFO]: [VexTeach] fight 83 armed eval=false
+[21:34:27] [Server thread/INFO]: VexA was slain by VexB
+[21:34:27] [Server thread/INFO]: [VexTeach] fight 83 winner=b recorded=9617
+[21:34:27] [Server thread/INFO]: VexA left the game
+[21:34:27] [Server thread/INFO]: VexB left the game
+[21:34:27] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:34:27] [Server thread/INFO]: VexA[local] logged in with entity id 3685 at (0.5, -60.0, 0.5)
+[21:34:27] [Server thread/INFO]: VexA joined the game
+[21:34:27] [Server thread/INFO]: VexB[local] logged in with entity id 3686 at (0.5, -60.0, 4.5)
+[21:34:27] [Server thread/INFO]: VexB joined the game
+[21:34:27] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:27] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:27] [Server thread/INFO]: [VexTeach] fight 84 armed eval=false
+[21:34:34] [Server thread/INFO]: VexB was slain by VexA
+[21:34:34] [Server thread/INFO]: [VexTeach] fight 84 winner=a recorded=9763
+[21:34:34] [Server thread/INFO]: VexA left the game
+[21:34:34] [Server thread/INFO]: VexB left the game
+[21:34:34] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:34:34] [Server thread/INFO]: VexA[local] logged in with entity id 3700 at (0.5, -60.0, 0.5)
+[21:34:34] [Server thread/INFO]: VexA joined the game
+[21:34:34] [Server thread/INFO]: VexB[local] logged in with entity id 3701 at (0.5, -60.0, 4.5)
+[21:34:34] [Server thread/INFO]: VexB joined the game
+[21:34:34] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:34] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:34] [Server thread/INFO]: [VexTeach] fight 85 armed eval=false
+[21:34:39] [Server thread/INFO]: VexA was slain by VexB
+[21:34:39] [Server thread/INFO]: [VexTeach] fight 85 winner=b recorded=9859
+[21:34:39] [Server thread/INFO]: VexA left the game
+[21:34:39] [Server thread/INFO]: VexB left the game
+[21:34:39] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:34:39] [Server thread/INFO]: VexA[local] logged in with entity id 3713 at (0.5, -60.0, 0.5)
+[21:34:39] [Server thread/INFO]: VexA joined the game
+[21:34:39] [Server thread/INFO]: VexB[local] logged in with entity id 3714 at (0.5, -60.0, 4.5)
+[21:34:39] [Server thread/INFO]: VexB joined the game
+[21:34:39] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:39] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:39] [Server thread/INFO]: [VexTeach] fight 86 armed eval=false
+[21:34:45] [Server thread/INFO]: VexA was slain by VexB
+[21:34:45] [Server thread/INFO]: [VexTeach] fight 86 winner=b recorded=9978
+[21:34:45] [Server thread/INFO]: VexA left the game
+[21:34:45] [Server thread/INFO]: VexB left the game
+[21:34:45] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:34:45] [Server thread/INFO]: VexA[local] logged in with entity id 3728 at (0.5, -60.0, 0.5)
+[21:34:45] [Server thread/INFO]: VexA joined the game
+[21:34:45] [Server thread/INFO]: VexB[local] logged in with entity id 3729 at (0.5, -60.0, 4.5)
+[21:34:45] [Server thread/INFO]: VexB joined the game
+[21:34:45] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:45] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:45] [Server thread/INFO]: [VexTeach] fight 87 armed eval=false
+[21:34:53] [Server thread/INFO]: VexA was slain by VexB
+[21:34:53] [Server thread/INFO]: [VexTeach] fight 87 winner=b recorded=10129
+[21:34:53] [Server thread/INFO]: VexA left the game
+[21:34:53] [Server thread/INFO]: VexB left the game
+[21:34:53] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:34:53] [Server thread/INFO]: VexA[local] logged in with entity id 3748 at (0.5, -60.0, 0.5)
+[21:34:53] [Server thread/INFO]: VexA joined the game
+[21:34:53] [Server thread/INFO]: VexB[local] logged in with entity id 3749 at (0.5, -60.0, 4.5)
+[21:34:53] [Server thread/INFO]: VexB joined the game
+[21:34:53] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:53] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:53] [Server thread/INFO]: [VexTeach] fight 88 armed eval=false
+[21:34:58] [Server thread/INFO]: VexB was slain by VexA
+[21:34:58] [Server thread/INFO]: [VexTeach] fight 88 winner=a recorded=10230
+[21:34:58] [Server thread/INFO]: VexA left the game
+[21:34:58] [Server thread/INFO]: VexB left the game
+[21:34:58] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:34:58] [Server thread/INFO]: VexA[local] logged in with entity id 3760 at (0.5, -60.0, 0.5)
+[21:34:58] [Server thread/INFO]: VexA joined the game
+[21:34:58] [Server thread/INFO]: VexB[local] logged in with entity id 3761 at (0.5, -60.0, 4.5)
+[21:34:58] [Server thread/INFO]: VexB joined the game
+[21:34:58] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:34:58] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:34:58] [Server thread/INFO]: [VexTeach] fight 89 armed eval=false
+[21:35:03] [Server thread/INFO]: VexB was slain by VexA
+[21:35:03] [Server thread/INFO]: [VexTeach] fight 89 winner=a recorded=10330
+[21:35:03] [Server thread/INFO]: VexA left the game
+[21:35:03] [Server thread/INFO]: VexB left the game
+[21:35:03] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:35:03] [Server thread/INFO]: VexA[local] logged in with entity id 3843 at (0.5, -60.0, 0.5)
+[21:35:03] [Server thread/INFO]: VexA joined the game
+[21:35:03] [Server thread/INFO]: VexB[local] logged in with entity id 3844 at (0.5, -60.0, 4.5)
+[21:35:03] [Server thread/INFO]: VexB joined the game
+[21:35:03] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:03] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:03] [Server thread/INFO]: [VexTeach] fight 90 armed eval=false
+[21:35:10] [Server thread/INFO]: VexB was slain by VexA
+[21:35:10] [Server thread/INFO]: [VexTeach] fight 90 winner=a recorded=10455
+[21:35:10] [Server thread/INFO]: VexA left the game
+[21:35:10] [Server thread/INFO]: VexB left the game
+[21:35:10] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:35:10] [Server thread/INFO]: VexA[local] logged in with entity id 3859 at (0.5, -60.0, 0.5)
+[21:35:10] [Server thread/INFO]: VexA joined the game
+[21:35:10] [Server thread/INFO]: VexB[local] logged in with entity id 3860 at (0.5, -60.0, 4.5)
+[21:35:10] [Server thread/INFO]: VexB joined the game
+[21:35:10] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:10] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:10] [Server thread/INFO]: [VexTeach] fight 91 armed eval=false
+[21:35:15] [Server thread/INFO]: VexA was slain by VexB
+[21:35:15] [Server thread/INFO]: [VexTeach] fight 91 winner=b recorded=10572
+[21:35:15] [Server thread/INFO]: VexA left the game
+[21:35:15] [Server thread/INFO]: VexB left the game
+[21:35:16] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:35:16] [Server thread/INFO]: VexA[local] logged in with entity id 3874 at (0.5, -60.0, 0.5)
+[21:35:16] [Server thread/INFO]: VexA joined the game
+[21:35:16] [Server thread/INFO]: VexB[local] logged in with entity id 3875 at (0.5, -60.0, 4.5)
+[21:35:16] [Server thread/INFO]: VexB joined the game
+[21:35:16] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:16] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:16] [Server thread/INFO]: [VexTeach] fight 92 armed eval=false
+[21:35:21] [Server thread/INFO]: VexA was slain by VexB
+[21:35:21] [Server thread/INFO]: [VexTeach] fight 92 winner=b recorded=10674
+[21:35:21] [Server thread/INFO]: VexA left the game
+[21:35:21] [Server thread/INFO]: VexB left the game
+[21:35:21] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:35:21] [Server thread/INFO]: VexA[local] logged in with entity id 3891 at (0.5, -60.0, 0.5)
+[21:35:21] [Server thread/INFO]: VexA joined the game
+[21:35:21] [Server thread/INFO]: VexB[local] logged in with entity id 3892 at (0.5, -60.0, 4.5)
+[21:35:21] [Server thread/INFO]: VexB joined the game
+[21:35:21] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:21] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:21] [Server thread/INFO]: [VexTeach] fight 93 armed eval=false
+[21:35:26] [Server thread/INFO]: VexB was slain by VexA
+[21:35:26] [Server thread/INFO]: [VexTeach] fight 93 winner=a recorded=10769
+[21:35:26] [Server thread/INFO]: VexA left the game
+[21:35:26] [Server thread/INFO]: VexB left the game
+[21:35:26] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:35:26] [Server thread/INFO]: VexA[local] logged in with entity id 3906 at (0.5, -60.0, 0.5)
+[21:35:26] [Server thread/INFO]: VexA joined the game
+[21:35:26] [Server thread/INFO]: VexB[local] logged in with entity id 3907 at (0.5, -60.0, 4.5)
+[21:35:26] [Server thread/INFO]: VexB joined the game
+[21:35:26] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:26] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:26] [Server thread/INFO]: [VexTeach] fight 94 armed eval=false
+[21:35:32] [Server thread/INFO]: VexB was slain by VexA
+[21:35:32] [Server thread/INFO]: [VexTeach] fight 94 winner=a recorded=10898
+[21:35:32] [Server thread/INFO]: VexA left the game
+[21:35:32] [Server thread/INFO]: VexB left the game
+[21:35:32] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:35:32] [Server thread/INFO]: VexA[local] logged in with entity id 3993 at (0.5, -60.0, 0.5)
+[21:35:32] [Server thread/INFO]: VexA joined the game
+[21:35:32] [Server thread/INFO]: VexB[local] logged in with entity id 3994 at (0.5, -60.0, 4.5)
+[21:35:32] [Server thread/INFO]: VexB joined the game
+[21:35:32] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:32] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:32] [Server thread/INFO]: [VexTeach] fight 95 armed eval=false
+[21:35:38] [Server thread/INFO]: VexA was slain by VexB
+[21:35:38] [Server thread/INFO]: [VexTeach] fight 95 winner=b recorded=11018
+[21:35:38] [Server thread/INFO]: VexA left the game
+[21:35:38] [Server thread/INFO]: VexB left the game
+[21:35:38] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:35:38] [Server thread/INFO]: VexA[local] logged in with entity id 4011 at (0.5, -60.0, 0.5)
+[21:35:38] [Server thread/INFO]: VexA joined the game
+[21:35:38] [Server thread/INFO]: VexB[local] logged in with entity id 4012 at (0.5, -60.0, 4.5)
+[21:35:38] [Server thread/INFO]: VexB joined the game
+[21:35:38] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:38] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:38] [Server thread/INFO]: [VexTeach] fight 96 armed eval=false
+[21:35:44] [Server thread/INFO]: VexB was slain by VexA
+[21:35:44] [Server thread/INFO]: [VexTeach] fight 96 winner=a recorded=11135
+[21:35:44] [Server thread/INFO]: VexA left the game
+[21:35:44] [Server thread/INFO]: VexB left the game
+[21:35:44] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:35:44] [Server thread/INFO]: VexA[local] logged in with entity id 4024 at (0.5, -60.0, 0.5)
+[21:35:44] [Server thread/INFO]: VexA joined the game
+[21:35:44] [Server thread/INFO]: VexB[local] logged in with entity id 4025 at (0.5, -60.0, 4.5)
+[21:35:44] [Server thread/INFO]: VexB joined the game
+[21:35:44] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:44] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:44] [Server thread/INFO]: [VexTeach] fight 97 armed eval=false
+[21:35:50] [Server thread/INFO]: VexA was slain by VexB
+[21:35:50] [Server thread/INFO]: [VexTeach] fight 97 winner=b recorded=11245
+[21:35:50] [Server thread/INFO]: VexA left the game
+[21:35:50] [Server thread/INFO]: VexB left the game
+[21:35:50] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:35:50] [Server thread/INFO]: VexA[local] logged in with entity id 4106 at (0.5, -60.0, 0.5)
+[21:35:50] [Server thread/INFO]: VexA joined the game
+[21:35:50] [Server thread/INFO]: VexB[local] logged in with entity id 4107 at (0.5, -60.0, 4.5)
+[21:35:50] [Server thread/INFO]: VexB joined the game
+[21:35:50] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:50] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:50] [Server thread/INFO]: [VexTeach] fight 98 armed eval=false
+[21:35:55] [Server thread/INFO]: VexA was slain by VexB
+[21:35:55] [Server thread/INFO]: [VexTeach] fight 98 winner=b recorded=11349
+[21:35:55] [Server thread/INFO]: VexA left the game
+[21:35:55] [Server thread/INFO]: VexB left the game
+[21:35:55] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:35:55] [Server thread/INFO]: VexA[local] logged in with entity id 4191 at (0.5, -60.0, 0.5)
+[21:35:55] [Server thread/INFO]: VexA joined the game
+[21:35:55] [Server thread/INFO]: VexB[local] logged in with entity id 4192 at (0.5, -60.0, 4.5)
+[21:35:55] [Server thread/INFO]: VexB joined the game
+[21:35:55] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:35:55] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:35:55] [Server thread/INFO]: [VexTeach] fight 99 armed eval=false
+[21:36:00] [Server thread/INFO]: VexB was slain by VexA
+[21:36:00] [Server thread/INFO]: [VexTeach] fight 99 winner=a recorded=11456
+[21:36:00] [Server thread/INFO]: VexA left the game
+[21:36:00] [Server thread/INFO]: VexB left the game
+[21:36:00] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:36:01] [Server thread/INFO]: VexA[local] logged in with entity id 4204 at (0.5, -60.0, 0.5)
+[21:36:01] [Server thread/INFO]: VexA joined the game
+[21:36:01] [Server thread/INFO]: VexB[local] logged in with entity id 4205 at (0.5, -60.0, 4.5)
+[21:36:01] [Server thread/INFO]: VexB joined the game
+[21:36:01] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:01] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:01] [Server thread/INFO]: [VexTeach] fight 100 armed eval=false
+[21:36:06] [Server thread/INFO]: VexB was slain by VexA
+[21:36:06] [Server thread/INFO]: [VexTeach] fight 100 winner=a recorded=11573
+[21:36:06] [Server thread/INFO]: VexA left the game
+[21:36:06] [Server thread/INFO]: VexB left the game
+[21:36:06] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:36:06] [Server thread/INFO]: VexA[local] logged in with entity id 4287 at (0.5, -60.0, 0.5)
+[21:36:06] [Server thread/INFO]: VexA joined the game
+[21:36:06] [Server thread/INFO]: VexB[local] logged in with entity id 4288 at (0.5, -60.0, 4.5)
+[21:36:06] [Server thread/INFO]: VexB joined the game
+[21:36:06] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:06] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:07] [Server thread/INFO]: [VexTeach] fight 101 armed eval=false
+[21:36:13] [Server thread/INFO]: VexB was slain by VexA
+[21:36:13] [Server thread/INFO]: [VexTeach] fight 101 winner=a recorded=11698
+[21:36:13] [Server thread/INFO]: VexA left the game
+[21:36:13] [Server thread/INFO]: VexB left the game
+[21:36:13] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:36:13] [Server thread/INFO]: VexA[local] logged in with entity id 4370 at (0.5, -60.0, 0.5)
+[21:36:13] [Server thread/INFO]: VexA joined the game
+[21:36:13] [Server thread/INFO]: VexB[local] logged in with entity id 4371 at (0.5, -60.0, 4.5)
+[21:36:13] [Server thread/INFO]: VexB joined the game
+[21:36:13] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:13] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:13] [Server thread/INFO]: [VexTeach] fight 102 armed eval=false
+[21:36:18] [Server thread/INFO]: VexA was slain by VexB
+[21:36:18] [Server thread/INFO]: [VexTeach] fight 102 winner=b recorded=11795
+[21:36:18] [Server thread/INFO]: VexA left the game
+[21:36:18] [Server thread/INFO]: VexB left the game
+[21:36:18] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:36:18] [Server thread/INFO]: VexA[local] logged in with entity id 4453 at (0.5, -60.0, 0.5)
+[21:36:18] [Server thread/INFO]: VexA joined the game
+[21:36:18] [Server thread/INFO]: VexB[local] logged in with entity id 4454 at (0.5, -60.0, 4.5)
+[21:36:18] [Server thread/INFO]: VexB joined the game
+[21:36:18] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:18] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:18] [Server thread/INFO]: [VexTeach] fight 103 armed eval=false
+[21:36:23] [Server thread/INFO]: VexB was slain by VexA
+[21:36:23] [Server thread/INFO]: [VexTeach] fight 103 winner=a recorded=11897
+[21:36:23] [Server thread/INFO]: VexA left the game
+[21:36:23] [Server thread/INFO]: VexB left the game
+[21:36:23] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:36:23] [Server thread/INFO]: VexA[local] logged in with entity id 4535 at (0.5, -60.0, 0.5)
+[21:36:23] [Server thread/INFO]: VexA joined the game
+[21:36:23] [Server thread/INFO]: VexB[local] logged in with entity id 4536 at (0.5, -60.0, 4.5)
+[21:36:23] [Server thread/INFO]: VexB joined the game
+[21:36:23] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:23] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:23] [Server thread/INFO]: [VexTeach] fight 104 armed eval=false
+[21:36:31] [Server thread/INFO]: VexA was slain by VexB
+[21:36:31] [Server thread/INFO]: [VexTeach] fight 104 winner=b recorded=12049
+[21:36:31] [Server thread/INFO]: VexA left the game
+[21:36:31] [Server thread/INFO]: VexB left the game
+[21:36:31] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:36:31] [Server thread/INFO]: VexA[local] logged in with entity id 4554 at (0.5, -60.0, 0.5)
+[21:36:31] [Server thread/INFO]: VexA joined the game
+[21:36:31] [Server thread/INFO]: VexB[local] logged in with entity id 4555 at (0.5, -60.0, 4.5)
+[21:36:31] [Server thread/INFO]: VexB joined the game
+[21:36:31] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:31] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:31] [Server thread/INFO]: [VexTeach] fight 105 armed eval=false
+[21:36:36] [Server thread/INFO]: VexA was slain by VexB
+[21:36:36] [Server thread/INFO]: [VexTeach] fight 105 winner=b recorded=12156
+[21:36:36] [Server thread/INFO]: VexA left the game
+[21:36:36] [Server thread/INFO]: VexB left the game
+[21:36:36] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:36:36] [Server thread/INFO]: VexA[local] logged in with entity id 4578 at (0.5, -60.0, 0.5)
+[21:36:36] [Server thread/INFO]: VexA joined the game
+[21:36:36] [Server thread/INFO]: VexB[local] logged in with entity id 4579 at (0.5, -60.0, 4.5)
+[21:36:36] [Server thread/INFO]: VexB joined the game
+[21:36:36] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:36] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:36] [Server thread/INFO]: [VexTeach] fight 106 armed eval=false
+[21:36:41] [Server thread/INFO]: VexA was slain by VexB
+[21:36:41] [Server thread/INFO]: [VexTeach] fight 106 winner=b recorded=12247
+[21:36:41] [Server thread/INFO]: VexA left the game
+[21:36:41] [Server thread/INFO]: VexB left the game
+[21:36:41] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:36:41] [Server thread/INFO]: VexA[local] logged in with entity id 4671 at (0.5, -60.0, 0.5)
+[21:36:41] [Server thread/INFO]: VexA joined the game
+[21:36:41] [Server thread/INFO]: VexB[local] logged in with entity id 4672 at (0.5, -60.0, 4.5)
+[21:36:41] [Server thread/INFO]: VexB joined the game
+[21:36:41] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:41] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:41] [Server thread/INFO]: [VexTeach] fight 107 armed eval=false
+[21:36:47] [Server thread/INFO]: VexA was slain by VexB
+[21:36:47] [Server thread/INFO]: [VexTeach] fight 107 winner=b recorded=12366
+[21:36:47] [Server thread/INFO]: VexA left the game
+[21:36:47] [Server thread/INFO]: VexB left the game
+[21:36:47] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:36:47] [Server thread/INFO]: VexA[local] logged in with entity id 4694 at (0.5, -60.0, 0.5)
+[21:36:47] [Server thread/INFO]: VexA joined the game
+[21:36:47] [Server thread/INFO]: VexB[local] logged in with entity id 4695 at (0.5, -60.0, 4.5)
+[21:36:47] [Server thread/INFO]: VexB joined the game
+[21:36:47] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:47] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:47] [Server thread/INFO]: [VexTeach] fight 108 armed eval=false
+[21:36:53] [Server thread/INFO]: VexA was slain by VexB
+[21:36:53] [Server thread/INFO]: [VexTeach] fight 108 winner=b recorded=12485
+[21:36:53] [Server thread/INFO]: VexA left the game
+[21:36:53] [Server thread/INFO]: VexB left the game
+[21:36:53] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:36:53] [Server thread/INFO]: VexA[local] logged in with entity id 4710 at (0.5, -60.0, 0.5)
+[21:36:53] [Server thread/INFO]: VexA joined the game
+[21:36:53] [Server thread/INFO]: VexB[local] logged in with entity id 4711 at (0.5, -60.0, 4.5)
+[21:36:53] [Server thread/INFO]: VexB joined the game
+[21:36:53] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:53] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:53] [Server thread/INFO]: [VexTeach] fight 109 armed eval=false
+[21:36:59] [Server thread/INFO]: VexB was slain by VexA
+[21:36:59] [Server thread/INFO]: [VexTeach] fight 109 winner=a recorded=12608
+[21:36:59] [Server thread/INFO]: VexA left the game
+[21:36:59] [Server thread/INFO]: VexB left the game
+[21:36:59] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:36:59] [Server thread/INFO]: VexA[local] logged in with entity id 4727 at (0.5, -60.0, 0.5)
+[21:36:59] [Server thread/INFO]: VexA joined the game
+[21:36:59] [Server thread/INFO]: VexB[local] logged in with entity id 4728 at (0.5, -60.0, 4.5)
+[21:36:59] [Server thread/INFO]: VexB joined the game
+[21:36:59] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:36:59] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:36:59] [Server thread/INFO]: [VexTeach] fight 110 armed eval=false
+[21:37:06] [Server thread/INFO]: VexB was slain by VexA
+[21:37:06] [Server thread/INFO]: [VexTeach] fight 110 winner=a recorded=12739
+[21:37:06] [Server thread/INFO]: VexA left the game
+[21:37:06] [Server thread/INFO]: VexB left the game
+[21:37:06] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:37:06] [Server thread/INFO]: VexA[local] logged in with entity id 4745 at (0.5, -60.0, 0.5)
+[21:37:06] [Server thread/INFO]: VexA joined the game
+[21:37:06] [Server thread/INFO]: VexB[local] logged in with entity id 4746 at (0.5, -60.0, 4.5)
+[21:37:06] [Server thread/INFO]: VexB joined the game
+[21:37:06] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:06] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:06] [Server thread/INFO]: [VexTeach] fight 111 armed eval=false
+[21:37:13] [Server thread/INFO]: VexB was slain by VexA
+[21:37:13] [Server thread/INFO]: [VexTeach] fight 111 winner=a recorded=12877
+[21:37:13] [Server thread/INFO]: VexA left the game
+[21:37:13] [Server thread/INFO]: VexB left the game
+[21:37:13] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:37:13] [Server thread/INFO]: VexA[local] logged in with entity id 4759 at (0.5, -60.0, 0.5)
+[21:37:13] [Server thread/INFO]: VexA joined the game
+[21:37:13] [Server thread/INFO]: VexB[local] logged in with entity id 4760 at (0.5, -60.0, 4.5)
+[21:37:13] [Server thread/INFO]: VexB joined the game
+[21:37:13] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:13] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:13] [Server thread/INFO]: [VexTeach] fight 112 armed eval=false
+[21:37:18] [Server thread/INFO]: VexB was slain by VexA
+[21:37:18] [Server thread/INFO]: [VexTeach] fight 112 winner=a recorded=12971
+[21:37:18] [Server thread/INFO]: VexA left the game
+[21:37:18] [Server thread/INFO]: VexB left the game
+[21:37:18] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:37:18] [Server thread/INFO]: VexA[local] logged in with entity id 4778 at (0.5, -60.0, 0.5)
+[21:37:18] [Server thread/INFO]: VexA joined the game
+[21:37:18] [Server thread/INFO]: VexB[local] logged in with entity id 4779 at (0.5, -60.0, 4.5)
+[21:37:18] [Server thread/INFO]: VexB joined the game
+[21:37:18] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:18] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:18] [Server thread/INFO]: [VexTeach] fight 113 armed eval=false
+[21:37:22] [Server thread/INFO]: VexA was slain by VexB
+[21:37:22] [Server thread/INFO]: [VexTeach] fight 113 winner=b recorded=13062
+[21:37:22] [Server thread/INFO]: VexA left the game
+[21:37:22] [Server thread/INFO]: VexB left the game
+[21:37:22] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:37:22] [Server thread/INFO]: VexA[local] logged in with entity id 4793 at (0.5, -60.0, 0.5)
+[21:37:22] [Server thread/INFO]: VexA joined the game
+[21:37:22] [Server thread/INFO]: VexB[local] logged in with entity id 4794 at (0.5, -60.0, 4.5)
+[21:37:22] [Server thread/INFO]: VexB joined the game
+[21:37:22] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:22] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:22] [Server thread/INFO]: [VexTeach] fight 114 armed eval=false
+[21:37:28] [Server thread/INFO]: VexB was slain by VexA
+[21:37:28] [Server thread/INFO]: [VexTeach] fight 114 winner=a recorded=13182
+[21:37:28] [Server thread/INFO]: VexA left the game
+[21:37:28] [Server thread/INFO]: VexB left the game
+[21:37:28] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:37:28] [Server thread/INFO]: VexA[local] logged in with entity id 4814 at (0.5, -60.0, 0.5)
+[21:37:28] [Server thread/INFO]: VexA joined the game
+[21:37:28] [Server thread/INFO]: VexB[local] logged in with entity id 4815 at (0.5, -60.0, 4.5)
+[21:37:28] [Server thread/INFO]: VexB joined the game
+[21:37:28] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:28] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:28] [Server thread/INFO]: [VexTeach] fight 115 armed eval=false
+[21:37:33] [Server thread/INFO]: VexA was slain by VexB
+[21:37:33] [Server thread/INFO]: [VexTeach] fight 115 winner=b recorded=13281
+[21:37:33] [Server thread/INFO]: VexA left the game
+[21:37:33] [Server thread/INFO]: VexB left the game
+[21:37:33] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:37:33] [Server thread/INFO]: VexA[local] logged in with entity id 4896 at (0.5, -60.0, 0.5)
+[21:37:33] [Server thread/INFO]: VexA joined the game
+[21:37:33] [Server thread/INFO]: VexB[local] logged in with entity id 4897 at (0.5, -60.0, 4.5)
+[21:37:33] [Server thread/INFO]: VexB joined the game
+[21:37:33] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:33] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:33] [Server thread/INFO]: [VexTeach] fight 116 armed eval=false
+[21:37:40] [Server thread/INFO]: VexB was slain by VexA
+[21:37:40] [Server thread/INFO]: [VexTeach] fight 116 winner=a recorded=13407
+[21:37:40] [Server thread/INFO]: VexA left the game
+[21:37:40] [Server thread/INFO]: VexB left the game
+[21:37:40] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:37:40] [Server thread/INFO]: VexA[local] logged in with entity id 4913 at (0.5, -60.0, 0.5)
+[21:37:40] [Server thread/INFO]: VexA joined the game
+[21:37:40] [Server thread/INFO]: VexB[local] logged in with entity id 4914 at (0.5, -60.0, 4.5)
+[21:37:40] [Server thread/INFO]: VexB joined the game
+[21:37:40] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:40] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:40] [Server thread/INFO]: [VexTeach] fight 117 armed eval=false
+[21:37:44] [Server thread/INFO]: VexB was slain by VexA
+[21:37:44] [Server thread/INFO]: [VexTeach] fight 117 winner=a recorded=13492
+[21:37:44] [Server thread/INFO]: VexA left the game
+[21:37:44] [Server thread/INFO]: VexB left the game
+[21:37:44] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:37:44] [Server thread/INFO]: VexA[local] logged in with entity id 4927 at (0.5, -60.0, 0.5)
+[21:37:44] [Server thread/INFO]: VexA joined the game
+[21:37:44] [Server thread/INFO]: VexB[local] logged in with entity id 4928 at (0.5, -60.0, 4.5)
+[21:37:44] [Server thread/INFO]: VexB joined the game
+[21:37:44] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:44] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:44] [Server thread/INFO]: [VexTeach] fight 118 armed eval=false
+[21:37:50] [Server thread/INFO]: VexB was slain by VexA
+[21:37:50] [Server thread/INFO]: [VexTeach] fight 118 winner=a recorded=13607
+[21:37:50] [Server thread/INFO]: VexA left the game
+[21:37:50] [Server thread/INFO]: VexB left the game
+[21:37:50] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:37:50] [Server thread/INFO]: VexA[local] logged in with entity id 5009 at (0.5, -60.0, 0.5)
+[21:37:50] [Server thread/INFO]: VexA joined the game
+[21:37:50] [Server thread/INFO]: VexB[local] logged in with entity id 5010 at (0.5, -60.0, 4.5)
+[21:37:50] [Server thread/INFO]: VexB joined the game
+[21:37:50] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:50] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:50] [Server thread/INFO]: [VexTeach] fight 119 armed eval=false
+[21:37:54] [Server thread/INFO]: VexB was slain by VexA
+[21:37:54] [Server thread/INFO]: [VexTeach] fight 119 winner=a recorded=13691
+[21:37:54] [Server thread/INFO]: VexA left the game
+[21:37:54] [Server thread/INFO]: VexB left the game
+[21:37:54] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:37:54] [Server thread/INFO]: VexA[local] logged in with entity id 5092 at (0.5, -60.0, 0.5)
+[21:37:54] [Server thread/INFO]: VexA joined the game
+[21:37:54] [Server thread/INFO]: VexB[local] logged in with entity id 5093 at (0.5, -60.0, 4.5)
+[21:37:54] [Server thread/INFO]: VexB joined the game
+[21:37:54] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:37:54] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:37:54] [Server thread/INFO]: [VexTeach] fight 120 armed eval=false
+[21:38:01] [Server thread/INFO]: VexB was slain by VexA
+[21:38:01] [Server thread/INFO]: [VexTeach] fight 120 winner=a recorded=13820
+[21:38:01] [Server thread/INFO]: VexA left the game
+[21:38:01] [Server thread/INFO]: VexB left the game
+[21:38:01] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:38:01] [Server thread/INFO]: VexA[local] logged in with entity id 5111 at (0.5, -60.0, 0.5)
+[21:38:01] [Server thread/INFO]: VexA joined the game
+[21:38:01] [Server thread/INFO]: VexB[local] logged in with entity id 5112 at (0.5, -60.0, 4.5)
+[21:38:01] [Server thread/INFO]: VexB joined the game
+[21:38:01] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:01] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:01] [Server thread/INFO]: [VexTeach] fight 121 armed eval=false
+[21:38:07] [Server thread/INFO]: VexB was slain by VexA
+[21:38:07] [Server thread/INFO]: [VexTeach] fight 121 winner=a recorded=13950
+[21:38:07] [Server thread/INFO]: VexA left the game
+[21:38:07] [Server thread/INFO]: VexB left the game
+[21:38:07] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:38:07] [Server thread/INFO]: VexA[local] logged in with entity id 5127 at (0.5, -60.0, 0.5)
+[21:38:07] [Server thread/INFO]: VexA joined the game
+[21:38:07] [Server thread/INFO]: VexB[local] logged in with entity id 5128 at (0.5, -60.0, 4.5)
+[21:38:07] [Server thread/INFO]: VexB joined the game
+[21:38:07] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:07] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:07] [Server thread/INFO]: [VexTeach] fight 122 armed eval=false
+[21:38:13] [Server thread/INFO]: VexB was slain by VexA
+[21:38:13] [Server thread/INFO]: [VexTeach] fight 122 winner=a recorded=14052
+[21:38:13] [Server thread/INFO]: VexA left the game
+[21:38:13] [Server thread/INFO]: VexB left the game
+[21:38:13] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:38:13] [Server thread/INFO]: VexA[local] logged in with entity id 5146 at (0.5, -60.0, 0.5)
+[21:38:13] [Server thread/INFO]: VexA joined the game
+[21:38:13] [Server thread/INFO]: VexB[local] logged in with entity id 5147 at (0.5, -60.0, 4.5)
+[21:38:13] [Server thread/INFO]: VexB joined the game
+[21:38:13] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:13] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:13] [Server thread/INFO]: [VexTeach] fight 123 armed eval=false
+[21:38:19] [Server thread/INFO]: VexB was slain by VexA
+[21:38:19] [Server thread/INFO]: [VexTeach] fight 123 winner=a recorded=14176
+[21:38:19] [Server thread/INFO]: VexA left the game
+[21:38:19] [Server thread/INFO]: VexB left the game
+[21:38:19] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:38:19] [Server thread/INFO]: VexA[local] logged in with entity id 5160 at (0.5, -60.0, 0.5)
+[21:38:19] [Server thread/INFO]: VexA joined the game
+[21:38:19] [Server thread/INFO]: VexB[local] logged in with entity id 5161 at (0.5, -60.0, 4.5)
+[21:38:19] [Server thread/INFO]: VexB joined the game
+[21:38:19] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:19] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:19] [Server thread/INFO]: [VexTeach] fight 124 armed eval=false
+[21:38:22] [Server thread/INFO]: VexB was slain by VexA
+[21:38:22] [Server thread/INFO]: [VexTeach] fight 124 winner=a recorded=14246
+[21:38:22] [Server thread/INFO]: VexA left the game
+[21:38:22] [Server thread/INFO]: VexB left the game
+[21:38:23] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:38:23] [Server thread/INFO]: VexA[local] logged in with entity id 5174 at (0.5, -60.0, 0.5)
+[21:38:23] [Server thread/INFO]: VexA joined the game
+[21:38:23] [Server thread/INFO]: VexB[local] logged in with entity id 5175 at (0.5, -60.0, 4.5)
+[21:38:23] [Server thread/INFO]: VexB joined the game
+[21:38:23] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:23] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:23] [Server thread/INFO]: [VexTeach] fight 125 armed eval=false
+[21:38:27] [Server thread/INFO]: VexA was slain by VexB
+[21:38:27] [Server thread/INFO]: [VexTeach] fight 125 winner=b recorded=14339
+[21:38:27] [Server thread/INFO]: VexA left the game
+[21:38:27] [Server thread/INFO]: VexB left the game
+[21:38:27] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:38:27] [Server thread/INFO]: VexA[local] logged in with entity id 5197 at (0.5, -60.0, 0.5)
+[21:38:27] [Server thread/INFO]: VexA joined the game
+[21:38:27] [Server thread/INFO]: VexB[local] logged in with entity id 5198 at (0.5, -60.0, 4.5)
+[21:38:27] [Server thread/INFO]: VexB joined the game
+[21:38:27] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:27] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:27] [Server thread/INFO]: [VexTeach] fight 126 armed eval=false
+[21:38:34] [Server thread/INFO]: VexB was slain by VexA
+[21:38:34] [Server thread/INFO]: [VexTeach] fight 126 winner=a recorded=14475
+[21:38:34] [Server thread/INFO]: VexA left the game
+[21:38:34] [Server thread/INFO]: VexB left the game
+[21:38:34] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:38:34] [Server thread/INFO]: VexA[local] logged in with entity id 5211 at (0.5, -60.0, 0.5)
+[21:38:34] [Server thread/INFO]: VexA joined the game
+[21:38:34] [Server thread/INFO]: VexB[local] logged in with entity id 5212 at (0.5, -60.0, 4.5)
+[21:38:34] [Server thread/INFO]: VexB joined the game
+[21:38:34] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:34] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:34] [Server thread/INFO]: [VexTeach] fight 127 armed eval=false
+[21:38:41] [Server thread/INFO]: VexA was slain by VexB
+[21:38:41] [Server thread/INFO]: [VexTeach] fight 127 winner=b recorded=14603
+[21:38:41] [Server thread/INFO]: VexA left the game
+[21:38:41] [Server thread/INFO]: VexB left the game
+[21:38:41] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:38:41] [Server thread/INFO]: VexA[local] logged in with entity id 5291 at (0.5, -60.0, 0.5)
+[21:38:41] [Server thread/INFO]: VexA joined the game
+[21:38:41] [Server thread/INFO]: VexB[local] logged in with entity id 5292 at (0.5, -60.0, 4.5)
+[21:38:41] [Server thread/INFO]: VexB joined the game
+[21:38:41] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:41] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:41] [Server thread/INFO]: [VexTeach] fight 128 armed eval=false
+[21:38:47] [Server thread/INFO]: VexB was slain by VexA
+[21:38:47] [Server thread/INFO]: [VexTeach] fight 128 winner=a recorded=14730
+[21:38:47] [Server thread/INFO]: VexA left the game
+[21:38:47] [Server thread/INFO]: VexB left the game
+[21:38:47] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:38:47] [Server thread/INFO]: VexA[local] logged in with entity id 5309 at (0.5, -60.0, 0.5)
+[21:38:47] [Server thread/INFO]: VexA joined the game
+[21:38:47] [Server thread/INFO]: VexB[local] logged in with entity id 5310 at (0.5, -60.0, 4.5)
+[21:38:47] [Server thread/INFO]: VexB joined the game
+[21:38:47] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:47] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:47] [Server thread/INFO]: [VexTeach] fight 129 armed eval=false
+[21:38:55] [Server thread/INFO]: VexA was slain by VexB
+[21:38:55] [Server thread/INFO]: [VexTeach] fight 129 winner=b recorded=14884
+[21:38:55] [Server thread/INFO]: VexA left the game
+[21:38:55] [Server thread/INFO]: VexB left the game
+[21:38:55] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:38:55] [Server thread/INFO]: VexA[local] logged in with entity id 5398 at (0.5, -60.0, 0.5)
+[21:38:55] [Server thread/INFO]: VexA joined the game
+[21:38:55] [Server thread/INFO]: VexB[local] logged in with entity id 5399 at (0.5, -60.0, 4.5)
+[21:38:55] [Server thread/INFO]: VexB joined the game
+[21:38:55] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:38:55] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:38:55] [Server thread/INFO]: [VexTeach] fight 130 armed eval=false
+[21:39:00] [Server thread/INFO]: VexA was slain by VexB
+[21:39:00] [Server thread/INFO]: [VexTeach] fight 130 winner=b recorded=14994
+[21:39:00] [Server thread/INFO]: VexA left the game
+[21:39:00] [Server thread/INFO]: VexB left the game
+[21:39:00] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:39:01] [Server thread/INFO]: VexA[local] logged in with entity id 5411 at (0.5, -60.0, 0.5)
+[21:39:01] [Server thread/INFO]: VexA joined the game
+[21:39:01] [Server thread/INFO]: VexB[local] logged in with entity id 5412 at (0.5, -60.0, 4.5)
+[21:39:01] [Server thread/INFO]: VexB joined the game
+[21:39:01] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:01] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:01] [Server thread/INFO]: [VexTeach] fight 131 armed eval=false
+[21:39:07] [Server thread/INFO]: VexB was slain by VexA
+[21:39:07] [Server thread/INFO]: [VexTeach] fight 131 winner=a recorded=15114
+[21:39:07] [Server thread/INFO]: VexA left the game
+[21:39:07] [Server thread/INFO]: VexB left the game
+[21:39:07] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:39:07] [Server thread/INFO]: VexA[local] logged in with entity id 5494 at (0.5, -60.0, 0.5)
+[21:39:07] [Server thread/INFO]: VexA joined the game
+[21:39:07] [Server thread/INFO]: VexB[local] logged in with entity id 5495 at (0.5, -60.0, 4.5)
+[21:39:07] [Server thread/INFO]: VexB joined the game
+[21:39:07] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:07] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:07] [Server thread/INFO]: [VexTeach] fight 132 armed eval=false
+[21:39:12] [Server thread/INFO]: VexA was slain by VexB
+[21:39:12] [Server thread/INFO]: [VexTeach] fight 132 winner=b recorded=15226
+[21:39:12] [Server thread/INFO]: VexA left the game
+[21:39:12] [Server thread/INFO]: VexB left the game
+[21:39:12] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:39:12] [Server thread/INFO]: VexA[local] logged in with entity id 5579 at (0.5, -60.0, 0.5)
+[21:39:12] [Server thread/INFO]: VexA joined the game
+[21:39:12] [Server thread/INFO]: VexB[local] logged in with entity id 5580 at (0.5, -60.0, 4.5)
+[21:39:12] [Server thread/INFO]: VexB joined the game
+[21:39:12] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:12] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:12] [Server thread/INFO]: [VexTeach] fight 133 armed eval=false
+[21:39:20] [Server thread/INFO]: VexB was slain by VexA
+[21:39:20] [Server thread/INFO]: [VexTeach] fight 133 winner=a recorded=15374
+[21:39:20] [Server thread/INFO]: VexA left the game
+[21:39:20] [Server thread/INFO]: VexB left the game
+[21:39:20] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:39:20] [Server thread/INFO]: VexA[local] logged in with entity id 5593 at (0.5, -60.0, 0.5)
+[21:39:20] [Server thread/INFO]: VexA joined the game
+[21:39:20] [Server thread/INFO]: VexB[local] logged in with entity id 5594 at (0.5, -60.0, 4.5)
+[21:39:20] [Server thread/INFO]: VexB joined the game
+[21:39:20] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:20] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:20] [Server thread/INFO]: [VexTeach] fight 134 armed eval=false
+[21:39:25] [Server thread/INFO]: VexA was slain by VexB
+[21:39:25] [Server thread/INFO]: [VexTeach] fight 134 winner=b recorded=15479
+[21:39:25] [Server thread/INFO]: VexA left the game
+[21:39:25] [Server thread/INFO]: VexB left the game
+[21:39:25] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:39:25] [Server thread/INFO]: VexA[local] logged in with entity id 5676 at (0.5, -60.0, 0.5)
+[21:39:25] [Server thread/INFO]: VexA joined the game
+[21:39:25] [Server thread/INFO]: VexB[local] logged in with entity id 5677 at (0.5, -60.0, 4.5)
+[21:39:25] [Server thread/INFO]: VexB joined the game
+[21:39:25] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:25] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:25] [Server thread/INFO]: [VexTeach] fight 135 armed eval=false
+[21:39:31] [Server thread/INFO]: VexA was slain by VexB
+[21:39:31] [Server thread/INFO]: [VexTeach] fight 135 winner=b recorded=15588
+[21:39:31] [Server thread/INFO]: VexA left the game
+[21:39:31] [Server thread/INFO]: VexB left the game
+[21:39:31] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:39:31] [Server thread/INFO]: VexA[local] logged in with entity id 5758 at (0.5, -60.0, 0.5)
+[21:39:31] [Server thread/INFO]: VexA joined the game
+[21:39:31] [Server thread/INFO]: VexB[local] logged in with entity id 5759 at (0.5, -60.0, 4.5)
+[21:39:31] [Server thread/INFO]: VexB joined the game
+[21:39:31] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:31] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:31] [Server thread/INFO]: [VexTeach] fight 136 armed eval=false
+[21:39:37] [Server thread/INFO]: VexA was slain by VexB
+[21:39:37] [Server thread/INFO]: [VexTeach] fight 136 winner=b recorded=15710
+[21:39:37] [Server thread/INFO]: VexA left the game
+[21:39:37] [Server thread/INFO]: VexB left the game
+[21:39:37] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:39:37] [Server thread/INFO]: VexA[local] logged in with entity id 5843 at (0.5, -60.0, 0.5)
+[21:39:37] [Server thread/INFO]: VexA joined the game
+[21:39:37] [Server thread/INFO]: VexB[local] logged in with entity id 5844 at (0.5, -60.0, 4.5)
+[21:39:37] [Server thread/INFO]: VexB joined the game
+[21:39:37] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:37] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:37] [Server thread/INFO]: [VexTeach] fight 137 armed eval=false
+[21:39:43] [Server thread/INFO]: VexA was slain by VexB
+[21:39:43] [Server thread/INFO]: [VexTeach] fight 137 winner=b recorded=15836
+[21:39:43] [Server thread/INFO]: VexA left the game
+[21:39:43] [Server thread/INFO]: VexB left the game
+[21:39:43] [Server thread/INFO]: [VexBot] 'VexA' respawned in place (botleaveondeath off).
+[21:39:43] [Server thread/INFO]: VexA[local] logged in with entity id 5927 at (0.5, -60.0, 0.5)
+[21:39:43] [Server thread/INFO]: VexA joined the game
+[21:39:43] [Server thread/INFO]: VexB[local] logged in with entity id 5928 at (0.5, -60.0, 4.5)
+[21:39:43] [Server thread/INFO]: VexB joined the game
+[21:39:43] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:43] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:43] [Server thread/INFO]: [VexTeach] fight 138 armed eval=false
+[21:39:50] [Server thread/INFO]: VexB was slain by VexA
+[21:39:50] [Server thread/INFO]: [VexTeach] fight 138 winner=a recorded=15963
+[21:39:50] [Server thread/INFO]: VexA left the game
+[21:39:50] [Server thread/INFO]: VexB left the game
+[21:39:50] [Server thread/INFO]: [VexBot] 'VexB' respawned in place (botleaveondeath off).
+[21:39:50] [Server thread/INFO]: VexA[local] logged in with entity id 5941 at (0.5, -60.0, 0.5)
+[21:39:50] [Server thread/INFO]: VexA joined the game
+[21:39:50] [Server thread/INFO]: VexB[local] logged in with entity id 5942 at (0.5, -60.0, 4.5)
+[21:39:50] [Server thread/INFO]: VexB joined the game
+[21:39:50] [Server thread/INFO]: [VexBot] 'VexA' spawned at (0.5, -60.0, 0.5) — AI warmup started.
+[21:39:50] [Server thread/INFO]: [VexBot] 'VexB' spawned at (0.5, -60.0, 4.5) — AI warmup started.
+[21:39:50] [Server thread/INFO]: [VexTeach] fight 139 armed eval=false
+[21:39:52] [Server thread/INFO]: [VexTeach] fight 139 winner=timeout recorded=16000
+[21:39:52] [Server thread/INFO]: VexA left the game
+[21:39:52] [Server thread/INFO]: VexB left the game
+[21:39:52] [Server thread/INFO]: [VexTeach] done winner=timeout fights=139 ticks=16000 swings=649 inputAbs=12083.083 clicks=0

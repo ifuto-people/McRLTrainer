@@ -36,7 +36,7 @@ public final class CombatActions {
         float sideways = moveX > 0 ? 1.0f : moveX < 0 ? -1.0f : 0.0f;
         float forward = moveZ > 0 ? 1.0f : moveZ < 0 ? -1.0f : 0.0f;
         self.input(sideways, forward, jump, false);
-        self.player().setSprinting(forward > 0.0f);
+        self.player().setSprinting(self.noteForward(forward));
         self.commitPose();
         if (!lmb || !motor.canClick(tick)) {
             return false;

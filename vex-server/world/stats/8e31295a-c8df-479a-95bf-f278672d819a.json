@@ -1,0 +1,9 @@
+{
+  "stats": {
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 0,
+      "minecraft:time_since_death": 0
+    }
+  },
+  "DataVersion": 4671
+}

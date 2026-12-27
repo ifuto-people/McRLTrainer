@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "trainer" / "src"))
 from trainer.engine_connector import RconClient
 
-ENGINE_RUN = ROOT / "engine" / "run"
+ENGINE_RUN = ROOT / "engine" / "run" / "run"
 OUT = ROOT / "runs" / "sword_v1" / "imitation_transitions.jsonl"
 
 
@@ -29,6 +29,7 @@ def main() -> None:
     batches = int(sys.argv[1]) if len(sys.argv) > 1 else 4
     ticks = int(sys.argv[2]) if len(sys.argv) > 2 else 800
     arenas = int(sys.argv[3]) if len(sys.argv) > 3 else 8
+    command = sys.argv[4] if len(sys.argv) > 4 else "imitate"
     rcon = RconClient("127.0.0.1", 25575, "envmod")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     if OUT.exists():
@@ -37,7 +38,7 @@ def main() -> None:
         done = ENGINE_RUN / "rollout_done.txt"
         if done.exists():
             done.unlink()
-        print(rcon.command(f"envmod imitate {ticks} {arenas}"))
+        print(rcon.command(f"envmod {command} {ticks} {arenas}"))
         if not wait_done(max(ticks / 4.0, 40)):
             raise SystemExit(f"imitation batch {batch} did not finish")
         src = ENGINE_RUN / "env_transitions.jsonl"
@@ -45,7 +46,7 @@ def main() -> None:
         with OUT.open("a", encoding="utf-8") as handle:
             handle.write(text)
         results = ENGINE_RUN / "selfplay_results.jsonl"
-        wins = {"learner": 0, "opponent": 0, "timeout": 0}
+        wins = {"learner": 0, "opponent": 0, "draw": 0, "timeout": 0}
         dealt = 0.0
         for line in results.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)

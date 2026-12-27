@@ -48,7 +48,9 @@ public final class ObsLayout {
     public static final int ENEMY_LAST_DY = 143;
     public static final int ENEMY_LAST_DZ = 144;
     public static final int ENEMY_LAST_AGE = 145;
-    // 146..191 reserved
+    // 146..163 fight analysis: confidence, recent strafe/close/trend, predicted strafe/close/distance,
+    // prediction errors, accuracy, exchange, combo, hits taken, surprise, sprint, airborne, quiet time.
+    // 164..191 reserved
 
     // ── Terrain block: offset 192, capacity 128 ──
     public static final int TERRAIN_HEIGHTS = 192;    // 7x7 = 49 → 192..240

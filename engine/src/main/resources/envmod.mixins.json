@@ -6,7 +6,8 @@
     "CommandManagerMixin",
     "MinecraftServerTickGateMixin",
     "LivingEntityAttackCooldownAccessor",
-    "VirtualPlayerMovementMixin"
+    "VirtualPlayerMovementMixin",
+    "VirtualPlayerTeleportMixin"
   ],
   "injectors": {
     "defaultRequire": 1
