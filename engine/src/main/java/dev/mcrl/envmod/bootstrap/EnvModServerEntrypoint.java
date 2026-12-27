@@ -15,5 +15,7 @@ public final class EnvModServerEntrypoint implements DedicatedServerModInitializ
     @Override
     public void onInitializeServer() {
         LOGGER.info("[EnvMod] boot: Minecraft 1.21.1, vanilla combat, local-only training env");
+        java.nio.file.Path gameDir = net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir();
+        dev.mcrl.envmod.perf.HardwareProbe.probeAndRecord(gameDir);
     }
 }

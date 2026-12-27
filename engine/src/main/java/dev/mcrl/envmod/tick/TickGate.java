@@ -15,12 +15,21 @@ public final class TickGate {
     private static long targetTicks;
     private static long countedTicks;
     private static Runnable onDone;
+    private static Runnable perTickTask;
 
     private TickGate() {
     }
 
     public static boolean unthrottled() {
         return unthrottled;
+    }
+
+    public static void setUnthrottled(boolean value) {
+        unthrottled = value;
+    }
+
+    public static void setPerTickTask(Runnable task) {
+        perTickTask = task;
     }
 
     /** Starts an unthrottled benchmark window; {@code onDone} runs on the server thread at the end. */
@@ -36,6 +45,10 @@ public final class TickGate {
 
     /** Called from the tick-boundary mixin on the server thread. */
     public static void onTick() {
+        Runnable task = perTickTask;
+        if (task != null) {
+            task.run();
+        }
         if (!unthrottled) {
             return;
         }

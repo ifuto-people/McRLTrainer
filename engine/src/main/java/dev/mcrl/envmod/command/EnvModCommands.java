@@ -34,7 +34,15 @@ public final class EnvModCommands {
                 .then(CommandManager.argument("ticks", IntegerArgumentType.integer(1, 200000))
                     .executes(context -> runBenchmark(
                         context.getSource(),
-                        IntegerArgumentType.getInteger(context, "ticks"))))));
+                        IntegerArgumentType.getInteger(context, "ticks")))))
+            .then(CommandManager.literal("determinism")
+                .then(CommandManager.argument("ticks", IntegerArgumentType.integer(100, 100000))
+                    .executes(context -> {
+                        dev.mcrl.envmod.env.DeterminismRun.start(
+                            context.getSource(),
+                            IntegerArgumentType.getInteger(context, "ticks"));
+                        return 1;
+                    }))));
     }
 
     private static int runBenchmark(ServerCommandSource source, int ticks) {
@@ -75,6 +83,11 @@ public final class EnvModCommands {
         // stays 100% vanilla (damage/knockback/cooldown all come from PlayerEntity.attack).
         a.player().joinInvulnerabilityTicks = 0;
         b.player().joinInvulnerabilityTicks = 0;
+        // Vanilla seeds each entity's physics RNG from wall-clock nanotime, which breaks
+        // same-seed determinism. Virtual players get fixed seeds instead — env setup,
+        // not a combat change (all combat resolution stays vanilla).
+        a.player().random = net.minecraft.util.math.random.Random.create(0xA11CE);
+        b.player().random = net.minecraft.util.math.random.Random.create(0xB0B5E);
 
         EnvModServerEntrypoint.LOGGER.info("[EnvMod] demo start: {} virtual ticks, A={} B={}",
             ticks, a.player().getPos(), b.player().getPos());
