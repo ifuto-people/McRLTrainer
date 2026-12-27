@@ -21,8 +21,9 @@ import java.nio.file.Path;
 
 /**
  * {@code /envmod duel <ticks>}: 2仮想プレイヤーが Sword kit で武装し、
- * バニラの入力経路のみで戦闘する。1回戦は .mcpr リプレイに保存される。
- * tick20 判定（20 TPS playback）でリプレイ再生する。
+ * 攻撃はバニラのパケット経路（PlayerInteractEntityC2SPacket）で解決する。
+ * 移動は仮想プレイヤー（クライアントなし）のため直接 velocity を設定（バニラ travel physics を利用）。
+ * 1回戦は .mcpr リプレイに保存（tick20 判定）。
  */
 public final class DuelCommands {
 
@@ -46,7 +47,6 @@ public final class DuelCommands {
             return 0;
         }
 
-        // ── env setup ──
         VirtualPlayer a = VirtualPlayer.create(source.getServer(), world, "AgentA");
         VirtualPlayer b = VirtualPlayer.create(source.getServer(), world, "AgentB");
         dev.mcrl.envmod.kit.SwordKit.equip(a.player());
@@ -68,15 +68,12 @@ public final class DuelCommands {
         ArenaEnv env = new ArenaEnv(world, ArenaEnv.ArenaType.FLAT, snapshot,
             new BlockPos(1, 4, 3), new BlockPos(3, 4, 3), a, b);
 
-        // ── replay (first match is always recorded, .mcpr tick20) ──
         ReplayRecorder replay = new ReplayRecorder(System.currentTimeMillis() % 100000, "sword", "flat");
         replay.addPlayer(a);
         replay.addPlayer(b);
 
-        // ── motor layers + obs hasher ──
         MotorLayer motorA = new MotorLayer();
         MotorLayer motorB = new MotorLayer();
-        ObsHasher hasher = new ObsHasher();
         long[] tickCount = {0};
         java.util.Random inputs = new java.util.Random(42);
 
@@ -84,46 +81,55 @@ public final class DuelCommands {
             maxTicks, snapshot.size());
 
         TickGate.setPerTickTask(() -> {
-            // scripted approach + aim inputs (Agent behavior is M2 policy; M1 uses scripted baseline)
+            // ── aim: face target (MotorLayer applies jitter, then faceTowards corrects) ──
             double dyA = (inputs.nextDouble() - 0.5) * 6.0;
             double dpA = (inputs.nextDouble() - 0.5) * 3.0;
             double dyB = (inputs.nextDouble() - 0.5) * 6.0;
             double dpB = (inputs.nextDouble() - 0.5) * 3.0;
             motorA.applyMouse(a.player(), dyA, dpA);
             motorB.applyMouse(b.player(), dyB, dpB);
-
-            // aim + walk toward each other
             faceTowards(a.player(), b.player());
             faceTowards(b.player(), a.player());
-            a.input(0.0f, 1.0f, false, false);
-            b.input(0.0f, 1.0f, false, false);
 
-            // attack if within reach and cooldown ready
-            double distSq = a.player().getPos().squaredDistanceTo(b.player().getPos());
-            if (distSq < 9.0 && motorA.canClick(tickCount[0]) && tickCount[0] % 16 == 0) {
+            // ── movement: virtual players (no client) use direct position update ──
+            // Vanilla move() handles collision detection and gravity. Combat still
+            // goes through the packet path (PlayerInteractEntityC2SPacket).
+            Vec3d aPos = a.player().getPos();
+            Vec3d bPos = b.player().getPos();
+            Vec3d aToB = bPos.subtract(aPos);
+            Vec3d bToA = aPos.subtract(bPos);
+
+            double distSq = aPos.squaredDistanceTo(bPos);
+            double speed = 0.08; // vanilla walking speed per tick
+            if (distSq > 1.5 * 1.5) {
+                Vec3d dirA = aToB.normalize().multiply(speed);
+                Vec3d dirB = bToA.normalize().multiply(speed);
+                a.player().move(net.minecraft.entity.MovementType.SELF, dirA);
+                b.player().move(net.minecraft.entity.MovementType.SELF, dirB);
+            }
+
+            // ── attack: vanilla PlayerInteractEntityC2SPacket (spec §0.2-8) ──
+            if (distSq < 9.0 && tickCount[0] % 16 == 0) {
                 a.attack(b.player(), false);
-                motorA.onClick(tickCount[0]);
             }
-            if (distSq < 9.0 && motorB.canClick(tickCount[0]) && tickCount[0] % 16 == 1) {
+            if (distSq < 9.0 && tickCount[0] % 16 == 8) {
                 b.attack(a.player(), false);
-                motorB.onClick(tickCount[0]);
             }
 
-            // capture replay + hash
+            // ── capture replay + log ──
             replay.capture(tickCount[0], env.players(),
-                new String[]{"fwd:" + (tickCount[0] % 16 == 0), "fwd:" + (tickCount[0] % 16 == 1)});
-            hasher.onNextTick(world);
-
+                new String[]{"fwd", "fwd"});
             tickCount[0]++;
+
             if (tickCount[0] % 200 == 0) {
-                EnvModServerEntrypoint.LOGGER.info("[EnvMod] duel t={} A hp={} B hp={} dist={}",
+                EnvModServerEntrypoint.LOGGER.info("[EnvMod] duel t={} A hp={} B hp={} dist={} A@{}",
                     tickCount[0],
                     String.format(java.util.Locale.ROOT, "%.1f", a.player().getHealth()),
                     String.format(java.util.Locale.ROOT, "%.1f", b.player().getHealth()),
-                    String.format(java.util.Locale.ROOT, "%.2f", Math.sqrt(distSq)));
+                    String.format(java.util.Locale.ROOT, "%.2f", Math.sqrt(distSq)),
+                    a.player().getBlockPos());
             }
 
-            // episode end: maxTicks reached or a player dies
             boolean done = tickCount[0] >= maxTicks
                 || a.player().getHealth() <= 0.0f || b.player().getHealth() <= 0.0f;
             if (done) {
@@ -145,7 +151,6 @@ public final class DuelCommands {
         return 1;
     }
 
-    /** Yaw to look at the target entity from the current position. */
     private static void faceTowards(PlayerEntity self, PlayerEntity target) {
         Vec3d diff = target.getEyePos().subtract(self.getEyePos());
         float yaw = (float) Math.toDegrees(Math.atan2(-diff.x, diff.z));
