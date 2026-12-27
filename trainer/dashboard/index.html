@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>McRLTrainer Dashboard</title>
+<title>McRLTrainer — Sword PPO</title>
 <style>
 :root{--bg:#16181b;--card:#1f2226;--fg:#e6e8eb;--sub:#9aa3ad;--line:#353a40;--ac:#8ab4f8;--ok:#6dd58c;--wn:#f5bd4f;--ng:#f2b8b5}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--fg);font:14px/1.6 monospace;display:flex;min-height:100vh}
 nav{width:180px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:12px 8px}
 nav b{display:block;padding:0 8px 10px;color:var(--ac)}
-nav a{display:block;padding:6px 8px;color:var(--fg);text-decoration:none;border-radius:4px}
-nav a:hover,nav a[aria-current]{background:var(--ac);color:var(--bg)}
-main{flex:1;min-width:0;padding:16px}
+nav a{display:block;padding:6px 8px;color:var(--fg);text-decoration:none;border-radius:4px;cursor:pointer}
+nav a:hover,nav a.on{background:var(--ac);color:var(--bg)}
+main{flex:1;min-width:0;padding:16px;overflow-y:auto;max-height:100vh}
 h1{font-size:18px;margin-bottom:12px;color:var(--ac)}
 h2{font-size:13px;margin:12px 0 6px;color:var(--sub)}
 .g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:10px}
@@ -22,56 +22,89 @@ td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}
 th{color:var(--sub);font-weight:400;font-size:12px}
 .ok{color:var(--ok)}.wn{color:var(--wn)}.ng{color:var(--ng)}.ac{color:var(--ac)}
 .milestone{background:var(--card);border:1px solid var(--ac);border-radius:4px;padding:8px 12px;margin:4px 0}
-.milestone .icon{color:var(--ac);font-weight:bold;margin-right:6px}
+.milestone .star{color:var(--ac);font-weight:bold;margin-right:6px;font-size:16px}
 .big{font-size:22px;font-weight:bold;display:block}
 .sub{color:var(--sub);font-size:12px;display:block}
+button{font:inherit;padding:6px 16px;margin:4px;background:var(--card);color:var(--fg);border:1px solid var(--ac);border-radius:4px;cursor:pointer}
+button:hover{background:var(--ac);color:var(--bg)}
+button.danger{border-color:var(--ng);color:var(--ng)}
+button.danger:hover{background:var(--ng);color:var(--bg)}
+pre{font-size:12px;white-space:pre-wrap;word-break:break-all}
 </style></head><body>
 <nav><b>McRLTrainer</b>
-<a href="#" onclick="show('overview');return false">Overview</a>
-<a href="#" onclick="show('milestones');return false">Milestones ★</a>
-<a href="#" onclick="show('training');return false">Training</a>
-<a href="#" onclick="show('hardware');return false">Hardware</a>
+<a class="on" data-p="overview">Overview</a>
+<a data-p="milestones">★ Milestones</a>
+<a data-p="training">Training</a>
+<a data-p="replays">Replays</a>
+<a data-p="control">Control</a>
+<a data-p="hardware">Hardware</a>
 </nav>
 <main id="main"></main>
 <script>
-let data={probe:null,benchmark:null,milestones:[],metrics:[]};
+let data={probe:null,benchmark:null,milestones:[],metrics:[],replays:[]};
+let cur='overview';
 
 async function fetch_data(){
   try{
-    let r=await fetch('/api/runtime');if(r.ok)data.probe=(await r.json()).probe;
-    let r2=await fetch('/api/milestones');if(r2.ok)data.milestones=await r2.json();
-    let r3=await fetch('/api/metrics');if(r3.ok)data.metrics=await r3.json();
+    let [r1,r2,r3,r4]=await Promise.all([
+      fetch('/api/runtime'),fetch('/api/milestones'),
+      fetch('/api/metrics'),fetch('/api/replays')]);
+    if(r1.ok)data.probe=(await r1.json()).probe;
+    if(r2.ok)data.milestones=await r2.json();
+    if(r3.ok)data.metrics=await r3.json();
+    if(r4.ok)data.replays=await r4.json();
   }catch(e){}
 }
 
-function show(panel){
-  let m=document.getElementById('main');
-  if(panel==='overview'){
-    let p=data.probe||{};
-    m.innerHTML=`<h1>Overview</h1>
+function show(p){
+  cur=p;let m=document.getElementById('main');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
+  let p1=data.probe||{};
+  if(p==='overview'){
+    m.innerHTML=`<h1>Sword PPO Training</h1>
     <div class="k">
-    <div><small>CPU</small><span class="big">${p.cpu_cores||'—'} cores</span><small class="sub">${p.arch||''}</small></div>
-    <div><small>RAM</small><span class="big">${p.ram_total_mb||'—'} MB</span></div>
-    <div><small>JVM</small><span class="big" style="font-size:14px">${p.jvm||'—'}</span></div>
-    <div><small>Minecraft</small><span class="big" style="font-size:14px">${p.minecraft||'1.21.1'}</span></div>
+    <div><small>CPU</small><span class="big">${p1.cpu_cores||'—'}</span><small class="sub">${p1.arch||''}</small></div>
+    <div><small>RAM</small><span class="big">${p1.ram_total_mb||'—'}MB</span></div>
+    <div><small>Updates</small><span class="big">${data.metrics.length}</span></div>
+    <div><small>Milestones</small><span class="big ac">${data.milestones.length}</span></div>
     </div>
-    <h2>Latest Benchmark</h2>
-    <section><pre style="font-size:12px;white-space:pre-wrap">${JSON.stringify(data.benchmark||{},null,2)}</pre></section>`;
-  }else if(panel==='milestones'){
-    let html=data.milestones.map(m=>`<div class="milestone"><span class="icon">★</span>${m.desc||m.id}</div>`).join('');
-    m.innerHTML=`<h1>Milestones ★ 学習の記録</h1>`+(html||'<p style="color:var(--sub)">まだマイルストーンはありません。学習が進むとここに表示されます。</p>');
-  }else if(panel==='training'){
-    let rows=(data.metrics||[]).map(x=>`<tr><td>${x.update||'—'}</td><td>${(x.policy_loss||0).toFixed(4)}</td><td>${(x.value_loss||0).toFixed(4)}</td><td>${(x.entropy||0).toFixed(4)}</td><td>${(x.approx_kl||0).toFixed(4)}</td></tr>`).join('');
-    m.innerHTML=`<h1>Training</h1><section><table><tr><th>Update</th><th>Policy Loss</th><th>Value Loss</th><th>Entropy</th><th>Approx KL</th></tr>${rows}</table></section>`;
-  }else if(panel==='hardware'){
-    let p=data.probe||{};
-    m.innerHTML=`<h1>Hardware</h1><section><pre style="font-size:12px;white-space:pre-wrap">${JSON.stringify(p,null,2)}</pre></section>`;
+    <div class="g">
+    <section><h2>System</h2><pre>${JSON.stringify(p1,null,2)}</pre></section>
+    <section><h2>Latest Benchmark</h2><pre>${JSON.stringify(data.benchmark||{},null,2)}</pre></section>
+    </div>`;
+  }else if(p==='milestones'){
+    let ms=data.milestones;
+    let unique={};ms.forEach(x=>{if(!unique[x.id]||unique[x.id].ts<x.ts)unique[x.id]=x});
+    let seen=Object.values(unique).sort((a,b)=>a.ts-b.ts);
+    let html=seen.map(x=>`<div class="milestone"><span class="star">★</span>${x.desc||x.id} <small class="sub">${new Date(x.ts).toLocaleTimeString()}</small></div>`).join('');
+    m.innerHTML=`<h1>Milestones ★ 学習の記録</h1>`+(html||'<p style="color:var(--sub)">まだマイルストーンはありません。学習が進むと表示されます。</p>');
+  }else if(p==='training'){
+    let rows=data.metrics.slice(-30).map(x=>`<tr><td>${x.update||'—'}</td><td>${(x.policy_loss||0).toFixed(4)}</td><td>${(x.value_loss||0).toFixed(4)}</td><td>${(x.entropy||0).toFixed(2)}</td><td>${(x.approx_kl||0).toFixed(2)}</td><td>${(x.reward_mean||0).toFixed(4)}</td></tr>`).join('');
+    m.innerHTML=`<h1>Training Metrics</h1><section><table><tr><th>Update</th><th>Policy Loss</th><th>Value Loss</th><th>Entropy</th><th>KL</th><th>Reward</th></tr>${rows}</table></section>`;
+  }else if(p==='replays'){
+    let rows=data.replays.map(r=>`<tr><td>${r.name}</td><td>${(r.size/1024).toFixed(1)}KB</td><td><a href="/api/replay/${r.name}" download><button>Download</button></a></td></tr>`).join('');
+    m.innerHTML=`<h1>Replays (.mcpr)</h1>
+    <button onclick="fetch('/api/save_replay',{method:'POST'}).then(()=>fetch_data())">Save Latest Replays</button>
+    <section><table><tr><th>File</th><th>Size</th><th></th></tr>${rows}</table></section>`;
+  }else if(p==='control'){
+    m.innerHTML=`<h1>Control</h1>
+    <section><h2>Training Control</h2>
+    <p>Press the button to write a stop flag. The training loop will finish the current update and exit safely.</p>
+    <button class="danger" onclick="if(confirm('Stop training?')){fetch('/api/stop',{method:'POST'}).then(()=>alert('Stop flag written'))}">Stop Training</button>
+    </section>
+    <section><h2>Replay Save</h2>
+    <p>Copy .mcpr replays from the engine to the download directory.</p>
+    <button onclick="fetch('/api/save_replay',{method:'POST'}).then(()=>alert('Replays saved'))">Save Replays</button>
+    </section>`;
+  }else if(p==='hardware'){
+    m.innerHTML=`<h1>Hardware</h1><section><pre>${JSON.stringify(p1,null,2)}</pre></section>`;
   }
 }
 
 async function refresh(){await fetch_data();show(cur);}
-let cur='overview';
-function show_and_refresh(p){cur=p;refresh();}
+document.querySelectorAll('nav a').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.p)});
+});
 setInterval(refresh,5000);
 refresh();
 </script></body></html>
