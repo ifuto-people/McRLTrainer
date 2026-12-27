@@ -112,6 +112,8 @@ public final class AiDuelCommand {
         dev.mcrl.envmod.env.TransitionWriter writer =
             new dev.mcrl.envmod.env.TransitionWriter(java.nio.file.Path.of("run"));
         writer.startRollout();
+        dev.mcrl.envmod.env.CombatTechniqueTracker techniqueTracker =
+            new dev.mcrl.envmod.env.CombatTechniqueTracker(writer);
         float[] lastHp = {(float) p1.player().getHealth(), (float) p2.player().getHealth()};
         double[] prevDist = {0.0};
         // Distance shaping auto-anneal: once the AI deals damage, the distance reward
@@ -213,7 +215,8 @@ public final class AiDuelCommand {
             if (dist < 20.0) {
                 writer.milestone("approach", "初めて敵に近づいた！");
             }
-            if (lmb && distSq < 9.0) {
+            boolean attackLanded = lmb && distSq < 9.0;
+            if (attackLanded) {
                 writer.milestone("attack", "初めて攻撃した！");
             }
             if (damageDealt > 0.0f) {
@@ -223,6 +226,21 @@ public final class AiDuelCommand {
             if (damageTaken > 0.0f) {
                 writer.milestone("hurt", "初めてダメージを受けた");
             }
+
+            // ── combat technique detection (W-Tap, S-Tap, Crit, Combo, etc.) ──
+            boolean enemyTookDmg = false;
+            boolean aiAttackLanded = lmb && distSq < 9.0;
+            if (aiAttackLanded) {
+                float hpBefore = p2Hp;
+                p2Hp = (float) p2.player().getHealth();
+                enemyTookDmg = hpBefore > p2Hp;
+            }
+            techniqueTracker.onUpdate(tickCount[0], p1.player(),
+                moveZ > 0 ? 1.0f : 0.0f,
+                moveX,
+                lmb, aiAttackLanded,
+                damageTaken > 0.0f, enemyTookDmg,
+                Math.sqrt(distSq));
             if (p2Hp <= 0.0f) {
                 writer.milestone("kill", "初めてキルを取った！！");
                 reward = 1.0f;

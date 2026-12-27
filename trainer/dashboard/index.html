@@ -74,10 +74,10 @@ function show(p){
     </div>`;
   }else if(p==='milestones'){
     let ms=data.milestones;
-    let unique={};ms.forEach(x=>{if(!unique[x.id]||unique[x.id].ts<x.ts)unique[x.id]=x});
+    let unique={};ms.forEach(x=>{if(!unique[x.id])unique[x.id]=x});
     let seen=Object.values(unique).sort((a,b)=>a.ts-b.ts);
     let html=seen.map(x=>`<div class="milestone"><span class="star">★</span>${x.desc||x.id} <small class="sub">${new Date(x.ts).toLocaleTimeString()}</small></div>`).join('');
-    m.innerHTML=`<h1>Milestones ★ 学習の記録</h1>`+(html||'<p style="color:var(--sub)">まだマイルストーンはありません。学習が進むと表示されます。</p>');
+    m.innerHTML=`<h1>Milestones ★ 学習の記録</h1><p style="color:var(--sub);margin-bottom:8px">獲得技数: ${seen.length}</p>`+(html||'<p style="color:var(--sub)">まだマイルストーンはありません。学習が進むと表示されます。</p>');
   }else if(p==='training'){
     let rows=data.metrics.slice(-30).map(x=>`<tr><td>${x.update||'—'}</td><td>${(x.policy_loss||0).toFixed(4)}</td><td>${(x.value_loss||0).toFixed(4)}</td><td>${(x.entropy||0).toFixed(2)}</td><td>${(x.approx_kl||0).toFixed(2)}</td><td>${(x.reward_mean||0).toFixed(4)}</td></tr>`).join('');
     m.innerHTML=`<h1>Training Metrics</h1><section><table><tr><th>Update</th><th>Policy Loss</th><th>Value Loss</th><th>Entropy</th><th>KL</th><th>Reward</th></tr>${rows}</table></section>`;
@@ -105,6 +105,6 @@ async function refresh(){await fetch_data();show(cur);}
 document.querySelectorAll('nav a').forEach(a=>{
   a.addEventListener('click',e=>{e.preventDefault();show(a.dataset.p)});
 });
-setInterval(refresh,5000);
+setInterval(refresh,15000); // 15s for mobile-friendly refresh
 refresh();
 </script></body></html>
